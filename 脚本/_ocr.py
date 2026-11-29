@@ -20,8 +20,6 @@ import os
 import re
 import tempfile
 
-import fitz
-
 logger = logging.getLogger("_ocr")
 
 # 判定阈值：文本层 PDF 即使表格多，平均每页也远超 100 字符；
@@ -79,6 +77,7 @@ def pdf_pages_via_ocr(p: str, dpi: int = OCR_DPI, with_tables: bool = True,
         ) from exc
 
     pages: list[str] = []
+    import fitz
     with fitz.open(p) as d, tempfile.TemporaryDirectory(prefix="finlaw_") as td:
         for i, pg in enumerate(d):
             png = os.path.join(td, f"page-{i + 1}.png")

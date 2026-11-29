@@ -1,7 +1,8 @@
 """把现有 bge-m3 向量挂到六类节点上，产出训练用的特征矩阵。
 
 关键取舍：**不重新训练 embedding**。
-- Clause：直接用 `产出/embeddings/parts/*.npy`（8156×1024，已归一化）
+- Clause：直接用 `产出/embeddings/parts/*.npy`（当前 8,669×1024，已归一化；
+  图谱只取其中 8,352 条有条款号的条文）
 - Chapter / Doc / ExternalLaw：由所属/提及的条文向量求均值再归一化
 - Agency / Tag：由所属法规向量求均值再归一化
 - 没有邻居的节点给零向量（训练时由 HGT 的投影层兜底）

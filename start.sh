@@ -31,12 +31,9 @@ echo "==> 构建并启动 7 个服务（首次要拉镜像 + 装依赖，10~20 �
 docker compose up -d --build
 
 echo "==> 等待 /api/v1/health 通过（最多 10 分钟；首次启动要加载模型）"
-# 干净机器上 nginx 在 80。本机这类 80 被 IIS/http.sys 占的，用
-# docker-compose.override.yml 挪到 8080，这里就 `BASE_URL=http://localhost:8080 bash start.sh`。
-BASE_URL="${BASE_URL:-http://localhost}"
 ok=0
 for _ in $(seq 1 120); do
-  code=$(curl -s -o /tmp/rag_health.json -w '%{http_code}' "$BASE_URL/api/v1/health" || true)
+  code=$(curl -s -o /tmp/rag_health.json -w '%{http_code}' http://localhost:8080/api/v1/health || true)
   if [ "$code" = "200" ]; then ok=1; break; fi
   sleep 5
 done
@@ -51,9 +48,8 @@ fi
 echo "==> health:"
 cat /tmp/rag_health.json; echo
 echo
-echo " 前端     $BASE_URL"
+echo " 前端     http://localhost:8080"
 echo " 接口文档 http://localhost:8000/docs"
-echo " API 自检 curl $BASE_URL/api/v1/health"
-echo " 图谱自检 curl $BASE_URL/api/v1/graph/stats"
+echo " API 自检 curl http://localhost:8080/api/v1/health"
 echo
 docker compose ps

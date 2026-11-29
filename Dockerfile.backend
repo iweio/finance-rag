@@ -10,7 +10,8 @@
 
 FROM python:3.11-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i 's|http://deb.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g; s|http://security.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
     build-essential curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -19,37 +20,26 @@ WORKDIR /app
 # 先装依赖，利用层缓存：改代码不用重装依赖。
 #
 # torch 单独先装 **CPU 版**：直接 `pip install sentence-transformers` 会把 CUDA 版 torch 拉进来
-# （镜像 +2~3GB，纯 CPU 推理根本用不到）。
-#
-# 两个索引源做成 ARG，**默认仍是官方的**，交付/演示机上照默认走即可。
-# 本机实测（容器内 ranged GET）：
-#   download.pytorch.org   43 KB/s   -> 209MB 要 ~80 分钟
-#   SJTU pytorch-wheels   1.5 MB/s   -> 同一文件 ~2 分半
-#   pypi.org               慢        /  tuna 首字节 2.2s
-# 所以国内机器在 compose 的 build.args 里覆盖这两个变量，不改本文件。
-ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
-ARG PIP_INDEX_URL=https://pypi.org/simple
-
+# （镜像 +2~3GB，纯 CPU 推理根本用不到）。`download.pytorch.org` 在国内慢的话，
+# 注释掉这一行、改为装 requirements 时加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`
+# 也能跑，只是镜像会大很多。
 COPY requirements-backend.txt .
-# --timeout/--retries 不是可有可无的保险：实测裸跑在 542 秒时
-# `download-r2.pytorch.org` Read timed out，整层失败重来（torch 209MB，pip 不续传）。
-RUN pip install --no-cache-dir --timeout 600 --retries 10 --index-url ${TORCH_INDEX_URL} torch \
-    && pip install --no-cache-dir --timeout 600 --retries 10 -i ${PIP_INDEX_URL} -r requirements-backend.txt
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements-backend.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 # rag_core / backend 是同级目录，一起拷进去
 COPY rag_core/ ./rag_core/
 COPY backend/ ./backend/
+
+# 知识图谱：代码 + kg/out/serving（nodes/adjacency/manifest，约 6MB）。
+# 训练产物 embeddings.npz 与特征 npy 不进镜像（.dockerignore 已排除），需要时用卷挂载。
+COPY kg/ ./kg/
 
 # 后端运行时真正需要读的两样产出：
 #   chunks      → BM25 索引（retriever._build_bm25）
 #   语料元数据.xlsx → /meta/filters 的文档级字典（B2）
 COPY 产出/chunks/ ./产出/chunks/
 COPY 产出/语料元数据.xlsx ./产出/
-
-# M8 知识图谱：backend/graph_service.py 只读 kg/out/serving/ 的三个 JSON。
-# 不装 torch —— 训练侧依赖（requirements-kg.txt）只在有 GPU 的机器上装，镜像里没有。
-# compose 可以把宿主机的 kg/out/serving 只读挂进来，改了产物不用重建镜像。
-COPY kg/ ./kg/
 
 # 认证密钥：**不要**在这里写死，由 compose/.env 注入；生产缺失会启动失败
 ENV PYTHONUNBUFFERED=1 \

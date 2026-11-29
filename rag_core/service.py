@@ -13,13 +13,16 @@ from __future__ import annotations
 from dataclasses import asdict
 from typing import Iterator
 
+from rag_core.enhancements import filter_active_clauses, pot_enabled
 from rag_core.errors import RagError
 from rag_core.models import (
     Filters, ClauseBrief, RelatedClause, ClauseDetail,
     SearchResult, SearchItem, Event,
 )
+from rag_core.pot import detect_numeric_query, solve
 from rag_core.retriever import Retriever
-from rag_core.generator import generate_stream
+from rag_core.generator import _sources_data, generate_stream
+from rag_core.trace import Trace
 
 
 class RagEngine:
@@ -34,14 +37,50 @@ class RagEngine:
         filters: Filters | None = None,
         session_id: str = "",
     ) -> Iterator[Event]:
-        """问答（流式）。先检索，再调 LLM 生成，逐事件 yield。"""
+        """问答（流式）。先检索，再调 LLM 生成，逐事件 yield。
+
+        增强点：
+        - Trace：记录检索/生成（或 PoT）耗时，附在 done 事件里；
+        - Version Gate：VERSION_GATE=1 时过滤已废止/未生效；
+        - PoT：数值题且能解析表达式时，直接计算，不让 LLM 心算。
+        """
         if not question or not question.strip():
             raise RagError("RETRIEVE_FAILED", "问题不能为空")
         if len(question) > 500:
             raise RagError("RETRIEVE_FAILED", "问题不能超过 500 字")
 
-        clauses = self._retriever.retrieve(question, filters, top_k=5)
-        yield from generate_stream(question, clauses)
+        trace = Trace(question, metadata={"session_id": session_id})
+        with trace.stage("retrieval"):
+            clauses = self._retriever.retrieve(question, filters, top_k=5)
+            clauses = filter_active_clauses(clauses)
+
+        if pot_enabled() and clauses and detect_numeric_query(question):
+            result = solve(question)
+            if result.ok:
+                with trace.stage("pot"):
+                    text = f"计算结果：{result.expression} = {result.value:,.6g}{result.unit}"
+                yield Event("delta", {"text": text})
+                yield Event("sources", {"sources": _sources_data(clauses)})
+                yield Event("score", {"score": max((c.score for c in clauses), default=0.0)})
+                trace_data = trace.finish()
+                yield Event("done", {
+                    "qa_id": -1,
+                    "elapsed_ms": int(trace_data["total_ms"]),
+                    "pot": {"expression": result.expression, "value": result.value},
+                    "trace": trace_data,
+                })
+                return
+
+        done_data: dict | None = None
+        with trace.stage("generation"):
+            for event in generate_stream(question, clauses):
+                if event.event == "done":
+                    done_data = dict(event.data)
+                else:
+                    yield event
+        if done_data is not None:
+            done_data["trace"] = trace.finish()
+            yield Event("done", done_data)
 
     def search(
         self,

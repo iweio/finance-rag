@@ -23,7 +23,9 @@ def test_stats_totals():
     st = GraphData().stats()
     assert st["total_nodes"] > 9000
     assert st["total_edges"] > 30000
-    assert st["node_counts"]["Clause"] == 8156
+    # 图只收「clause + 有条款号」的条文；新切片 8,669 中 table/标题不进图
+    assert st["node_counts"]["Clause"] >= 8000
+    assert st["node_counts"]["Doc"] == 159
     assert st["has_embeddings"] in (True, False)
 
 

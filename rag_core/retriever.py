@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import json
+import logging
 import os
 import re
 from typing import Any
@@ -21,6 +22,8 @@ import numpy as np
 
 from rag_core.errors import RagError
 from rag_core.models import Filters, ClauseBrief
+
+logger = logging.getLogger(__name__)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -162,19 +165,12 @@ class Retriever:
         hits = []
         for hit_list in results:
             for hit in hit_list:
-                # 字段值在 hit.data["entity"] 这一层，**不能写 dict(hit.entity)**。
-                # pymilvus 2.5 把命中改成了 Hit dataclass（vars = {data, _pk_name}），
-                # dict() 迭代出来的是 {'clause_id':…, 'distance':…, 'entity':{…}}
-                # —— 真正要的输出字段全在 entity 子字典里没被取出来，于是
-                # text/doc_title/status 一律为空，下游三处跟着塌：
-                #   rerank 拿空文本打分 → 所有候选同一个分
-                #   chat 的 max_score 低于 CONFIDENCE_THRESHOLD → 直接拒答
-                #   search 里非 BM25 命中的条目字段全空
-                # 2.4 的 hit.entity 是可直接 dict() 的 Entity，所以这份代码在 2.4 上
-                # 是好的；本项目按 DB.md/DEPLOY.md 钉的是 2.5，就照 2.5 取。
-                row = dict(hit.data["entity"])
-                row.setdefault("clause_id", hit.id)
-                row["score"] = float(hit.score)
+                # pymilvus 2.5 的 hit.entity 是 Entity；dict(entity) 只给主键，
+                # 必须逐字段 get，否则 text/status/doc_title 全丢，rerank 拿空文本。
+                row = {f: hit.entity.get(f) for f in OUTPUT_FIELDS}
+                if not row.get("clause_id"):
+                    row["clause_id"] = hit.id
+                row["score"] = hit.score
                 hits.append(row)
         return hits
 
@@ -294,6 +290,49 @@ class Retriever:
         pattern = re.compile(re.escape(escaped_kw), re.IGNORECASE)
         return pattern.sub(f"<em>{escaped_kw}</em>", escaped_text)
 
+    def _graph_expand(self, question: str, hits: list[dict]) -> list[dict]:
+        """可选：从 seed 的 1 跳子图补候选，再 rerank（默认关，实测无额外增益）。"""
+        if os.environ.get("ENABLE_GRAPH_EXPAND", "0").lower() in ("0", "false", "no", "off"):
+            return hits
+        try:
+            from rag_core.graph_rerank import get_ranker
+            ranker = get_ranker()
+            if ranker is None:
+                return hits
+            extra_ids = ranker.expand(hits, max_extra=int(os.environ.get("GRAPH_EXPAND_K", "10")))
+            if not extra_ids:
+                return hits
+            seen = {h["clause_id"] for h in hits}
+            extra = []
+            for cid in extra_ids:
+                if cid in seen:
+                    continue
+                try:
+                    extra.append(self.get_clause(cid))
+                except RagError:
+                    continue
+            if not extra:
+                return hits
+            extra = self._rerank(question, extra, len(extra))
+            return hits + extra
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("GraphRAG 扩展降级：%s", exc)
+            return hits
+
+    def _graph_rerank(self, hits: list[dict], top_n: int) -> list[dict]:
+        """GraphRAG 重排：HGT 向量 + 图邻近度；缺产物时静默降级。"""
+        if not hits:
+            return []
+        try:
+            from rag_core.graph_rerank import get_ranker
+            ranker = get_ranker()
+            if ranker is None:
+                return hits[:top_n]
+            return ranker.rerank(hits, top_n)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("GraphRAG rerank 降级：%s", exc)
+            return hits[:top_n]
+
     def retrieve(
         self, question: str, filters: Filters | None, top_k: int = 10,
     ) -> list[ClauseBrief]:
@@ -302,12 +341,14 @@ class Retriever:
 
         fetch_k = max(top_k * 3, RERANK_TOP_N)
         vec_hits = self._vector_search(query_vec, expr, fetch_k)
-        # B11（队友 文档/前后端补齐整改计划.md 已列为待办、未改）：这里原来传 []，
-        # chat 于是是纯向量检索，和 API.md §「检索是混合的」不一致 ——
-        # 问句里出现文号、法规简称这类精确词时向量召回不住。与 search() 对齐。
+        # chat 与 search 一致：BM25 也参与融合。之前这里传 []，导致问答实际是纯向量，
+        # 文号/法规简称这类精确词召回不住（仓库版本已修，本次对齐）。
         bm25_hits = self._bm25_search(question, expr, fetch_k)
         fused = self._rrf_fusion(vec_hits, bm25_hits, fetch_k)
-        reranked = self._rerank(question, fused, top_k)
+        # 先多留一倍候选，GraphRAG 才有重排空间；最后一刀到 top_k
+        reranked = self._rerank(question, fused, max(top_k * 2, 10))
+        reranked = self._graph_expand(question, reranked)
+        reranked = self._graph_rerank(reranked, top_k)
         return [self._hit_to_brief(h) for h in reranked]
 
     def search(
@@ -322,6 +363,8 @@ class Retriever:
         bm25_hits = self._bm25_search(keyword, expr, fetch_k)
         fused = self._rrf_fusion(vec_hits, bm25_hits, fetch_k)
         reranked = self._rerank(keyword, fused, fetch_k)
+        reranked = self._graph_expand(keyword, reranked)
+        reranked = self._graph_rerank(reranked, fetch_k)
 
         total = len(reranked)
         start = (page - 1) * size

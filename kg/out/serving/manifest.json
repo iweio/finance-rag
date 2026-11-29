@@ -1,33 +1,33 @@
 {
   "version": "kg-v1",
-  "generated_at": "2026-11-21T16:10:10",
+  "generated_at": "2026-11-29T09:42:10",
   "node_counts": {
     "Agency": 23,
-    "Clause": 8156,
-    "Chapter": 858,
+    "Clause": 8352,
+    "Chapter": 922,
     "Doc": 159,
-    "ExternalLaw": 453,
+    "ExternalLaw": 282,
     "TopicTag": 22
   },
   "edge_counts": {
-    "IN_CHAPTER": 7024,
-    "IN_DOC": 9014,
-    "MENTIONS_DOC": 461,
-    "MENTIONS_EXT": 765,
-    "NEXT": 15994,
-    "CITES": 108,
-    "CITES_DOC": 203,
+    "IN_CHAPTER": 7590,
+    "IN_DOC": 9274,
+    "MENTIONS_DOC": 454,
+    "MENTIONS_EXT": 580,
+    "NEXT": 16398,
+    "CITES": 137,
+    "CITES_DOC": 202,
     "HAS_TAG": 206,
     "ISSUED_BY": 232
   },
-  "dim": 1024,
-  "has_embeddings": false,
+  "dim": 256,
+  "has_embeddings": true,
   "node_index": {
-    "Clause": 8156,
-    "Chapter": 858,
+    "Clause": 8352,
+    "Chapter": 922,
     "Doc": 159,
     "Agency": 23,
     "TopicTag": 22,
-    "ExternalLaw": 453
+    "ExternalLaw": 282
   }
 }

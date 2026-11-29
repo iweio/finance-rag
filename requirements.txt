@@ -28,3 +28,11 @@ cryptography>=42.0
 PyMuPDF>=1.24
 python-docx>=1.1
 openpyxl>=3.1
+
+# ---- OCR（可选：仅扫描件 PDF 走 _ocr.py 时需要；Docker 镜像可不装）----
+# paddlepaddle 必须 <3.3：3.3.0/3.3.1 的 PIR OneDNN 路径有未实现 bug，
+# CPU 推理 PP-Structure/PP-OCRv5 必崩（ConvertPirAttribute2RuntimeAttribute）
+paddleocr>=3.0
+paddlex[ocr]
+paddlepaddle>=3.2,<3.3
+opencv-python

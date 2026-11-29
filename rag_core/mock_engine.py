@@ -180,9 +180,6 @@ class MockRagEngine:
             SearchItem(
                 clause_id=h["clause_id"], doc_title=h.get("doc_title", ""),
                 clause_no=h.get("clause_no", ""), snippet=h.get("snippet", ""),
-                # 高亮必须按本次 keyword 现算，与 retriever._make_highlight 同口径。
-                # fixtures 里的 highlight 是按烘焙时那个关键词烤的，沿用会让
-                # 「搜 A 高亮 B」—— 真实路径不会有这个行为，mock 也不该有。
                 highlight=self._highlight(h.get("snippet", ""), kw),
                 status=h.get("status", ""), source_url=h.get("source_url"),
                 score=float(h.get("score") or 0.0),

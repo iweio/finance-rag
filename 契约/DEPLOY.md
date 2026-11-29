@@ -134,10 +134,6 @@ OUTPUT_DIR=/app/产出
 JWT_SECRET=change-me-to-a-long-random-string
 JWT_EXPIRE_HOURS=24
 
-# ---- 知识图谱（M8，接口 10→13，API.md §10）----
-# /graph/* 只读这份目录（kg/export_serving.py 产出）；容器内是镜像里的 /app/kg/out/serving。
-KG_SERVING_DIR=./kg/out/serving
-
 # ---- embedding（与 DB.md / MODULE.md 联动）----
 EMBED_MODEL=BAAI/bge-m3
 EMBED_DIM=1024

@@ -80,6 +80,7 @@ CREATE TABLE `knowledge_point` (
   `clause_no`      VARCHAR(64)  NOT NULL COMMENT '第五十三条',
   `clause_index`   INT          NOT NULL COMMENT '53，排序用',
   `chapter`        VARCHAR(256) NULL,
+  `chunk_type`     VARCHAR(16)  NOT NULL DEFAULT 'clause' COMMENT 'clause=普通条文；table=整表 chunk',
   `text`           TEXT         NOT NULL,
   `doc_type`       VARCHAR(32)  NOT NULL,
   `domain`         VARCHAR(16)  NOT NULL,
@@ -111,6 +112,7 @@ CREATE TABLE `knowledge_point` (
 | — | `clause_no` | VARCHAR(64) | 原文锚点原文 |
 | — | `clause_index` | INT | 同 技术方案 §6.1 |
 | — | `chapter` | VARCHAR(256) | 同 技术方案 §6.1 |
+| — | `chunk_type` | VARCHAR(16) | `clause` / `table`；整表 chunk 取所在锚点的 `clause_no` / `chapter` |
 | `doc_type` | `doc_type` | VARCHAR(32) | — |
 | `domain` | `domain` | VARCHAR(16) | 技术方案写 VARCHAR，此处收窄到 16，实测最长 2 字 |
 | `org` | `org` | VARCHAR(128) | — |
@@ -144,6 +146,8 @@ fields = [
     FieldSchema("doc_title",      DataType.VARCHAR,       max_length=256),
     FieldSchema("doc_type",       DataType.VARCHAR,       max_length=32),
     FieldSchema("clause_no",      DataType.VARCHAR,       max_length=64),
+    # clause=普通条文；table=整表 chunk。pipeline.py / ingest.py / API 响应逐字对应。
+    FieldSchema("chunk_type",     DataType.VARCHAR,       max_length=16),
     FieldSchema("chapter",        DataType.VARCHAR,       max_length=256, nullable=True),
     # org 取 256（不是 128）而不是「够用就行」：定这个值时有联合发文实测 174 字节。
     # 2026-10-27 把简称归一成全称后又涨了一截 —— 最长 `PBC-030` 225 字节，**余量只剩 31**。
@@ -189,6 +193,7 @@ Milvus 的 `max_length` 按 **UTF-8 字节**计，MySQL 的 `VARCHAR(n)` 按**�
 |---|---|---|---|
 | `org` | 256 | 174 | 82 |
 | `chapter` | 256 | 250 | 6 ★ |
+| `chunk_type` | 16 | 5（`table`）/ 5（`clause`） | 充裕 |
 | `doc_title` | 256 | 239 | 17 ★ |
 | `status` | 16 | 12 | 4 |
 | `text` / `embed_text` | 8192 | 2952 / 3204 | 充裕 |
@@ -329,10 +334,10 @@ Q: 商业银行核心一级资本充足率不得低于多少？
 | 字段 | 内容 | 用途 |
 |---|---|---|
 | `text` | 条文原文 | 返回给用户、前端展示 |
-| `embed_text` | `《制度名》章节 条款号\n` + 原文 | **只用于生成 `embedding`** |
+| `embed_text` | 普通条文：`《制度名》章节 条款号\n` + 原文；整表 chunk：`《制度名》章节 表格\n` + Markdown 表 | **只用于生成 `embedding`** |
 
 ```
-embed_text:  《中华人民共和国商业银行法》 第四章 贷款和其他业务的基本规则 第三十九条
+embed_text（普通条文）:  《中华人民共和国商业银行法》 第四章 贷款和其他业务的基本规则 第三十九条
              第三十九条 商业银行贷款，应当遵守下列资产负债比例管理的规定：
              (一)资本充足率不得低于百分之八；…
 
@@ -386,7 +391,7 @@ res = client.search(
     filter=expr,        # ← 先过滤后检索
     limit=10,
     output_fields=["clause_id", "doc_id", "doc_title", "clause_no",
-                   "chapter", "text", "status", "effective_date", "source_url"],
+                   "chapter", "chunk_type", "text", "status", "effective_date", "source_url"],
 )
 ```
 
@@ -417,10 +422,11 @@ coll.flush()
 
 ```python
 coll.query(expr="clause_id != ''", output_fields=["count(*)"])
-# 期望 8156 —— 入库行数（超长条二次切后）。锚点数 8036 见 SPEC.md §6
+# 期望 = 重跑后入库行数（超长条二次切 + 整表 chunk 后）。锚点数见 SPEC.md §6。
+# 表格独立成 chunk 后旧值 8156 不再成立；先跑 pipeline.py --all 与 _counts.py 更新。
 ```
 
-**空库不报错是本项目最大的隐性风险**（技术方案 §3.1）：对扫描件直接 `get_text()` 会得到空字符串，程序不报错，直到第 10 周才发现知识库是空的。所以 8156 这个数字要出现在 `/api/v1/health` 的 `row_count` 里（[API.md](API.md) §8），随时可见。
+**空库不报错是本项目最大的隐性风险**（技术方案 §3.1）：对扫描件直接 `get_text()` 会得到空字符串，程序不报错，直到第 10 周才发现知识库是空的。所以当前入库行数这个数字要出现在 `/api/v1/health` 的 `row_count` 里（[API.md](API.md) §8），随时可见；表格 chunk 改造后以重跑后的新数为准。
 
 ## 6. 增量更新
 

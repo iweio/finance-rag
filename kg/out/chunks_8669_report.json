@@ -1,0 +1,12 @@
+{
+  "files": 159,
+  "chunks": 8669,
+  "docs": 159,
+  "chunk_type": {
+    "clause": 8554,
+    "table": 115
+  },
+  "empty_clause_no": 256,
+  "empty_chapter": 961,
+  "duplicate_clause_id": 0
+}

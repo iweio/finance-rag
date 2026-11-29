@@ -14,27 +14,17 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import (
-    BigInteger, DateTime, Float, Index, Integer, JSON, String, Text, UniqueConstraint, func, text,
+    BigInteger, DateTime, Float, Index, Integer, JSON, String, Text, UniqueConstraint, func,
 )
 from sqlalchemy.dialects.mysql import DATETIME as MySQLDateTime
 from sqlalchemy.dialects.mysql import MEDIUMTEXT
 from sqlalchemy.orm import Mapped, mapped_column
 
-from backend.database import DATABASE_URL, Base
+from backend.database import Base
 
 # ---- 跨方言类型：MySQL 保持原类型，SQLite 退化成等价类型（仅供测试）----
 ID = BigInteger().with_variant(Integer(), "sqlite")
 TS3 = MySQLDateTime(fsp=3).with_variant(DateTime(), "sqlite")
-
-# DATETIME(3) 的默认值必须**带同样的 fsp**。实测 MySQL 8.0.45：
-#   DEFAULT now()             -> 1067 Invalid default value
-#   DEFAULT CURRENT_TIMESTAMP -> 1067 Invalid default value
-#   DEFAULT CURRENT_TIMESTAMP(3) -> OK
-# 契约 DB.md §2.2 写的就是 CURRENT_TIMESTAMP(3)，是 ORM 这边用 func.now()
-# 渲染成了 now() 才对不上。SQLite 没有 fsp 语法，只能退回 CURRENT_TIMESTAMP，
-# 而 server_default 不像类型那样有 with_variant，所以按方言各给一份文本。
-TS3_DEFAULT = text("CURRENT_TIMESTAMP" if DATABASE_URL.startswith("sqlite")
-                   else "CURRENT_TIMESTAMP(3)")
 
 
 class User(Base):
@@ -67,7 +57,7 @@ class QaHistory(Base):
     answer: Mapped[str] = mapped_column(Text().with_variant(MEDIUMTEXT(), "mysql"), nullable=False)
     sources: Mapped[list | None] = mapped_column(JSON, nullable=True)
     score: Mapped[float | None] = mapped_column(Float, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(TS3, server_default=TS3_DEFAULT)
+    created_at: Mapped[datetime] = mapped_column(TS3, server_default=func.now())
 
 
 class Favorite(Base):

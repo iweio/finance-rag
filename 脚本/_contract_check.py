@@ -43,7 +43,9 @@ kp = db[db.find("CREATE TABLE `knowledge_point`"):]
 kp = kp[:kp.find("ENGINE=InnoDB")]
 KP_COLS = re.findall(r"^\s+`([a-z_]+)`\s+(?:BIGINT|INT|VARCHAR|TEXT|FLOAT|JSON|DATETIME)", kp, re.M)
 stray = [c for c in KP_COLS if c not in SPEC_COLS
-         and c not in ("clause_id", "clause_no", "clause_index", "chapter", "text")]
+         and c not in ("clause_id", "clause_no", "clause_index", "chapter", "text",
+                       # SPEC v5 新增：clause=普通条文 / table=整表 chunk（DB.md §2.3）
+                       "chunk_type")]
 check("knowledge_point 列名不越界", not stray, f"自带 {stray[:4]}")
 
 # ---- 3. API §1.1 ClauseBrief 字段 ----
@@ -72,7 +74,10 @@ check("API §3 响应 == ClauseDetail", set(API3) == set(DETAIL),
 mv = db[db.find("fields = ["):db.find("schema = CollectionSchema")]
 MV = re.findall(r'FieldSchema\("([a-z_]+)"', mv)
 mv_extra = [c for c in MV if c not in SPEC_COLS and c not in
-            ("clause_id", "embedding", "text", "embed_text", "clause_no", "chapter", "clause_index", "is_short")]
+            ("clause_id", "embedding", "text", "embed_text", "clause_no", "chapter",
+             "clause_index", "is_short",
+             # SPEC v5 新增（DB.md §3.1）
+             "chunk_type")]
 check("Milvus 字段不越界", not mv_extra, f"自带 {mv_extra}")
 
 # ---- 7. QUERY_PREFIX 三处同字 ----

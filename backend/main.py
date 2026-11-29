@@ -257,27 +257,27 @@ async def chat(
         answer_parts: list[str] = []
         sources: list[dict] = []
         score = 0.0
+        done_payload: dict = {}
         t0 = time.time()
 
         try:
             for event in rag_engine.answer_stream(req.question, filters, req.session_id):
                 # B1：rag_core 也会发 done（qa_id=-1），这里必须拦掉，
                 # 否则一个流里出现两个 done，前端在第一个就收尾、永远拿不到真 qa_id。
+                # 但 done 里的 guard/mode/trace 要保留，等落库后合并进最终 done。
                 if event.event == "done":
+                    done_payload = dict(event.data)
                     continue
-                # error 是终止事件（契约 §1）。引擎可能用抛异常、也可能 yield 一个
-                # error 事件来报失败 —— 只 catch 异常的话，后者会漏到这里继续往下走，
-                # 于是同一个流里既有 error 又有 done，前端收到 done 就收尾、
-                # 再也看不到错误态。
-                if event.event == "error":
-                    yield _sse("error", event.data)
-                    return
                 if event.event == "delta":
                     answer_parts.append(str(event.data.get("text", "")))
                 elif event.event == "sources":
                     sources = event.data.get("sources") or []
                 elif event.event == "score":
                     score = float(event.data.get("score") or 0.0)
+                elif event.event == "error":
+                    # 错误是终止事件：不能再落库/发 done，否则前端会收到 error+done
+                    yield _sse(event.event, event.data)
+                    return
                 yield _sse(event.event, event.data)
         except RagError as exc:
             yield _sse("error", {"code": _rag_http(exc).code, "message": exc.message})
@@ -306,7 +306,8 @@ async def chat(
         except Exception as exc:  # noqa: BLE001
             logger.exception("qa_history 落库失败（答案已返回，qa_id=-1）：%s", exc)
 
-        yield _sse("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000)})
+        done_payload.update({"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000)})
+        yield _sse("done", done_payload)
 
     return StreamingResponse(
         event_stream(),

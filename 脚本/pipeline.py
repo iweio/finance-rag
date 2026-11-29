@@ -2,12 +2,13 @@
 
 产出：
     产出/clean/{doc_id}.txt        清洗后的全文
-    产出/chunks/{doc_id}.jsonl     一行一个条文 chunk
+    产出/chunks/{doc_id}.jsonl     一行一个 chunk（普通条文 clause / 整表 table）
 
 用法：
     python 脚本/pipeline.py --sample          # 抽 10 份样例（PDF×5 + DOCX×5）
     python 脚本/pipeline.py --doc PBC-049     # 指定若干份
     python 脚本/pipeline.py --all             # 全量 158 份
+    python 脚本/pipeline.py --all --ocr force # 全部 PDF 强制走 OCR（扫描件/质量抽检）
 
 契约：SPEC.md §3（切分锚点）、技术方案 §4（8 条清洗规则）/ §5（分段）/ §5.4（上下文头）。
 锚点逻辑在 _kb.py，与 _meta.py / _verify.py 同一份 —— 不许在这里另写一套。
@@ -15,6 +16,7 @@
 import argparse
 import collections
 import json
+import logging
 import os
 import re
 import sys
@@ -22,7 +24,10 @@ import sys
 import openpyxl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _kb import anchor_spans, cn2int, detect_scheme, read_pages  # noqa: E402
+import _kb  # noqa: E402  要设置 _kb.OCR_MODE，不能只 from-import 名字
+from _kb import (  # noqa: E402
+    anchor_spans, cn2int, detect_scheme, is_table_line, read_pages,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "产出")
@@ -101,19 +106,22 @@ def strip_running_heads(pages: list[str]) -> list[str]:
     """规则 1：剔掉在 >60% 的页里重复出现的行（页眉页脚）。
 
     页数 < 3 时跳过 —— 两页里重复一次说明不了任何事，反而有删掉真条文的风险。
+    Markdown 表行（`| ... |`）不参与统计也不删除：跨页续表的表头会重复出现，
+    但它属于正文表格，不是页眉页脚。
     """
     if len(pages) < 3:
         return pages
     cnt: collections.Counter[str] = collections.Counter()
     for pg in pages:
-        for line in {x.strip() for x in pg.split("\n") if x.strip()}:
+        for line in {x.strip() for x in pg.split("\n") if x.strip() and not is_table_line(x)}:
             cnt[line] += 1
     thresh = len(pages) * 0.6
     # 长行不删：重复出现的长行更可能是真正文（如"商业银行应当…"），不是页眉
     bad = {ln for ln, c in cnt.items() if c > thresh and len(ln) < 60}
     if not bad:
         return pages
-    return ["\n".join(x for x in pg.split("\n") if x.strip() not in bad) for pg in pages]
+    return ["\n".join(x for x in pg.split("\n")
+                       if is_table_line(x) or x.strip() not in bad) for pg in pages]
 
 
 def half_width(s: str) -> str:
@@ -134,13 +142,15 @@ def merge_hard_wraps(lines: list[str]) -> list[str]:
     """规则 3：PDF 每行末尾都会硬换行，不合并会把一条条文拆成十几个短句。
 
     判据：当前行行尾不是句末标点，且下一行不以「第X条」「（一）」「1.2」开头 → 合并。
+    Markdown 表行（`| ... |`）不参与合并，防止 `| a |` 与 `| b |` 被粘成一行。
     """
     out: list[str] = []
     for ln in lines:
         if out:
             prev = out[-1]
             if (prev and prev[-1] not in SENT_END and not RE_NEXT_ANCHOR.match(ln)
-                    and not RE_PAGENO.match(prev) and not RE_PAGENO_PAREN.match(prev)):
+                    and not RE_PAGENO.match(prev) and not RE_PAGENO_PAREN.match(prev)
+                    and not is_table_line(prev) and not is_table_line(ln)):
                 out[-1] = prev + ln.strip()
                 continue
         out.append(ln)
@@ -196,6 +206,7 @@ def clean(pages: list[str]) -> tuple[str, dict]:
 
     代码里的执行顺序是 1→6→2→3→4→5→9→7→8，两个例外都写在各自的位置上：
     6 要赶在其他正则做行首行尾判断之前，9 要赶在 7 压掉空行之前。
+    规则 1/3 对 Markdown 表行放行：表格是结构化正文，不当页眉、不做硬换行合并。
     """
     stat = collections.Counter()
 
@@ -341,27 +352,84 @@ def split_fallback(text: str) -> list[str]:
     return out or [text]
 
 
+def iter_body_items(body: str) -> list[tuple[str, str, int]]:
+    """把一段正文按「普通文本 / Markdown 表块」原位拆开。
+
+    返回 [(kind, segment, start_offset_relative_to_body)]；连续表行合并为一个 table 块，
+    供 split_doc 整表成 chunk。普通条文 segment 仍走 split_long 二次切。
+    """
+    items: list[dict] = []
+    offset = 0
+    for ln in body.split("\n"):
+        kind = "table" if is_table_line(ln) else "clause"
+        if items and items[-1]["kind"] == kind:
+            items[-1]["lines"].append(ln)
+        else:
+            items.append({"kind": kind, "lines": [ln], "start": offset})
+        offset += len(ln) + 1
+    return [(x["kind"], "\n".join(x["lines"]), x["start"]) for x in items if "\n".join(x["lines"]).strip()]
+
+
+def _chunk(doc_id: str, title: str, cid: str, cindex: int, clause_no: str,
+           chapter: str | None, text: str, chunk_type: str,
+           no_structure: bool = False) -> dict:
+    if chunk_type == "table":
+        head = " ".join(x for x in (f"《{title}》", chapter, "表格") if x)
+    else:
+        head = " ".join(x for x in (f"《{title}》", chapter, clause_no) if x)
+    return {
+        "clause_id": cid,
+        "doc_id": doc_id,
+        "doc_title": title,
+        "clause_no": clause_no,
+        "clause_index": cindex,
+        "chapter": chapter,
+        "text": text,
+        "embed_text": f"{head}\n{text}",
+        "is_short": len(text) < SHORT_CHAR,
+        "chunk_type": chunk_type,
+        **({"no_structure": True} if no_structure else {}),
+    }
+
+
 def split_doc(text: str, scheme: str, meta: dict) -> tuple[list[dict], int]:
     """按锚点切条，返回 (chunk 列表, 切出条文的锚点数)。
 
     第二个返回值是给闸门 2 用的：`clause_id` 对 `X.Y.Z` 体例形如 `SZSE-001-1.1`，
     本身含两个连字符，从外面的字符串去猜「有没有二次切后缀」会猜错（`-1.1` 会被
     当成后缀削掉）。所以基础条数只能在这里、在还知道 span 的时候数。
+
+    表格策略：Markdown 表块不留在普通条文 chunk 里，整张表作为一个
+    `chunk_type == "table"` 的 chunk；`clause_no` / `chapter` 取表块所在锚点
+    （或兜底位置）的归属。表 chunk 的主键在基础 `clause_id` 后加 `-T{n}`，
+    以保证 Milvus 主键唯一。
     """
     doc_id, title = meta["doc_id"], meta["doc_title"]
     spans = anchor_spans(text, scheme)
 
     if not spans:
-        # 兜底
-        pieces = split_fallback(text)
-        return [{
-            "clause_id": f"{doc_id}-F{i}", "doc_id": doc_id, "doc_title": title,
-            "clause_no": "", "clause_index": i, "chapter": None,
-            "text": piece, "embed_text": f"《{title}》\n{piece}",
-            "is_short": len(piece) < SHORT_CHAR, "no_structure": True,
-        } for i, piece in enumerate(pieces, 1)], len(pieces)
+        # 兜底：无条款结构时仍把表格与普通文本分开，表格可单独被检索/展示。
+        chunks: list[dict] = []
+        fidx = 0
+        tidx = 0
+        for kind, seg, rel in iter_body_items(text):
+            if kind == "table":
+                tidx += 1
+                chapter = chapter_at(text, rel)
+                chunks.append(_chunk(doc_id, title, f"{doc_id}-F0-T{tidx}", 0,
+                                     "", chapter, seg.strip(), "table",
+                                     no_structure=True))
+                continue
+            for piece in split_fallback(seg):
+                piece = piece.strip()
+                if not piece:
+                    continue
+                fidx += 1
+                chunks.append(_chunk(doc_id, title, f"{doc_id}-F{fidx}", fidx,
+                                     "", None, piece, "clause", no_structure=True))
+        return chunks, fidx
 
-    chunks: list[dict] = []
+    chunks = []
     n_used = 0
     for idx, (suffix, anchor, start) in enumerate(spans):
         end = spans[idx + 1][2] if idx + 1 < len(spans) else len(text)
@@ -371,25 +439,27 @@ def split_doc(text: str, scheme: str, meta: dict) -> tuple[list[dict], int]:
 
         # 排序键：A53 → 53；其余体例用出现次序
         cindex = cn2int(suffix[1:]) if suffix.startswith("A") else idx + 1
+        base_cid = f"{doc_id}-{suffix}"
 
         got = False
-        for cid, piece in split_long(f"{doc_id}-{suffix}", body):
-            piece = piece.strip()
-            if not piece:
+        table_seq = 0
+        for kind, seg, rel in iter_body_items(body):
+            if kind == "table":
+                table_seq += 1
+                seg = seg.strip()
+                if not seg:
+                    continue
+                got = True
+                chunks.append(_chunk(doc_id, title, f"{base_cid}-T{table_seq}",
+                                     cindex, clause_no, chapter, seg, "table"))
                 continue
-            got = True
-            head = " ".join(x for x in (f"《{title}》", chapter, clause_no) if x)
-            chunks.append({
-                "clause_id": cid,
-                "doc_id": doc_id,
-                "doc_title": title,
-                "clause_no": clause_no,
-                "clause_index": cindex,
-                "chapter": chapter,
-                "text": piece,
-                "embed_text": f"{head}\n{piece}",
-                "is_short": len(piece) < SHORT_CHAR,
-            })
+            for cid, piece in split_long(base_cid, seg):
+                piece = piece.strip()
+                if not piece:
+                    continue
+                got = True
+                chunks.append(_chunk(doc_id, title, cid, cindex, clause_no,
+                                     chapter, piece, "clause"))
         if got:
             n_used += 1
     return chunks, n_used
@@ -418,8 +488,8 @@ def run(rows: list[dict], dry: bool = False) -> dict:
     1. 清洗后重测的体例/条数必须与 语料元数据.xlsx 里登记的**逐字相同**。
        清洗会改文本，一旦某条规则吃掉了行首锚点，这里立刻炸，而不是等到
        第 10 周发现知识库少了一批条文。
-    2. 切出来的基础 clause_id 个数必须等于锚点数（超长条二次切只加 `-N` 后缀，
-       不改变基础 id 的个数）。
+    2. 切出来的基础 clause_id 个数必须等于锚点数（超长条二次切与整表 chunk
+       只加 `-N` / `-T{n}` 后缀，不改变基础 id 的个数）。
     """
     os.makedirs(CLEAN_DIR, exist_ok=True)
     os.makedirs(CHUNK_DIR, exist_ok=True)
@@ -439,7 +509,7 @@ def run(rows: list[dict], dry: bool = False) -> dict:
             gates.append(
                 f"{row['doc_id']} 体例/条数与契约不符："
                 f"清洗后 {scheme}/{n_expect}，契约 {row['clause_scheme']}/{row['clause_count']}")
-        # 闸门 2：切出条文的锚点数 == 锚点数（超长条二次切只加后缀，不改这个数）
+        # 闸门 2：切出条文的锚点数 == 锚点数（二次切/整表 chunk 只加后缀，不改这个数）
         if n_used != n_expect:
             gates.append(f"{row['doc_id']} 锚点 {n_expect} ≠ 切出条文的锚点 {n_used}")
 
@@ -455,7 +525,8 @@ def run(rows: list[dict], dry: bool = False) -> dict:
         summary.append({
             "doc_id": row["doc_id"], "scheme": scheme,
             "锚点": n_expect, "chunk": len(chunks),
-            "超长切成": sum(1 for c in chunks if c["clause_id"].count("-") > 2),
+            "表格": sum(1 for c in chunks if c["chunk_type"] == "table"),
+            "超长切成": sum(1 for c in chunks if c["clause_id"].count("-") > 2 and c["chunk_type"] == "clause"),
             "超短条": sum(1 for c in chunks if c["is_short"]),
             "繁体": stat.get("疑似繁体字", 0),
         })
@@ -504,7 +575,13 @@ def main() -> None:
     ap.add_argument("--all", action="store_true", help="全量 158 份")
     ap.add_argument("--doc", nargs="*", default=[], help="指定 doc_id")
     ap.add_argument("--dry", action="store_true", help="只统计不落盘")
+    ap.add_argument("--ocr", choices=["auto", "force", "off"], default="auto",
+                    help="扫描件 OCR：auto=仅无文本层 PDF 走 OCR（默认）；"
+                         "force=全部 PDF 强制 OCR；off=关闭")
     args = ap.parse_args()
+
+    _kb.OCR_MODE = args.ocr
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
     meta = load_meta()
     rows = list(meta.values())
@@ -518,13 +595,13 @@ def main() -> None:
 
     res = run(rows, dry=args.dry)
 
-    print(f"{'doc_id':10} {'体例':10} {'锚点':>5} {'chunk':>6} {'超长切成':>8} {'超短':>5} {'繁体':>5}")
+    print(f"{'doc_id':10} {'体例':10} {'锚点':>5} {'chunk':>6} {'表格':>5} {'超长切成':>8} {'超短':>5} {'繁体':>5}")
     for s in res["summary"]:
         print(f"{s['doc_id']:10} {s['scheme']:10} {s['锚点']:>5} {s['chunk']:>6} "
-              f"{s['超长切成']:>8} {s['超短条']:>5} {s['繁体']:>5}")
+              f"{s['表格']:>5} {s['超长切成']:>8} {s['超短条']:>5} {s['繁体']:>5}")
     n_anchor = sum(s["锚点"] for s in res["summary"])
     print(f"\n{len(rows)} 份  |  锚点合计 {n_anchor}  chunk 合计 {res['total']}"
-          f"  |  差值 {res['total'] - n_anchor:+d}（超长条二次切造成）")
+          f"  |  差值 {res['total'] - n_anchor:+d}（超长条二次切 + 整表 chunk 造成）")
     if not args.dry:
         print(f"产出：{CLEAN_DIR}\n      {CHUNK_DIR}")
 

@@ -63,12 +63,20 @@ def main() -> int:
         has_emb = True
 
     index = json.load(open(os.path.join(OUT, "features", "node_index.json"), encoding="utf-8"))
+    # 行序映射：HGT 向量按 node_index 的顺序排列；运行时必须靠它把 clause_id 对到行
+    with open(os.path.join(SERVING, "node_ids.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(index, f, ensure_ascii=False)
+
+    emb_dim = 0
+    if has_emb:
+        with np.load(os.path.join(SERVING, "embeddings.npz")) as z:
+            emb_dim = int(z["Clause"].shape[1]) if "Clause" in z.files else 0
     manifest = {
         "version": "kg-v1",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "node_counts": dict(collections.Counter(n["type"] for n in nodes)),
         "edge_counts": dict(collections.Counter(e["type"] for e in edges)),
-        "dim": 1024,
+        "dim": emb_dim,
         "has_embeddings": has_emb,
         "node_index": {t: len(ids) for t, ids in index.items()},
     }
