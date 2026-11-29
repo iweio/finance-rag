@@ -1,3 +1,4 @@
+{"clause_id": "BSE-001-G1"}
 {"clause_id": "BSE-001-1.1"}
 {"clause_id": "BSE-001-1.2"}
 {"clause_id": "BSE-001-1.3"}
@@ -234,7 +235,6 @@
 {"clause_id": "BSE-001-7.1.12"}
 {"clause_id": "BSE-001-7.1.13"}
 {"clause_id": "BSE-001-7.1.14"}
-{"clause_id": "BSE-001-12.1"}
 {"clause_id": "BSE-001-7.1.15"}
 {"clause_id": "BSE-001-7.1.16"}
 {"clause_id": "BSE-001-7.1.17"}
@@ -374,6 +374,10 @@
 {"clause_id": "BSE-001-11.8"}
 {"clause_id": "BSE-001-11.9"}
 {"clause_id": "BSE-001-11.10"}
+{"clause_id": "BSE-001-12.1-1"}
+{"clause_id": "BSE-001-12.1-2"}
+{"clause_id": "BSE-001-12.1-3"}
+{"clause_id": "BSE-001-12.1-4"}
 {"clause_id": "BSE-001-12.2"}
 {"clause_id": "BSE-001-12.3"}
 {"clause_id": "BSE-001-12.4"}
@@ -381,6 +385,7 @@
 {"clause_id": "BSE-001-13.1"}
 {"clause_id": "BSE-001-13.2"}
 {"clause_id": "BSE-001-13.3"}
+{"clause_id": "CAC-001-G1"}
 {"clause_id": "CAC-001-A1"}
 {"clause_id": "CAC-001-A2"}
 {"clause_id": "CAC-001-A3"}
@@ -404,6 +409,7 @@
 {"clause_id": "CAC-001-A21"}
 {"clause_id": "CAC-001-A22"}
 {"clause_id": "CAC-001-A23"}
+{"clause_id": "CSRC-001-G1"}
 {"clause_id": "CSRC-001-A1"}
 {"clause_id": "CSRC-001-A2"}
 {"clause_id": "CSRC-001-A3"}
@@ -472,6 +478,7 @@
 {"clause_id": "CSRC-001-A65"}
 {"clause_id": "CSRC-001-A66"}
 {"clause_id": "CSRC-001-A67"}
+{"clause_id": "CSRC-002-G1"}
 {"clause_id": "CSRC-002-A1"}
 {"clause_id": "CSRC-002-A2"}
 {"clause_id": "CSRC-002-A3"}
@@ -518,6 +525,7 @@
 {"clause_id": "CSRC-002-A43"}
 {"clause_id": "CSRC-002-A44"}
 {"clause_id": "CSRC-002-A45"}
+{"clause_id": "CSRC-003-G1"}
 {"clause_id": "CSRC-003-A1"}
 {"clause_id": "CSRC-003-A2"}
 {"clause_id": "CSRC-003-A3"}
@@ -608,6 +616,7 @@
 {"clause_id": "CSRC-003-A88"}
 {"clause_id": "CSRC-003-A89"}
 {"clause_id": "CSRC-003-A90"}
+{"clause_id": "CSRC-004-G1"}
 {"clause_id": "CSRC-004-A1"}
 {"clause_id": "CSRC-004-A2"}
 {"clause_id": "CSRC-004-A3"}
@@ -683,6 +692,7 @@
 {"clause_id": "CSRC-004-A73"}
 {"clause_id": "CSRC-004-A74"}
 {"clause_id": "CSRC-004-A75"}
+{"clause_id": "CSRC-005-G1"}
 {"clause_id": "CSRC-005-A1"}
 {"clause_id": "CSRC-005-A2"}
 {"clause_id": "CSRC-005-A3"}
@@ -746,6 +756,7 @@
 {"clause_id": "CSRC-005-A60"}
 {"clause_id": "CSRC-005-A61"}
 {"clause_id": "CSRC-005-A62"}
+{"clause_id": "CSRC-006-G1"}
 {"clause_id": "CSRC-006-A1"}
 {"clause_id": "CSRC-006-A2"}
 {"clause_id": "CSRC-006-A3"}
@@ -774,6 +785,7 @@
 {"clause_id": "CSRC-006-A26"}
 {"clause_id": "CSRC-006-A27"}
 {"clause_id": "CSRC-006-A28"}
+{"clause_id": "CSRC-007-G1"}
 {"clause_id": "CSRC-007-A1"}
 {"clause_id": "CSRC-007-A2"}
 {"clause_id": "CSRC-007-A3"}
@@ -836,6 +848,7 @@
 {"clause_id": "CSRC-007-A60"}
 {"clause_id": "CSRC-007-A61"}
 {"clause_id": "CSRC-007-A62"}
+{"clause_id": "CSRC-008-G1"}
 {"clause_id": "CSRC-008-A1"}
 {"clause_id": "CSRC-008-A2"}
 {"clause_id": "CSRC-008-A3"}
@@ -871,6 +884,7 @@
 {"clause_id": "CSRC-008-A33"}
 {"clause_id": "CSRC-008-A34"}
 {"clause_id": "CSRC-008-A35"}
+{"clause_id": "CSRC-009-G1"}
 {"clause_id": "CSRC-009-A1"}
 {"clause_id": "CSRC-009-A2"}
 {"clause_id": "CSRC-009-A3"}
@@ -951,6 +965,7 @@
 {"clause_id": "CSRC-009-A78"}
 {"clause_id": "CSRC-009-A79"}
 {"clause_id": "CSRC-009-A80"}
+{"clause_id": "CSRC-010-G1"}
 {"clause_id": "CSRC-010-A1"}
 {"clause_id": "CSRC-010-A2"}
 {"clause_id": "CSRC-010-A3"}
@@ -983,18 +998,3 @@
 {"clause_id": "CSRC-010-A29"}
 {"clause_id": "CSRC-010-A30"}
 {"clause_id": "CSRC-010-A31"}
-{"clause_id": "CSRC-010-A32"}
-{"clause_id": "CSRC-010-A33"}
-{"clause_id": "CSRC-010-A34"}
-{"clause_id": "CSRC-010-A35"}
-{"clause_id": "CSRC-010-A36"}
-{"clause_id": "CSRC-010-A37"}
-{"clause_id": "CSRC-010-A38"}
-{"clause_id": "CSRC-010-A39"}
-{"clause_id": "CSRC-010-A40"}
-{"clause_id": "CSRC-010-A41"}
-{"clause_id": "CSRC-010-A42"}
-{"clause_id": "CSRC-011-A1"}
-{"clause_id": "CSRC-011-A2"}
-{"clause_id": "CSRC-011-A3"}
-{"clause_id": "CSRC-011-A4"}

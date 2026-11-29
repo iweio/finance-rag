@@ -1,3 +1,19 @@
+{"clause_id": "CSRC-010-A32"}
+{"clause_id": "CSRC-010-A33"}
+{"clause_id": "CSRC-010-A34"}
+{"clause_id": "CSRC-010-A35"}
+{"clause_id": "CSRC-010-A36"}
+{"clause_id": "CSRC-010-A37"}
+{"clause_id": "CSRC-010-A38"}
+{"clause_id": "CSRC-010-A39"}
+{"clause_id": "CSRC-010-A40"}
+{"clause_id": "CSRC-010-A41"}
+{"clause_id": "CSRC-010-A42"}
+{"clause_id": "CSRC-011-G1"}
+{"clause_id": "CSRC-011-A1"}
+{"clause_id": "CSRC-011-A2"}
+{"clause_id": "CSRC-011-A3"}
+{"clause_id": "CSRC-011-A4"}
 {"clause_id": "CSRC-011-A5"}
 {"clause_id": "CSRC-011-A6"}
 {"clause_id": "CSRC-011-A7"}
@@ -53,6 +69,7 @@
 {"clause_id": "CSRC-011-A57"}
 {"clause_id": "CSRC-011-A58"}
 {"clause_id": "CSRC-011-A59"}
+{"clause_id": "CSRC-012-G1"}
 {"clause_id": "CSRC-012-A1"}
 {"clause_id": "CSRC-012-A2"}
 {"clause_id": "CSRC-012-A3"}
@@ -116,6 +133,7 @@
 {"clause_id": "CSRC-012-A61"}
 {"clause_id": "CSRC-012-A62"}
 {"clause_id": "CSRC-012-A63"}
+{"clause_id": "CSRC-013-G1"}
 {"clause_id": "CSRC-013-A1"}
 {"clause_id": "CSRC-013-A2"}
 {"clause_id": "CSRC-013-A3"}
@@ -138,6 +156,7 @@
 {"clause_id": "CSRC-013-A20"}
 {"clause_id": "CSRC-013-A21"}
 {"clause_id": "CSRC-013-A22"}
+{"clause_id": "CSRC-014-G1"}
 {"clause_id": "CSRC-014-A1"}
 {"clause_id": "CSRC-014-A2"}
 {"clause_id": "CSRC-014-A3"}
@@ -173,6 +192,7 @@
 {"clause_id": "CSRC-014-A33"}
 {"clause_id": "CSRC-014-A34"}
 {"clause_id": "CSRC-014-A35"}
+{"clause_id": "CSRC-015-G1"}
 {"clause_id": "CSRC-015-A1"}
 {"clause_id": "CSRC-015-A2"}
 {"clause_id": "CSRC-015-A3"}
@@ -191,6 +211,7 @@
 {"clause_id": "CSRC-015-A16"}
 {"clause_id": "CSRC-015-A17"}
 {"clause_id": "CSRC-015-A18"}
+{"clause_id": "CSRC-016-G1"}
 {"clause_id": "CSRC-016-A1"}
 {"clause_id": "CSRC-016-A2"}
 {"clause_id": "CSRC-016-A3"}
@@ -210,6 +231,7 @@
 {"clause_id": "CSRC-016-A17"}
 {"clause_id": "CSRC-016-A18"}
 {"clause_id": "CSRC-016-A19"}
+{"clause_id": "CSRC-017-G1"}
 {"clause_id": "CSRC-017-A1"}
 {"clause_id": "CSRC-017-A2"}
 {"clause_id": "CSRC-017-A3"}
@@ -236,6 +258,7 @@
 {"clause_id": "CSRC-017-A24"}
 {"clause_id": "CSRC-017-A25"}
 {"clause_id": "CSRC-017-A26"}
+{"clause_id": "CSRC-018-G1"}
 {"clause_id": "CSRC-018-A1"}
 {"clause_id": "CSRC-018-A2"}
 {"clause_id": "CSRC-018-A3"}
@@ -295,6 +318,7 @@
 {"clause_id": "CSRC-018-A57"}
 {"clause_id": "CSRC-018-A58"}
 {"clause_id": "CSRC-018-A59"}
+{"clause_id": "CSRC-019-G1"}
 {"clause_id": "CSRC-019-A1"}
 {"clause_id": "CSRC-019-A2"}
 {"clause_id": "CSRC-019-A3"}
@@ -336,6 +360,7 @@
 {"clause_id": "CSRC-019-A39"}
 {"clause_id": "CSRC-019-A40"}
 {"clause_id": "CSRC-019-A41"}
+{"clause_id": "CSRC-020-G1"}
 {"clause_id": "CSRC-020-A1"}
 {"clause_id": "CSRC-020-A2"}
 {"clause_id": "CSRC-020-A3"}
@@ -367,6 +392,7 @@
 {"clause_id": "CSRC-020-A28-2"}
 {"clause_id": "CSRC-020-A29"}
 {"clause_id": "CSRC-020-A30"}
+{"clause_id": "CSRC-021-G1"}
 {"clause_id": "CSRC-021-A1"}
 {"clause_id": "CSRC-021-A2"}
 {"clause_id": "CSRC-021-A3"}
@@ -462,6 +488,7 @@
 {"clause_id": "CSRC-021-A93"}
 {"clause_id": "CSRC-021-A94"}
 {"clause_id": "CSRC-021-A95"}
+{"clause_id": "CSRC-022-G1"}
 {"clause_id": "CSRC-022-A1"}
 {"clause_id": "CSRC-022-A2"}
 {"clause_id": "CSRC-022-A3"}
@@ -502,6 +529,7 @@
 {"clause_id": "CSRC-022-A38"}
 {"clause_id": "CSRC-022-A39"}
 {"clause_id": "CSRC-022-A40"}
+{"clause_id": "CSRC-023-G1"}
 {"clause_id": "CSRC-023-A1"}
 {"clause_id": "CSRC-023-A2"}
 {"clause_id": "CSRC-023-A3"}
@@ -540,6 +568,7 @@
 {"clause_id": "CSRC-023-A36"}
 {"clause_id": "CSRC-023-A37"}
 {"clause_id": "CSRC-023-A38"}
+{"clause_id": "CSRC-024-G1"}
 {"clause_id": "CSRC-024-A1"}
 {"clause_id": "CSRC-024-A2"}
 {"clause_id": "CSRC-024-A3"}
@@ -598,6 +627,7 @@
 {"clause_id": "CSRC-024-A56"}
 {"clause_id": "CSRC-024-A57"}
 {"clause_id": "CSRC-024-A58"}
+{"clause_id": "GOV-001-G1"}
 {"clause_id": "GOV-001-A1"}
 {"clause_id": "GOV-001-A2"}
 {"clause_id": "GOV-001-A3"}
@@ -621,6 +651,7 @@
 {"clause_id": "GOV-001-A21"}
 {"clause_id": "GOV-001-A22"}
 {"clause_id": "GOV-001-A23"}
+{"clause_id": "GOV-002-G1"}
 {"clause_id": "GOV-002-A1"}
 {"clause_id": "GOV-002-A2"}
 {"clause_id": "GOV-002-A3"}
@@ -668,6 +699,7 @@
 {"clause_id": "GOV-002-A45"}
 {"clause_id": "GOV-002-A46"}
 {"clause_id": "GOV-002-A47"}
+{"clause_id": "GOV-003-G1"}
 {"clause_id": "GOV-003-A1"}
 {"clause_id": "GOV-003-A2"}
 {"clause_id": "GOV-003-A3"}
@@ -754,6 +786,7 @@
 {"clause_id": "GOV-003-A84"}
 {"clause_id": "GOV-003-A85"}
 {"clause_id": "GOV-003-A86"}
+{"clause_id": "GOV-004-G1"}
 {"clause_id": "GOV-004-A1"}
 {"clause_id": "GOV-004-A2"}
 {"clause_id": "GOV-004-A3"}
@@ -816,6 +849,7 @@
 {"clause_id": "GOV-004-A60"}
 {"clause_id": "GOV-004-A61"}
 {"clause_id": "GOV-004-A62"}
+{"clause_id": "GOV-005-G1"}
 {"clause_id": "GOV-005-A1"}
 {"clause_id": "GOV-005-A2"}
 {"clause_id": "GOV-005-A3"}
@@ -865,6 +899,7 @@
 {"clause_id": "GOV-005-A47"}
 {"clause_id": "GOV-005-A48"}
 {"clause_id": "GOV-005-A49"}
+{"clause_id": "GOV-006-G1"}
 {"clause_id": "GOV-006-A1"}
 {"clause_id": "GOV-006-A2"}
 {"clause_id": "GOV-006-A3"}
@@ -903,6 +938,7 @@
 {"clause_id": "GOV-006-A36"}
 {"clause_id": "GOV-006-A37"}
 {"clause_id": "GOV-006-A38"}
+{"clause_id": "GOV-007-G1"}
 {"clause_id": "GOV-007-A1"}
 {"clause_id": "GOV-007-A2"}
 {"clause_id": "GOV-007-A3"}
@@ -962,39 +998,3 @@
 {"clause_id": "GOV-007-A57"}
 {"clause_id": "GOV-007-A58"}
 {"clause_id": "GOV-007-A59"}
-{"clause_id": "GOV-007-A60"}
-{"clause_id": "GOV-007-A61"}
-{"clause_id": "GOV-007-A62"}
-{"clause_id": "GOV-007-A63"}
-{"clause_id": "GOV-007-A64"}
-{"clause_id": "GOV-007-A65"}
-{"clause_id": "GOV-007-A66"}
-{"clause_id": "GOV-007-A67"}
-{"clause_id": "GOV-007-A68"}
-{"clause_id": "GOV-007-A69"}
-{"clause_id": "GOV-007-A70"}
-{"clause_id": "GOV-007-A71"}
-{"clause_id": "GOV-007-A72"}
-{"clause_id": "GOV-007-A73"}
-{"clause_id": "GOV-007-A74"}
-{"clause_id": "GOV-007-A75"}
-{"clause_id": "GOV-007-A76"}
-{"clause_id": "GOV-007-A77"}
-{"clause_id": "GOV-007-A78"}
-{"clause_id": "GOV-007-A79"}
-{"clause_id": "GOV-007-A80"}
-{"clause_id": "GOV-007-A81"}
-{"clause_id": "GOV-007-A82"}
-{"clause_id": "GOV-007-A83"}
-{"clause_id": "GOV-007-A84"}
-{"clause_id": "GOV-007-A85"}
-{"clause_id": "GOV-007-A86"}
-{"clause_id": "GOV-007-A87"}
-{"clause_id": "GOV-007-A88"}
-{"clause_id": "GOV-007-A89"}
-{"clause_id": "GOV-007-A90"}
-{"clause_id": "GOV-007-A91"}
-{"clause_id": "GOV-007-A92"}
-{"clause_id": "GOV-007-A93"}
-{"clause_id": "GOV-007-A94"}
-{"clause_id": "GOV-007-A95"}
