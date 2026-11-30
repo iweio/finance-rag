@@ -36,8 +36,15 @@ MILVUS_PORT = int(os.environ.get("MILVUS_PORT", "19530"))
 MILVUS_COLLECTION = os.environ.get("MILVUS_COLLECTION", "finance_clause")
 
 SEARCH_EF = 256
-RERANK_TOP_N = 50
+RERANK_TOP_N = int(os.environ.get("RERANK_TOP_N", "50"))
+# search 只需要按页给结果，不必对全部候选跑 cross-encoder（CPU 约 0.7s/条）。
+# 只重排前 N 条，其余保持 RRF 顺序，total/分页不受影响。
+SEARCH_RERANK_N = int(os.environ.get("SEARCH_RERANK_N", "20"))
+# chat 同理：最终只用 top_k=5，重排全部 50 条只是白算 40 秒。
+RETRIEVE_RERANK_N = int(os.environ.get("RETRIEVE_RERANK_N", "20"))
 RERANK_FINAL_K = 10
+# cross-encoder 批内会按最长序列补 padding；批量 32 时被长条文拖慢一倍以上
+RERANK_BATCH_SIZE = int(os.environ.get("RERANK_BATCH_SIZE", "4"))
 RRF_K = 60
 
 OUTPUT_FIELDS = [
@@ -48,6 +55,18 @@ OUTPUT_FIELDS = [
     # service 只能硬编码 None/0，前端拿到的是空文号、空公布日、fetched_at=0。
     "doc_number", "publish_date", "expire_date", "fetched_at", "chunk_type",
 ]
+
+
+def _pick_device(env_name: str) -> str:
+    """EMBED_DEVICE/RERANK_DEVICE：auto 时有 CUDA 用 CUDA，否则 CPU。"""
+    want = os.environ.get(env_name, "auto").strip().lower()
+    if want and want != "auto":
+        return want
+    try:
+        import torch
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    except Exception:
+        return "cpu"
 
 
 class Retriever:
@@ -82,7 +101,9 @@ class Retriever:
         except ImportError:
             raise RagError("RETRIEVE_FAILED",
                            "缺 sentence-transformers。pip install sentence-transformers")
-        self._embed_model = SentenceTransformer(EMBED_MODEL, device="cpu")
+        device = _pick_device("EMBED_DEVICE")
+        self._embed_model = SentenceTransformer(EMBED_MODEL, device=device)
+        logger.info("embedding 模型就绪：%s device=%s", EMBED_MODEL, device)
 
     def _load_reranker(self) -> None:
         if self._reranker is not None:
@@ -93,7 +114,12 @@ class Retriever:
             raise RagError("RETRIEVE_FAILED",
                            "缺 sentence-transformers。pip install sentence-transformers")
         model_name = os.environ.get("RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
-        self._reranker = CrossEncoder(model_name, device="cpu")
+        # 该模型 tokenizer 上限 8192，不设 max_length 时会把长条文整段编码，
+        # CPU 上单条约 0.8s；截到 512 token 是 bge reranker 的常规用法。
+        max_length = int(os.environ.get("RERANK_MAX_LENGTH", "512"))
+        device = _pick_device("RERANK_DEVICE")
+        self._reranker = CrossEncoder(model_name, device=device, max_length=max_length)
+        logger.info("rerank 模型就绪：%s device=%s", model_name, device)
 
     def _build_bm25(self) -> None:
         if self._bm25 is not None:
@@ -256,7 +282,9 @@ class Retriever:
         self._load_reranker()
         pairs = [(question, h.get("text", "")) for h in hits]
         try:
-            scores = self._reranker.predict(pairs, show_progress_bar=False)
+            scores = self._reranker.predict(
+                pairs, show_progress_bar=False, batch_size=RERANK_BATCH_SIZE,
+            )
         except Exception as e:
             raise RagError("RETRIEVE_FAILED", f"Rerank 失败: {e}") from e
 
@@ -346,7 +374,8 @@ class Retriever:
         bm25_hits = self._bm25_search(question, expr, fetch_k)
         fused = self._rrf_fusion(vec_hits, bm25_hits, fetch_k)
         # 先多留一倍候选，GraphRAG 才有重排空间；最后一刀到 top_k
-        reranked = self._rerank(question, fused, max(top_k * 2, 10))
+        head = fused[:RETRIEVE_RERANK_N]
+        reranked = self._rerank(question, head, max(top_k * 2, 10))
         reranked = self._graph_expand(question, reranked)
         reranked = self._graph_rerank(reranked, top_k)
         return [self._hit_to_brief(h) for h in reranked]
@@ -362,7 +391,10 @@ class Retriever:
         vec_hits = self._vector_search(query_vec, expr, fetch_k)
         bm25_hits = self._bm25_search(keyword, expr, fetch_k)
         fused = self._rrf_fusion(vec_hits, bm25_hits, fetch_k)
-        reranked = self._rerank(keyword, fused, fetch_k)
+        head = fused[:SEARCH_RERANK_N]
+        reranked = self._rerank(keyword, head, len(head))
+        seen_ids = {h["clause_id"] for h in reranked}
+        reranked += [h for h in fused if h["clause_id"] not in seen_ids]
         reranked = self._graph_expand(keyword, reranked)
         reranked = self._graph_rerank(reranked, fetch_k)
 

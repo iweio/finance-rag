@@ -111,6 +111,14 @@ services:
       EMBED_DIM: "${EMBED_DIM:-1024}"
       QUERY_PREFIX: ${QUERY_PREFIX:-为这个句子生成表示以用于检索相关文章：}
       RERANK_MODEL: ${RERANK_MODEL:-BAAI/bge-reranker-v2-m3}
+      RERANK_MAX_LENGTH: "${RERANK_MAX_LENGTH:-512}"
+      RERANK_BATCH_SIZE: "${RERANK_BATCH_SIZE:-4}"
+      # auto：有 CUDA 用 CUDA，没有就 CPU；无 GPU 的机器不用改任何配置
+      EMBED_DEVICE: ${EMBED_DEVICE:-auto}
+      RERANK_DEVICE: ${RERANK_DEVICE:-auto}
+      RERANK_TOP_N: "${RERANK_TOP_N:-50}"
+      SEARCH_RERANK_N: "${SEARCH_RERANK_N:-20}"
+      RETRIEVE_RERANK_N: "${RETRIEVE_RERANK_N:-20}"
       LLM_PROVIDER: ${LLM_PROVIDER:-dashscope}
       LLM_MODEL: ${LLM_MODEL:-qwen-plus}
       LLM_API_KEY: ${LLM_API_KEY:-}

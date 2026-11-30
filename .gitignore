@@ -81,3 +81,11 @@ _队友更新_20261129/
 kg/out/nodes.jsonl
 kg/out/edges.jsonl
 kg/out/train/
+
+# ---- 本地临时产物与全量副本 ----
+.tmp-probe/
+.tmp-slice-check/
+产出/测试_chunks/
+产出/测试_embeddings/
+产出/全量_chunks/
+产出/全量_embeddings/
