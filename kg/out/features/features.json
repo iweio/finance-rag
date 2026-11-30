@@ -1,0 +1,35 @@
+{
+  "dim": 1024,
+  "types": {
+    "Clause": {
+      "rows": 8352,
+      "zero_rows": 0,
+      "file": "features/Clause.npy"
+    },
+    "Chapter": {
+      "rows": 922,
+      "zero_rows": 0,
+      "file": "features/Chapter.npy"
+    },
+    "Doc": {
+      "rows": 159,
+      "zero_rows": 6,
+      "file": "features/Doc.npy"
+    },
+    "Agency": {
+      "rows": 23,
+      "zero_rows": 0,
+      "file": "features/Agency.npy"
+    },
+    "TopicTag": {
+      "rows": 22,
+      "zero_rows": 0,
+      "file": "features/TopicTag.npy"
+    },
+    "ExternalLaw": {
+      "rows": 282,
+      "zero_rows": 0,
+      "file": "features/ExternalLaw.npy"
+    }
+  }
+}

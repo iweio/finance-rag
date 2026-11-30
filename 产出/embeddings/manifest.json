@@ -3,7 +3,7 @@
   "dim": 1024,
   "normalize": true,
   "query_prefix_used": false,
-  "shard": 1000,
-  "shards": 9,
+  "shard": 500,
+  "shards": 18,
   "total": 8669
 }
