@@ -1,0 +1,805 @@
+{
+  "name": "RAG全量Markdown切片数据",
+  "created_at": "2026-11-26T14:27:30",
+  "source": "产出/全量_chunks",
+  "document_count": 159,
+  "chunk_count": 8669,
+  "unique_clause_id_count": 8669,
+  "files": [
+    {
+      "file": "BSE-001.jsonl",
+      "chunks": 387,
+      "bytes": 685286
+    },
+    {
+      "file": "CAC-001.jsonl",
+      "chunks": 24,
+      "bytes": 28668
+    },
+    {
+      "file": "CSRC-001.jsonl",
+      "chunks": 69,
+      "bytes": 109485
+    },
+    {
+      "file": "CSRC-002.jsonl",
+      "chunks": 47,
+      "bytes": 89261
+    },
+    {
+      "file": "CSRC-003.jsonl",
+      "chunks": 91,
+      "bytes": 177956
+    },
+    {
+      "file": "CSRC-004.jsonl",
+      "chunks": 76,
+      "bytes": 113859
+    },
+    {
+      "file": "CSRC-005.jsonl",
+      "chunks": 64,
+      "bytes": 141680
+    },
+    {
+      "file": "CSRC-006.jsonl",
+      "chunks": 29,
+      "bytes": 39219
+    },
+    {
+      "file": "CSRC-007.jsonl",
+      "chunks": 63,
+      "bytes": 89283
+    },
+    {
+      "file": "CSRC-008.jsonl",
+      "chunks": 36,
+      "bytes": 46847
+    },
+    {
+      "file": "CSRC-009.jsonl",
+      "chunks": 81,
+      "bytes": 129114
+    },
+    {
+      "file": "CSRC-010.jsonl",
+      "chunks": 44,
+      "bytes": 72434
+    },
+    {
+      "file": "CSRC-011.jsonl",
+      "chunks": 60,
+      "bytes": 98788
+    },
+    {
+      "file": "CSRC-012.jsonl",
+      "chunks": 64,
+      "bytes": 122039
+    },
+    {
+      "file": "CSRC-013.jsonl",
+      "chunks": 23,
+      "bytes": 31895
+    },
+    {
+      "file": "CSRC-014.jsonl",
+      "chunks": 36,
+      "bytes": 52210
+    },
+    {
+      "file": "CSRC-015.jsonl",
+      "chunks": 19,
+      "bytes": 31510
+    },
+    {
+      "file": "CSRC-016.jsonl",
+      "chunks": 20,
+      "bytes": 25500
+    },
+    {
+      "file": "CSRC-017.jsonl",
+      "chunks": 27,
+      "bytes": 36933
+    },
+    {
+      "file": "CSRC-018.jsonl",
+      "chunks": 60,
+      "bytes": 103027
+    },
+    {
+      "file": "CSRC-019.jsonl",
+      "chunks": 42,
+      "bytes": 57611
+    },
+    {
+      "file": "CSRC-020.jsonl",
+      "chunks": 32,
+      "bytes": 57396
+    },
+    {
+      "file": "CSRC-021.jsonl",
+      "chunks": 96,
+      "bytes": 140920
+    },
+    {
+      "file": "CSRC-022.jsonl",
+      "chunks": 41,
+      "bytes": 71310
+    },
+    {
+      "file": "CSRC-023.jsonl",
+      "chunks": 39,
+      "bytes": 66900
+    },
+    {
+      "file": "CSRC-024.jsonl",
+      "chunks": 59,
+      "bytes": 119099
+    },
+    {
+      "file": "GOV-001.jsonl",
+      "chunks": 24,
+      "bytes": 32050
+    },
+    {
+      "file": "GOV-002.jsonl",
+      "chunks": 48,
+      "bytes": 65957
+    },
+    {
+      "file": "GOV-003.jsonl",
+      "chunks": 87,
+      "bytes": 141380
+    },
+    {
+      "file": "GOV-004.jsonl",
+      "chunks": 63,
+      "bytes": 102603
+    },
+    {
+      "file": "GOV-005.jsonl",
+      "chunks": 50,
+      "bytes": 64416
+    },
+    {
+      "file": "GOV-006.jsonl",
+      "chunks": 39,
+      "bytes": 56215
+    },
+    {
+      "file": "GOV-007.jsonl",
+      "chunks": 98,
+      "bytes": 142768
+    },
+    {
+      "file": "GOV-008.jsonl",
+      "chunks": 22,
+      "bytes": 33815
+    },
+    {
+      "file": "GOV-009.jsonl",
+      "chunks": 41,
+      "bytes": 58347
+    },
+    {
+      "file": "GOV-010.jsonl",
+      "chunks": 74,
+      "bytes": 97952
+    },
+    {
+      "file": "GOV-011.jsonl",
+      "chunks": 41,
+      "bytes": 40624
+    },
+    {
+      "file": "GOV-012.jsonl",
+      "chunks": 34,
+      "bytes": 41888
+    },
+    {
+      "file": "GOV-013.jsonl",
+      "chunks": 47,
+      "bytes": 62535
+    },
+    {
+      "file": "GOV-014.jsonl",
+      "chunks": 39,
+      "bytes": 44906
+    },
+    {
+      "file": "GOV-015.jsonl",
+      "chunks": 35,
+      "bytes": 36308
+    },
+    {
+      "file": "GOV-016.jsonl",
+      "chunks": 33,
+      "bytes": 54000
+    },
+    {
+      "file": "NFRA-001.jsonl",
+      "chunks": 103,
+      "bytes": 159833
+    },
+    {
+      "file": "NFRA-002.jsonl",
+      "chunks": 38,
+      "bytes": 57569
+    },
+    {
+      "file": "NFRA-003.jsonl",
+      "chunks": 29,
+      "bytes": 39873
+    },
+    {
+      "file": "NFRA-004.jsonl",
+      "chunks": 71,
+      "bytes": 123294
+    },
+    {
+      "file": "NFRA-005.jsonl",
+      "chunks": 45,
+      "bytes": 59554
+    },
+    {
+      "file": "NFRA-006.jsonl",
+      "chunks": 35,
+      "bytes": 54964
+    },
+    {
+      "file": "NFRA-007.jsonl",
+      "chunks": 30,
+      "bytes": 43930
+    },
+    {
+      "file": "NFRA-008.jsonl",
+      "chunks": 27,
+      "bytes": 41482
+    },
+    {
+      "file": "NFRA-009.jsonl",
+      "chunks": 42,
+      "bytes": 66858
+    },
+    {
+      "file": "NFRA-010.jsonl",
+      "chunks": 7,
+      "bytes": 8166
+    },
+    {
+      "file": "NFRA-011.jsonl",
+      "chunks": 5,
+      "bytes": 21123
+    },
+    {
+      "file": "NFRA-012.jsonl",
+      "chunks": 5,
+      "bytes": 21435
+    },
+    {
+      "file": "NFRA-013.jsonl",
+      "chunks": 4,
+      "bytes": 19187
+    },
+    {
+      "file": "NFRA-014.jsonl",
+      "chunks": 46,
+      "bytes": 80813
+    },
+    {
+      "file": "NFRA-015.jsonl",
+      "chunks": 25,
+      "bytes": 37001
+    },
+    {
+      "file": "NFRA-016.jsonl",
+      "chunks": 208,
+      "bytes": 345401
+    },
+    {
+      "file": "NPC-001.jsonl",
+      "chunks": 54,
+      "bytes": 60416
+    },
+    {
+      "file": "NPC-002.jsonl",
+      "chunks": 186,
+      "bytes": 243312
+    },
+    {
+      "file": "NPC-003.jsonl",
+      "chunks": 75,
+      "bytes": 83342
+    },
+    {
+      "file": "NPC-004.jsonl",
+      "chunks": 52,
+      "bytes": 56571
+    },
+    {
+      "file": "NPC-005.jsonl",
+      "chunks": 66,
+      "bytes": 105335
+    },
+    {
+      "file": "NPC-006.jsonl",
+      "chunks": 96,
+      "bytes": 120643
+    },
+    {
+      "file": "NPC-007.jsonl",
+      "chunks": 156,
+      "bytes": 241159
+    },
+    {
+      "file": "NPC-008.jsonl",
+      "chunks": 99,
+      "bytes": 122656
+    },
+    {
+      "file": "NPC-009.jsonl",
+      "chunks": 155,
+      "bytes": 232758
+    },
+    {
+      "file": "NPC-010.jsonl",
+      "chunks": 228,
+      "bytes": 342766
+    },
+    {
+      "file": "NPC-011.jsonl",
+      "chunks": 111,
+      "bytes": 117846
+    },
+    {
+      "file": "NPC-012.jsonl",
+      "chunks": 53,
+      "bytes": 70444
+    },
+    {
+      "file": "PBC-001.jsonl",
+      "chunks": 83,
+      "bytes": 171527
+    },
+    {
+      "file": "PBC-002.jsonl",
+      "chunks": 13,
+      "bytes": 15409
+    },
+    {
+      "file": "PBC-003.jsonl",
+      "chunks": 38,
+      "bytes": 63473
+    },
+    {
+      "file": "PBC-004.jsonl",
+      "chunks": 7,
+      "bytes": 17871
+    },
+    {
+      "file": "PBC-005.jsonl",
+      "chunks": 42,
+      "bytes": 61301
+    },
+    {
+      "file": "PBC-006.jsonl",
+      "chunks": 23,
+      "bytes": 47648
+    },
+    {
+      "file": "PBC-007.jsonl",
+      "chunks": 43,
+      "bytes": 48115
+    },
+    {
+      "file": "PBC-008.jsonl",
+      "chunks": 15,
+      "bytes": 20449
+    },
+    {
+      "file": "PBC-009.jsonl",
+      "chunks": 22,
+      "bytes": 38028
+    },
+    {
+      "file": "PBC-010.jsonl",
+      "chunks": 12,
+      "bytes": 19367
+    },
+    {
+      "file": "PBC-011.jsonl",
+      "chunks": 6,
+      "bytes": 22946
+    },
+    {
+      "file": "PBC-012.jsonl",
+      "chunks": 40,
+      "bytes": 204805
+    },
+    {
+      "file": "PBC-013.jsonl",
+      "chunks": 16,
+      "bytes": 42232
+    },
+    {
+      "file": "PBC-014.jsonl",
+      "chunks": 73,
+      "bytes": 106481
+    },
+    {
+      "file": "PBC-015.jsonl",
+      "chunks": 8,
+      "bytes": 35756
+    },
+    {
+      "file": "PBC-016.jsonl",
+      "chunks": 6,
+      "bytes": 22040
+    },
+    {
+      "file": "PBC-017.jsonl",
+      "chunks": 20,
+      "bytes": 29002
+    },
+    {
+      "file": "PBC-018.jsonl",
+      "chunks": 32,
+      "bytes": 53509
+    },
+    {
+      "file": "PBC-019.jsonl",
+      "chunks": 26,
+      "bytes": 50180
+    },
+    {
+      "file": "PBC-020.jsonl",
+      "chunks": 3,
+      "bytes": 6712
+    },
+    {
+      "file": "PBC-021.jsonl",
+      "chunks": 9,
+      "bytes": 19133
+    },
+    {
+      "file": "PBC-022.jsonl",
+      "chunks": 10,
+      "bytes": 18048
+    },
+    {
+      "file": "PBC-023.jsonl",
+      "chunks": 3,
+      "bytes": 5655
+    },
+    {
+      "file": "PBC-024.jsonl",
+      "chunks": 27,
+      "bytes": 71724
+    },
+    {
+      "file": "PBC-025.jsonl",
+      "chunks": 18,
+      "bytes": 23104
+    },
+    {
+      "file": "PBC-026.jsonl",
+      "chunks": 53,
+      "bytes": 122190
+    },
+    {
+      "file": "PBC-027.jsonl",
+      "chunks": 59,
+      "bytes": 99420
+    },
+    {
+      "file": "PBC-028.jsonl",
+      "chunks": 6,
+      "bytes": 22542
+    },
+    {
+      "file": "PBC-029.jsonl",
+      "chunks": 37,
+      "bytes": 70595
+    },
+    {
+      "file": "PBC-030.jsonl",
+      "chunks": 40,
+      "bytes": 68262
+    },
+    {
+      "file": "PBC-031.jsonl",
+      "chunks": 11,
+      "bytes": 13375
+    },
+    {
+      "file": "PBC-032.jsonl",
+      "chunks": 19,
+      "bytes": 28883
+    },
+    {
+      "file": "PBC-033.jsonl",
+      "chunks": 14,
+      "bytes": 28070
+    },
+    {
+      "file": "PBC-034.jsonl",
+      "chunks": 33,
+      "bytes": 54838
+    },
+    {
+      "file": "PBC-035.jsonl",
+      "chunks": 7,
+      "bytes": 38140
+    },
+    {
+      "file": "PBC-036.jsonl",
+      "chunks": 46,
+      "bytes": 53007
+    },
+    {
+      "file": "PBC-037.jsonl",
+      "chunks": 55,
+      "bytes": 67871
+    },
+    {
+      "file": "PBC-038.jsonl",
+      "chunks": 34,
+      "bytes": 37470
+    },
+    {
+      "file": "PBC-039.jsonl",
+      "chunks": 41,
+      "bytes": 56181
+    },
+    {
+      "file": "PBC-040.jsonl",
+      "chunks": 57,
+      "bytes": 113948
+    },
+    {
+      "file": "PBC-041.jsonl",
+      "chunks": 69,
+      "bytes": 112824
+    },
+    {
+      "file": "PBC-042.jsonl",
+      "chunks": 55,
+      "bytes": 85409
+    },
+    {
+      "file": "PBC-043.jsonl",
+      "chunks": 54,
+      "bytes": 61321
+    },
+    {
+      "file": "PBC-044.jsonl",
+      "chunks": 35,
+      "bytes": 39520
+    },
+    {
+      "file": "PBC-045.jsonl",
+      "chunks": 49,
+      "bytes": 100915
+    },
+    {
+      "file": "PBC-046.jsonl",
+      "chunks": 78,
+      "bytes": 164918
+    },
+    {
+      "file": "PBC-047.jsonl",
+      "chunks": 42,
+      "bytes": 88417
+    },
+    {
+      "file": "PBC-048.jsonl",
+      "chunks": 36,
+      "bytes": 40213
+    },
+    {
+      "file": "PBC-049.jsonl",
+      "chunks": 57,
+      "bytes": 104281
+    },
+    {
+      "file": "PBC-050.jsonl",
+      "chunks": 34,
+      "bytes": 65309
+    },
+    {
+      "file": "PBC-051.jsonl",
+      "chunks": 17,
+      "bytes": 20079
+    },
+    {
+      "file": "PBC-052.jsonl",
+      "chunks": 32,
+      "bytes": 41486
+    },
+    {
+      "file": "PBC-053.jsonl",
+      "chunks": 13,
+      "bytes": 18293
+    },
+    {
+      "file": "PBC-054.jsonl",
+      "chunks": 4,
+      "bytes": 5170
+    },
+    {
+      "file": "PBC-055.jsonl",
+      "chunks": 21,
+      "bytes": 32638
+    },
+    {
+      "file": "PBC-056.jsonl",
+      "chunks": 26,
+      "bytes": 36522
+    },
+    {
+      "file": "PBC-057.jsonl",
+      "chunks": 45,
+      "bytes": 57915
+    },
+    {
+      "file": "PBC-058.jsonl",
+      "chunks": 5,
+      "bytes": 12807
+    },
+    {
+      "file": "PBC-059.jsonl",
+      "chunks": 23,
+      "bytes": 47713
+    },
+    {
+      "file": "PBC-060.jsonl",
+      "chunks": 49,
+      "bytes": 102689
+    },
+    {
+      "file": "PBC-061.jsonl",
+      "chunks": 31,
+      "bytes": 45000
+    },
+    {
+      "file": "PBC-062.jsonl",
+      "chunks": 41,
+      "bytes": 83002
+    },
+    {
+      "file": "PBC-063.jsonl",
+      "chunks": 30,
+      "bytes": 56532
+    },
+    {
+      "file": "PBC-064.jsonl",
+      "chunks": 26,
+      "bytes": 53295
+    },
+    {
+      "file": "PBC-065.jsonl",
+      "chunks": 5,
+      "bytes": 19925
+    },
+    {
+      "file": "PBC-066.jsonl",
+      "chunks": 11,
+      "bytes": 20047
+    },
+    {
+      "file": "PBC-067.jsonl",
+      "chunks": 29,
+      "bytes": 40344
+    },
+    {
+      "file": "PBC-068.jsonl",
+      "chunks": 13,
+      "bytes": 18481
+    },
+    {
+      "file": "PBC-069.jsonl",
+      "chunks": 10,
+      "bytes": 16914
+    },
+    {
+      "file": "PBC-070.jsonl",
+      "chunks": 14,
+      "bytes": 21904
+    },
+    {
+      "file": "PBC-071.jsonl",
+      "chunks": 24,
+      "bytes": 25020
+    },
+    {
+      "file": "PBC-072.jsonl",
+      "chunks": 23,
+      "bytes": 24327
+    },
+    {
+      "file": "PBC-073.jsonl",
+      "chunks": 20,
+      "bytes": 27316
+    },
+    {
+      "file": "PBC-074.jsonl",
+      "chunks": 69,
+      "bytes": 169645
+    },
+    {
+      "file": "PBC-075.jsonl",
+      "chunks": 78,
+      "bytes": 309317
+    },
+    {
+      "file": "SPC-001.jsonl",
+      "chunks": 13,
+      "bytes": 30416
+    },
+    {
+      "file": "SPC-002.jsonl",
+      "chunks": 64,
+      "bytes": 80690
+    },
+    {
+      "file": "SPC-003.jsonl",
+      "chunks": 11,
+      "bytes": 15609
+    },
+    {
+      "file": "SPC-004.jsonl",
+      "chunks": 7,
+      "bytes": 10669
+    },
+    {
+      "file": "SPC-005.jsonl",
+      "chunks": 27,
+      "bytes": 40527
+    },
+    {
+      "file": "SPC-006.jsonl",
+      "chunks": 22,
+      "bytes": 31973
+    },
+    {
+      "file": "SPC-007.jsonl",
+      "chunks": 22,
+      "bytes": 32439
+    },
+    {
+      "file": "SSE-001.jsonl",
+      "chunks": 351,
+      "bytes": 746297
+    },
+    {
+      "file": "SSE-002.jsonl",
+      "chunks": 179,
+      "bytes": 224439
+    },
+    {
+      "file": "SSE-003.jsonl",
+      "chunks": 2,
+      "bytes": 6459
+    },
+    {
+      "file": "SSE-004.jsonl",
+      "chunks": 152,
+      "bytes": 206621
+    },
+    {
+      "file": "SSE-005.jsonl",
+      "chunks": 534,
+      "bytes": 952941
+    },
+    {
+      "file": "SZSE-001.jsonl",
+      "chunks": 160,
+      "bytes": 200922
+    },
+    {
+      "file": "SZSE-002.jsonl",
+      "chunks": 395,
+      "bytes": 733492
+    }
+  ]
+}

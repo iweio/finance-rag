@@ -1,0 +1,715 @@
+{
+  "graph_rerank": "1",
+  "k": 5,
+  "n": 47,
+  "top1": 0.7872340425531915,
+  "topk": 1.0,
+  "mrr": 0.8794326241134752,
+  "rows": [
+    {
+      "qid": "Q01",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-001-A19",
+        "GOV-001-A18",
+        "GOV-001-A5",
+        "GOV-001-A3",
+        "GOV-001-A14"
+      ],
+      "expect": [
+        "GOV-001-A19"
+      ]
+    },
+    {
+      "qid": "Q02",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-002-A7",
+        "GOV-002-A46",
+        "GOV-002-A10",
+        "GOV-002-A6",
+        "PBC-043-A51"
+      ],
+      "expect": [
+        "GOV-002-A7"
+      ]
+    },
+    {
+      "qid": "Q03",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-002-A10",
+        "GOV-002-A46",
+        "PBC-057-A6",
+        "PBC-057-A14",
+        "PBC-057-A16"
+      ],
+      "expect": [
+        "GOV-002-A10"
+      ]
+    },
+    {
+      "qid": "Q04",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-002-A25",
+        "PBC-043-A26",
+        "GOV-002-A26",
+        "PBC-043-A18",
+        "GOV-002-A34"
+      ],
+      "expect": [
+        "GOV-002-A25"
+      ]
+    },
+    {
+      "qid": "Q05",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-002-A26",
+        "GOV-002-A25",
+        "PBC-036-A22",
+        "NFRA-016-A167",
+        "PBC-036-A23"
+      ],
+      "expect": [
+        "GOV-002-A26"
+      ]
+    },
+    {
+      "qid": "Q06",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-005-A7",
+        "GOV-005-A10",
+        "NFRA-001-A8R3",
+        "NFRA-001-A7",
+        "GOV-005-A9"
+      ],
+      "expect": [
+        "GOV-005-A7"
+      ]
+    },
+    {
+      "qid": "Q07",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-005-A10",
+        "GOV-005-A9",
+        "NFRA-001-A4",
+        "GOV-005-A7",
+        "GOV-005-A37"
+      ],
+      "expect": [
+        "GOV-005-A10"
+      ]
+    },
+    {
+      "qid": "Q08",
+      "type": "fact",
+      "rank": 2,
+      "hits": [
+        "NFRA-001-A15R2",
+        "GOV-005-A15",
+        "NFRA-001-A16R2",
+        "GOV-005-A16",
+        "NFRA-001-A8R3"
+      ],
+      "expect": [
+        "GOV-005-A15"
+      ]
+    },
+    {
+      "qid": "Q09",
+      "type": "fact",
+      "rank": 2,
+      "hits": [
+        "NFRA-001-A16R2",
+        "GOV-005-A16",
+        "GOV-005-A17",
+        "NFRA-001-A18R2",
+        "GOV-005-A15"
+      ],
+      "expect": [
+        "GOV-005-A16"
+      ]
+    },
+    {
+      "qid": "Q10",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-005-A17",
+        "GOV-005-A40",
+        "SSE-001-6.2.1",
+        "SSE-001-6.2.4",
+        "SZSE-002-9.5"
+      ],
+      "expect": [
+        "GOV-005-A17"
+      ]
+    },
+    {
+      "qid": "Q11",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-010-A8",
+        "PBC-037-A25",
+        "NPC-006-A13",
+        "GOV-010-A40",
+        "PBC-023-S1"
+      ],
+      "expect": [
+        "GOV-010-A8"
+      ]
+    },
+    {
+      "qid": "Q12",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "BSE-001-2.1.2",
+        "BSE-001-2.1.4",
+        "CSRC-009-A17",
+        "CSRC-009-A24",
+        "NPC-010-A22"
+      ],
+      "expect": [
+        "BSE-001-2.1.2"
+      ]
+    },
+    {
+      "qid": "Q13",
+      "type": "fact",
+      "rank": 2,
+      "hits": [
+        "SSE-005-3.1.2",
+        "BSE-001-2.1.3",
+        "SZSE-002-2.1.2",
+        "SSE-005-3.1.6",
+        "SZSE-002-2.1.5"
+      ],
+      "expect": [
+        "BSE-001-2.1.3"
+      ]
+    },
+    {
+      "qid": "Q14",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "BSE-001-2.1.8",
+        "SZSE-002-2.1.8",
+        "SSE-005-3.1.11",
+        "SSE-005-10.2.10",
+        "SZSE-002-10.8.8"
+      ],
+      "expect": [
+        "BSE-001-2.1.8"
+      ]
+    },
+    {
+      "qid": "Q15",
+      "type": "fact",
+      "rank": 3,
+      "hits": [
+        "SSE-005-3.1.12",
+        "SZSE-002-2.1.9",
+        "BSE-001-2.1.9",
+        "SZSE-002-2.2.4",
+        "SSE-005-3.2.8"
+      ],
+      "expect": [
+        "BSE-001-2.1.9"
+      ]
+    },
+    {
+      "qid": "Q16",
+      "type": "fact",
+      "rank": 2,
+      "hits": [
+        "SSE-001-6.3.15",
+        "BSE-001-2.3.5",
+        "BSE-001-2.3.3",
+        "SSE-001-6.3.11",
+        "SSE-001-6.3.23"
+      ],
+      "expect": [
+        "BSE-001-2.3.5"
+      ]
+    },
+    {
+      "qid": "Q17",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "BSE-001-3.2.14",
+        "SZSE-002-3.2.7",
+        "SSE-005-12.2.10",
+        "SSE-001-6.3.25",
+        "SZSE-002-3.2.8"
+      ],
+      "expect": [
+        "BSE-001-3.2.14"
+      ]
+    },
+    {
+      "qid": "Q18",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "BSE-001-3.2.15",
+        "SZSE-002-3.2.8",
+        "SZSE-002-3.2.12",
+        "BSE-001-3.2.16",
+        "SSE-005-12.2.15"
+      ],
+      "expect": [
+        "BSE-001-3.2.15"
+      ]
+    },
+    {
+      "qid": "Q19",
+      "type": "fact",
+      "rank": 3,
+      "hits": [
+        "SSE-001-2.1.4",
+        "SSE-005-4.2.7",
+        "BSE-001-4.1.8",
+        "SZSE-002-4.1.5",
+        "SSE-005-4.6.7"
+      ],
+      "expect": [
+        "BSE-001-4.1.8"
+      ]
+    },
+    {
+      "qid": "Q20",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "BSE-001-4.2.3",
+        "SSE-001-3.2.3",
+        "BSE-001-4.1.22",
+        "BSE-001-12.1-2",
+        "SZSE-002-4.1.8"
+      ],
+      "expect": [
+        "BSE-001-4.2.3"
+      ]
+    },
+    {
+      "qid": "Q21",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "BSE-001-4.5.6",
+        "SZSE-002-4.4.10",
+        "SSE-005-4.6.11",
+        "SZSE-002-4.4.9",
+        "BSE-001-4.5.5"
+      ],
+      "expect": [
+        "BSE-001-4.5.6"
+      ]
+    },
+    {
+      "qid": "Q22",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-012-A14",
+        "GOV-013-A29",
+        "NPC-002-A23",
+        "NPC-002-A25",
+        "NPC-002-A58"
+      ],
+      "expect": [
+        "GOV-012-A14"
+      ]
+    },
+    {
+      "qid": "Q23",
+      "type": "fact",
+      "rank": 2,
+      "hits": [
+        "GOV-013-A16",
+        "GOV-013-A14",
+        "NPC-002-A58",
+        "GOV-013-A17",
+        "NPC-002-A52"
+      ],
+      "expect": [
+        "GOV-013-A14"
+      ]
+    },
+    {
+      "qid": "Q24",
+      "type": "fact",
+      "rank": 3,
+      "hits": [
+        "SPC-006-A15",
+        "GOV-013-A29",
+        "GOV-013-A28",
+        "NPC-002-A25",
+        "NPC-002-A22"
+      ],
+      "expect": [
+        "GOV-013-A28"
+      ]
+    },
+    {
+      "qid": "Q25",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-013-A29",
+        "NPC-002-A24",
+        "NPC-002-A23",
+        "GOV-013-A20",
+        "SPC-006-A15"
+      ],
+      "expect": [
+        "GOV-013-A29"
+      ]
+    },
+    {
+      "qid": "Q26",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "NFRA-003-A10",
+        "NFRA-003-A17",
+        "NFRA-003-A14",
+        "NFRA-003-A9",
+        "NFRA-003-A12"
+      ],
+      "expect": [
+        "NFRA-003-A10"
+      ]
+    },
+    {
+      "qid": "Q27",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "NFRA-003-A13",
+        "NFRA-003-A3",
+        "NPC-002-A69",
+        "NPC-002-A97",
+        "NFRA-003-A14"
+      ],
+      "expect": [
+        "NFRA-003-A13"
+      ]
+    },
+    {
+      "qid": "Q28",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "PBC-018-A7",
+        "PBC-019-A9",
+        "PBC-018-A22",
+        "PBC-018-A8",
+        "PBC-044-A14"
+      ],
+      "expect": [
+        "PBC-018-A7"
+      ]
+    },
+    {
+      "qid": "Q29",
+      "type": "fact",
+      "rank": 2,
+      "hits": [
+        "PBC-038-A2",
+        "PBC-038-A3",
+        "PBC-038-A31",
+        "PBC-048-A23",
+        "PBC-038-A10"
+      ],
+      "expect": [
+        "PBC-038-A3"
+      ]
+    },
+    {
+      "qid": "Q30",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "PBC-038-A12",
+        "PBC-038-A11",
+        "PBC-038-A10",
+        "PBC-038-A4",
+        "PBC-018-A26"
+      ],
+      "expect": [
+        "PBC-038-A12"
+      ]
+    },
+    {
+      "qid": "Q31",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "PBC-048-A18",
+        "PBC-048-A22",
+        "PBC-048-A23",
+        "PBC-048-A13",
+        "PBC-018-A26"
+      ],
+      "expect": [
+        "PBC-048-A18"
+      ]
+    },
+    {
+      "qid": "Q32",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "PBC-022-S5",
+        "PBC-022-S3",
+        "PBC-022-S7",
+        "PBC-038-A18",
+        "PBC-022-S6"
+      ],
+      "expect": [
+        "PBC-022-S5"
+      ]
+    },
+    {
+      "qid": "Q33",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "PBC-066-S4",
+        "PBC-042-A46",
+        "PBC-066-S5",
+        "PBC-027-A24",
+        "PBC-064-A9"
+      ],
+      "expect": [
+        "PBC-066-S4"
+      ]
+    },
+    {
+      "qid": "Q34",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "CAC-001-A9",
+        "CAC-001-A11",
+        "CAC-001-A12",
+        "CAC-001-A13",
+        "CAC-001-A15"
+      ],
+      "expect": [
+        "CAC-001-A9"
+      ]
+    },
+    {
+      "qid": "Q35",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "CAC-001-A11",
+        "CAC-001-A9",
+        "CAC-001-A12",
+        "PBC-050-A17",
+        "CAC-001-A14"
+      ],
+      "expect": [
+        "CAC-001-A11"
+      ]
+    },
+    {
+      "qid": "Q36",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "CAC-001-A12",
+        "CAC-001-A11",
+        "CAC-001-A9",
+        "CAC-001-A13",
+        "CAC-001-A16"
+      ],
+      "expect": [
+        "CAC-001-A12"
+      ]
+    },
+    {
+      "qid": "Q37",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "GOV-014-A14",
+        "GOV-014-A16",
+        "GOV-014-A22",
+        "GOV-014-A11",
+        "GOV-014-A8"
+      ],
+      "expect": [
+        "GOV-014-A14"
+      ]
+    },
+    {
+      "qid": "Q38",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "NPC-003-A70",
+        "NPC-003-A71",
+        "NPC-003-A58",
+        "NPC-003-A41",
+        "NPC-003-A67"
+      ],
+      "expect": [
+        "NPC-003-A70"
+      ]
+    },
+    {
+      "qid": "Q39",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "NPC-005-A39",
+        "NPC-005-A30",
+        "PBC-026-A28",
+        "PBC-026-A26",
+        "PBC-047-A21"
+      ],
+      "expect": [
+        "NPC-005-A39"
+      ]
+    },
+    {
+      "qid": "Q40",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "NPC-008-A57",
+        "NPC-008-A58",
+        "NPC-008-A84",
+        "NPC-008-A50",
+        "PBC-044-A11"
+      ],
+      "expect": [
+        "NPC-008-A57"
+      ]
+    },
+    {
+      "qid": "Q41",
+      "type": "filter",
+      "rank": 1,
+      "hits": [
+        "NFRA-003-A13",
+        "NFRA-003-A3",
+        "NPC-002-A69",
+        "NPC-002-A97",
+        "NFRA-003-A14"
+      ],
+      "expect": [
+        "NFRA-003-A13"
+      ]
+    },
+    {
+      "qid": "Q42",
+      "type": "filter",
+      "rank": 3,
+      "hits": [
+        "SPC-006-A15",
+        "GOV-013-A29",
+        "GOV-013-A28",
+        "NPC-002-A25",
+        "NPC-002-A22"
+      ],
+      "expect": [
+        "GOV-013-A28"
+      ]
+    },
+    {
+      "qid": "Q43",
+      "type": "filter",
+      "rank": 1,
+      "hits": [
+        "PBC-038-A12",
+        "PBC-038-A11",
+        "PBC-038-A10",
+        "PBC-038-A4",
+        "PBC-018-A26"
+      ],
+      "expect": [
+        "PBC-038-A12"
+      ]
+    },
+    {
+      "qid": "Q44",
+      "type": "filter",
+      "rank": 1,
+      "hits": [
+        "PBC-048-A18",
+        "PBC-048-A22",
+        "PBC-048-A23",
+        "PBC-048-A13",
+        "PBC-018-A26"
+      ],
+      "expect": [
+        "PBC-048-A18"
+      ]
+    },
+    {
+      "qid": "Q45",
+      "type": "filter",
+      "rank": 1,
+      "hits": [
+        "BSE-001-2.1.8",
+        "SZSE-002-2.1.8",
+        "SSE-005-3.1.11",
+        "SSE-005-10.2.10",
+        "SZSE-002-10.8.8"
+      ],
+      "expect": [
+        "BSE-001-2.1.8"
+      ]
+    },
+    {
+      "qid": "Q46",
+      "type": "filter",
+      "rank": 1,
+      "hits": [
+        "CAC-001-A11",
+        "CAC-001-A9",
+        "CAC-001-A12",
+        "CAC-001-A14",
+        "CAC-001-A15"
+      ],
+      "expect": [
+        "CAC-001-A11"
+      ]
+    },
+    {
+      "qid": "Q47",
+      "type": "fact",
+      "rank": 1,
+      "hits": [
+        "NFRA-016-A26",
+        "NFRA-016-A178",
+        "NFRA-016-A174",
+        "NFRA-016-A27",
+        "NFRA-016-A30"
+      ],
+      "expect": [
+        "NFRA-016-A26"
+      ]
+    }
+  ]
+}

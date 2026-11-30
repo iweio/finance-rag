@@ -176,3 +176,39 @@ kg/out/serving/embeddings.npz    有训练产物时：每类节点 float16 表�
 | ExternalLaw 噪声（453 个） | 图被泛称污染 | 已过滤泛称；抽检里单列库外法规，精确率低于阈值就收回 |
 | 全图可视化卡顿 | 前端体验差 | 只画 ≤200 节点子图；全图只给统计 |
 | 训练/评估泄漏 | 指标虚高 | 按文档划分；问题按文档划分；导出用全边需在论文说明 |
+
+## 11. 图数据库：Neo4j（2026-11-23 新增）
+
+**为什么选 Neo4j**：Cypher 声明式查询、自带 Browser 可视化（答辩现场能直接点开）、
+课程/企业场景最常见；不用自己维护图存储。
+
+| 项 | 说明 |
+|---|---|
+| 部署 | `docker compose --profile graph up -d neo4j`（**可选 profile**，不占默认 7 服务） |
+| 端口 | 7474（Browser）/ 7687（Bolt） |
+| 数据 | 节点 9,671 / 关系 34,007，全部 `MERGE` 导入，可重复执行 |
+| 导入 | `docker compose exec neo4j cypher-shell -u neo4j -p rag_neo4j_pwd -f /var/lib/neo4j/import/load.cypher` |
+| 查询示例 | `kg/neo4j/import/queries.cypher`（8 条：邻居、2 跳、引用网络、被引 Top10、机关法规、标签、法规引用、最短路径） |
+| 生成 | `python kg/export_neo4j.py`（CSV + schema/load/queries） |
+
+> 服务端 API 仍读 `kg/out/serving/` 的 JSON，**不依赖 Neo4j**——Neo4j 是分析与演示用，
+> 不放进请求主链路，避免多一个故障点。
+
+## 12. 预览图（不依赖浏览器）
+
+导出机器的 Edge 无头被沙箱拒绝，所以预览图用 Pillow 画，`python kg/preview_graph.py` 生成：
+
+| 文件 | 内容 |
+|---|---|
+| `kg/out/preview/schema.png` | 六类节点 / 十类边的 schema 示意图 |
+| `kg/out/preview/layer-1-doc.png` | **第 1 页**：法规层（159 部，CITES_DOC 引用边） |
+| `kg/out/preview/layer-2-agency.png` | **第 2 页**：机关层（23 个，联合发文共现边，环形布局） |
+| `kg/out/preview/layer-3-tag.png` | **第 3 页**：标签层（22 个，标签共现边，环形布局） |
+| `kg/out/preview/layers.pdf` | 上面三页合成一份 **3 页 PDF**（报告/答辩直接插） |
+| `kg/out/preview/clause-2hop.png` | `NFRA-016-A26` 的 2 跳结构子图 |
+| `kg/out/preview/citation-hub.png` | `NPC-001-A46`（11 条对外引用）的引用中心图 |
+
+**法规/机关/标签不再画在同一张图里**：三层各自独立成页，避免"三种颜色混在一张网里"看不清。
+机关/标签层用环形布局（节点数少、共现边多，受力布局会挤成一团）。
+
+（`clause-2hop` 默认不画 `IN_DOC`：一部法规 200+ 条，2 跳会变成"法规节点射 200 条线"的扇面。）

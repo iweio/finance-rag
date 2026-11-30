@@ -3,18 +3,11 @@
 > 目标：**换一台装了 Docker 的机器，一条命令起来**。
 > 这份清单按"第一次跑会遇到的顺序"排，不是按模块排。**先照 §1 准备，再照 §2 跑，卡住直接查 §4。**
 
-## 0. 这套路径已经在真机上跑通过一次（2026-11-22）
+## 0. 先说清楚：这套路径**还没有被真机跑通过**
 
-本机 Docker 29.2.1 + compose v5.0.2，7 个服务全 healthy、13 个接口逐个验过、
-`vite build` 与 `pytest`（38 项）都过了。证据见 §5。
-
-**但这一台是"脏机器"**：宿主机 80 被 IIS/http.sys 占、3306 被本机 MySQL 占，
-所以本机靠 **`docker-compose.override.yml`** 把 nginx 挪到 8080、MySQL 挪到 3307。
-这份 override **不入 Git**（里面是 `${DEEPSEEK_API_KEY:?}` 这种只有本机才有的值，
-干净机器上 `up` 会被它自己拦掉）。你的机器若端口干净，照 §2 原样跑就行；
-若也被占，**别改 `docker-compose.yml`**，照抄一份 override 出来改。
-
-换一台**干净**的机器（演示机/评委机）仍然是第一次跑，§4 列的是已知最可能卡的那几个。
+本仓库的 Docker 路径是在一台**没有 Docker、也没有外网**的开发机上写完的：
+compose / Dockerfile / nginx / 启动脚本都只做了静态检查。所以第一次跑**大概率会卡在 1~3 个点**，
+§4 列的都是已知最可能的那几个，不是"万一"。
 
 ## 1. 准备（10 分钟）
 
@@ -32,7 +25,6 @@
 产出/embeddings/parts/*.npy      # 32MB，向量；.gitignore 默认不提交，git clone 的仓库里没有
 产出/chunks/*.jsonl              # 159 个文件，BM25 索引要用
 产出/语料元数据.xlsx              # /meta/filters 的文档级字典要用
-kg/out/serving/*.json            # 3 个 /graph/* 接口只读这一份（6MB，入 Git）
 frontend/src/api/mock/fixtures.json
 脚本/                             # ingest / seed 要在容器里跑
 ```
@@ -74,18 +66,9 @@ curl -s http://localhost/api/v1/health
 curl -s http://localhost/api/v1/meta/filters | head -c 300
 # 能看到 5 个轴 + date_range
 
-curl -s http://localhost/api/v1/graph/stats
-# total_nodes=9671 total_edges=34007；has_embeddings=false 是正常的（没训 HGT）
-
 # 浏览器
 #   http://localhost          前端（登录 demo 账号需自己注册，或先匿名问答）
 #   http://localhost:8000/docs 接口文档
-```
-
-上面用 `http://localhost`（80）。本机这类脏机器要加 `:8080`，自检也可以一条命令跑完 13 个接口：
-
-```bash
-python 脚本/_fullstack_check.py --base http://localhost:8080   # 43 项，全 PASS 退出码 0
 ```
 
 > `import 产出/embeddings` 缺失时，第 ⑤ 步会报"向量文件不存在"。两条路：
@@ -119,23 +102,19 @@ Mock 自带 40 条检索结果、7 条条文详情、4 种关联关系；登录�
 | 8 | nginx healthy 但页面 502 | frontend 没 healthy 或没 build 成功 | `docker compose logs frontend`；`docker compose ps frontend` |
 | 9 | 前端能开、接口 404 | 根 nginx 的 `/api` 反代没生效 | 确认访问的是 `http://localhost/api/v1/health` 而不是 `/api/health`（少一段 v1 就是 404） |
 | 10 | `COPY 产出/chunks` 报找不到 | 中文路径 + 老版本 Docker 的编码问题 | 升级 Docker Desktop；或用 BuildKit（`DOCKER_BUILDKIT=1 docker compose build`） |
-| 11 | backend 一直 unhealthy，日志刷 `Milvus Proxy is not ready yet` | **depends_on 的 healthcheck 只保证 TCP 通**，Milvus Proxy 注册要几秒；backend 在这一瞬间连上就把坏连接缓存了 | `docker restart rag-backend` 即好。别去改 Milvus |
-| 12 | `/graph/*` 返回 `50301 图谱产物缺失` | `kg/out/serving/` 没拷过来，或 compose 没挂上 | `docker compose exec backend ls /app/kg/out/serving`；缺了就重跑 `python kg/build_graph.py && python kg/export_serving.py` |
-| 13 | `curl http://localhost/api/v1/health` 返回 IIS 的 404 页 | 80 被 Windows 的 http.sys/IIS 接走，请求根本没到 nginx | 本机走 override 的 8080；`netstat -ano \| findstr :80` 看占用 |
 
-## 5. 验证到什么程度（2026-11-22 本机实测）
+## 5. 这份交接里还没验证的东西（如实说明）
 
 | 项 | 状态 |
 |---|---|
-| `docker compose config` / `build` | ✅ 两个镜像都重建成功（backend 带 `kg/`、frontend 带图谱页） |
-| `docker compose up -d` 7 服务 healthy | ✅ 全 healthy；backend 有过一次 §4-#11 的 Milvus 竞态，restart 后恢复 |
-| `ingest.py --recreate` 在容器里跑 | ✅ 早先跑过，`/health` 的 `row_count=8156` 一直在 |
-| 前端 `vite build` | ✅ 在镜像里构建通过（含 `GraphView.vue`，队友那版从未构建过） |
-| `pytest` | ✅ 38 项全过（宿主机跑；backend 镜像里没装 pytest，它是交付镜像不是 CI 镜像） |
-| 13 个接口逐个走 nginx | ✅ `脚本/_fullstack_check.py` 43 项全 PASS，含 `/chat` 真 LLM 的 SSE 事件顺序、`/graph` 三接口的 40401/40001 错误包 |
-| 检索基线没动 | ✅ 合并图谱后重跑 `脚本/_eval_retrieval.py`：top-5 47/47=100%、top-1 83.0%、MRR 0.895，与 `产出/评估集/结果_top5.json` 逐项相同 |
-| 契约/数据一致性 | 🟡 `_contract_check.py` 只在合并前跑过；图谱不新增 Milvus 字段，预期不变 |
+| `docker-compose.yml` 的 YAML 合法性 | 🟡 **已用 PyYAML `safe_load` 解析通过**：7 个服务、`environment`/`volumes`/`depends_on` 结构正确、`QUERY_PREFIX` 被当作一个完整字符串；但 `docker compose config` 的**语义**校验（变量插值、healthcheck 字段）仍未跑 |
+| `docker compose config` | ❌ 没跑过（开发机无 Docker） |
+| `docker compose build` | ❌ 没跑过（npm/pip 都要联网） |
+| `docker compose up` 7 服务 healthy | ❌ 没跑过 |
+| `ingest.py --recreate` 在容器里跑 | ❌ 没跑过（路径/依赖是按静态分析配的） |
+| 前端 `vite build` | ❌ 没跑过（无 node_modules） |
+| pytest | ❌ 没跑过（无 fastapi/pytest） |
+| 后端接口 JSON 形状 | 🟡 Mock 引擎下用 Python 直接跑过，事件顺序/字段集正确 |
+| 契约/数据一致性 | ✅ `_contract_check.py` 13/13、fixtures 与后端字典逐项相等 |
 
-**还没验证的两件事**：`kg/train_hgt.py`（本机 anaconda 的 torch 是 `2.14.1+cpu`，没装
-torch-geometric，Blackwell 卡还要另装 CUDA 版 torch —— 见 文档/知识图谱与GNN方案.md §0），
-以及图谱**接进检索重排**（队友交付的 `/graph/*` 是只读可视化，检索链路一行没改）。
+跑通之后把 §5 的表更新掉，这份文档就能当"部署验收证据"用。

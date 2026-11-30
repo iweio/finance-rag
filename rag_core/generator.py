@@ -19,6 +19,7 @@ import re
 import time
 from typing import Iterator
 
+from rag_core.guardrails import check_answer
 from rag_core.models import ClauseBrief, Event
 
 logger = logging.getLogger(__name__)
@@ -70,9 +71,22 @@ def _build_prompt(question: str, clauses: list[ClauseBrief]) -> str:
     )
 
 
-# ---- 引用提取 / 校验 ----
+def _extractive_answer(clauses: list[ClauseBrief]) -> str:
+    """无 LLM Key 时的离线兜底：只摘录检索原文，不做改写。
 
-# 匹配 《法规名》[编号] 第X条 与 《法规名》[编号] 两种形态
+    保留 [i] 引用标记，走同一套引用校验/Guardrails；明确标注“未经过大模型改写”，
+    避免把摘录误当成模型生成的结论。
+    """
+    lines = ["（未配置 LLM_API_KEY，以下为检索原文摘录，未经过大模型改写，仅供测试。）"]
+    for i, c in enumerate(clauses[:3], 1):
+        body = re.sub(r"\s+", " ", c.snippet or "").strip()
+        if len(body) > 240:
+            body = body[:240] + "…"
+        lines.append(f"[{i}] 《{c.doc_title}》{c.clause_no}：{body}")
+    return "\n\n".join(lines)
+
+
+# ---- 引用提取 / 校验 ----# 匹配 《法规名》[编号] 第X条 与 《法规名》[编号] 两种形态
 _CITE_FULL_RE = re.compile(r"《(?P<title>[^》]+)》\[(?P<idx>\d+)\]\s*第(?P<art>\d+)条")
 _CITE_SHORT_RE = re.compile(r"《(?P<title>[^》]+)》\[(?P<idx>\d+)\]")
 
@@ -252,10 +266,16 @@ def generate_stream(
             chunks.append(text_chunk)
         return "".join(chunks)
 
-    try:
-        answer = _collect(prompt)
-    except Exception as e:
-        raise RagError("GENERATE_FAILED", f"LLM 生成失败: {e}") from e
+    # 没配 LLM Key 时走离线摘录，保证 /chat 的 SSE/引用/前端链路可测；
+    # 配了 Key 仍走真实模型，不改变生产行为。
+    extractive = not LLM_API_KEY.strip()
+    if extractive:
+        answer = _extractive_answer(clauses)
+    else:
+        try:
+            answer = _collect(prompt)
+        except Exception as e:
+            raise RagError("GENERATE_FAILED", f"LLM 生成失败: {e}") from e
 
     # ---- 引用校验防线 ----
     check = _validate_citations(answer, clauses)
@@ -286,7 +306,23 @@ def generate_stream(
     cite_stats["cited"] = len(_extract_citations(answer))
     logger.info("引用校验通过 q=%s stats=%s", question[:50], json.dumps(cite_stats, ensure_ascii=False))
 
+    # ---- Guardrails：输出闸门（PII/注入拦截，数值问题只标记不阻断）----
+    guard = check_answer(answer, [c.snippet for c in clauses])
+    if guard.action == "block":
+        logger.warning("Guardrails 拦截 q=%s issues=%s", question[:50],
+                       [i.detail for i in guard.issues])
+        answer = REFUSAL_TEXT
+    elif guard.redacted_text:
+        answer = guard.redacted_text
+    guard_info = {
+        "passed": guard.passed,
+        "action": guard.action,
+        "issues": [{"kind": i.kind, "detail": i.detail} for i in guard.issues],
+    }
+
     yield Event("delta", {"text": answer})
     yield Event("sources", {"sources": _sources_data(clauses)})
     yield Event("score", {"score": max_score})
-    yield Event("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000)})
+    yield Event("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000),
+                         "guard": guard_info,
+                         "mode": "extractive" if extractive else "llm"})

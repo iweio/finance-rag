@@ -42,6 +42,13 @@ META_XLSX = os.path.join(ROOT, "产出", "语料元数据.xlsx")
 DEFAULT_OUT = os.path.join(ROOT, "kg", "out")
 
 CITE_RE = re.compile(r"《([^》]{2,60})》\s*第([一二三四五六七八九十百零〇两0-9]+)条")
+# 范围引用：《证券法》第二十六条至第三十四条
+_ART = r"[一二三四五六七八九十百零〇两0-9]+"
+CITE_RANGE_RE = re.compile(
+    rf"《([^》]{{2,60}})》\s*第({_ART})条\s*(?:至|到|—|－|-|~|～)\s*第?({_ART})条")
+# 并列引用：《证券法》第二百零二条、第二百零三条 / 第七条和第九条
+CITE_MULTI_RE = re.compile(
+    rf"《([^》]{{2,60}})》\s*(第{_ART}条(?:\s*[、,，和及]\s*第?{_ART}条)+)")
 LAW_RE = re.compile(r"《([^》]{2,60})》")
 
 # 这些是正文里的泛称（"《条例》规定…"），不是可定位的法规名，不建 ExternalLaw 节点
@@ -55,6 +62,21 @@ MANUAL_ALIAS = {"基金法": "证券投资基金法"}
 _LEADER_RE = re.compile(r"[.·…・]{2,}\s*-?\s*\d*\s*-?")
 _PAGE_RE = re.compile(r"-\s*\d+\s*-?\s*$")
 _SPACE_RE = re.compile(r"[\s\u00a0\u2002\u2003\u2009\u3000]+")
+
+
+_FOOTER_RE = re.compile(r"(版权|编制单位|http|www\.|第\s*\d+\s*页|\d+\s*/\s*\d+)")
+
+
+def valid_chapter(chapter: str) -> bool:
+    """挡掉被误识别成章节的页脚/版权行（实测 10 条：'…版权…12/13'、'…3/10'）。"""
+    s = str(chapter or "")
+    if not s or len(s) > 50:
+        return False
+    if _FOOTER_RE.search(s):
+        return False
+    if s.startswith(("附件", "附表", "编制")):
+        return False
+    return True
 
 
 def chapter_key(chapter: str) -> str:
@@ -154,6 +176,11 @@ def load_chunks() -> list[dict]:
 def build(out_dir: str, spotcheck_n: int = 100) -> dict:
     meta = load_meta()
     chunks = load_chunks()
+    # 2026-11-26 新切片含 115 个 table chunk + 141 个无条款号的标题/前言 chunk。
+    # 图谱只收「clause + 有 clause_no」的条文，表格仍留在 Milvus 里做检索证据。
+    chunks = [c for c in chunks
+              if (c.get("chunk_type") or "clause") == "clause"
+              and (c.get("clause_no") or "").strip()]
     alias_to_doc = build_title_index(meta)
 
     # 先收一遍所有《X》，把库外法规的简称/全称归一到同一个名字（如 公司法 → 中华人民共和国公司法）
@@ -169,10 +196,22 @@ def build(out_dir: str, spotcheck_n: int = 100) -> dict:
 
     clause_index_by_doc = collections.defaultdict(set)
     clause_at: dict[tuple[str, int], str] = {}
+
+    def _part_priority(cid: str) -> int:
+        """长条二次切会产出 X-1/X-2，同一 clause_index 有多个 chunk。
+        引用应尽量落到整条（无 -N 后缀），否则落到第一片 X-1，而不是最后一片。
+        """
+        if re.search(r"-\d+$", cid):
+            return 1 if cid.endswith("-1") else 0
+        return 2
+
     for c in chunks:
         idx = int(c.get("clause_index") or 0)
         clause_index_by_doc[c["doc_id"]].add(idx)
-        clause_at[(c["doc_id"], idx)] = c["clause_id"]
+        key = (c["doc_id"], idx)
+        old = clause_at.get(key)
+        if old is None or _part_priority(c["clause_id"]) > _part_priority(old):
+            clause_at[key] = c["clause_id"]
 
     nodes: dict[str, dict] = {}
     edges: dict[tuple[str, str, str], dict] = {}
@@ -218,7 +257,7 @@ def build(out_dir: str, spotcheck_n: int = 100) -> dict:
                  is_short=bool(c.get("is_short")), chunk_type=c.get("chunk_type") or "clause")
         add_edge(S.clause_id(cid), S.IN_DOC, S.doc_id(did))
         chapter = chapter_key(c.get("chapter"))
-        if chapter:
+        if chapter and valid_chapter(chapter):
             ch = S.chapter_id(did, chapter)
             add_node(ch, S.CHAPTER, chapter, doc_id=did, chapter=chapter)
             add_edge(S.clause_id(cid), S.IN_CHAPTER, ch)
@@ -267,12 +306,18 @@ def build(out_dir: str, spotcheck_n: int = 100) -> dict:
             add_edge(S.clause_id(cid), S.MENTIONS_DOC, S.doc_id(did2))
             add_edge(S.doc_id(did), S.CITES_DOC, S.doc_id(did2))
 
-        for title, art in CITE_RE.findall(text):
+        cite_seen: set[tuple] = set()
+
+        def add_cite(title: str, art_str: str, raw: str, n_override: int | None = None):
+            """解析一条引用；范围/并列引用扩展出来的条目走 n_override。"""
             t = _clean(title)
-            n = cn2int(art)
+            n = n_override if n_override is not None else cn2int(art_str)
+            if (cid, t, n) in cite_seen:
+                return
+            cite_seen.add((cid, t, n))
             target_doc = alias_to_doc.get(t)
-            row = {"src_clause_id": cid, "raw": f"《{title}》第{art}条", "title": title,
-                   "article": art, "article_int": n, "resolution": "", "target": ""}
+            row = {"src_clause_id": cid, "raw": raw, "title": title,
+                   "article": art_str, "article_int": n, "resolution": "", "target": ""}
             if t in GENERIC_TITLES:
                 row["resolution"] = "generic"
             elif target_doc is None:
@@ -293,6 +338,24 @@ def build(out_dir: str, spotcheck_n: int = 100) -> dict:
                 add_edge(S.clause_id(cid), S.MENTIONS_DOC, S.doc_id(target_doc))
                 add_edge(S.doc_id(did), S.CITES_DOC, S.doc_id(target_doc))
             cites.append(row)
+
+        for title, art in CITE_RE.findall(text):
+            add_cite(title, art, f"《{title}》第{art}条")
+
+        # 范围引用：补第 A+1 条到第 B 条（第一条已被上面的单条正则抓到）
+        for m in CITE_RANGE_RE.finditer(text):
+            title, a, b = m.group(1), m.group(2), m.group(3)
+            na, nb = cn2int(a), cn2int(b)
+            if na is None or nb is None or nb <= na or nb - na > 20:
+                continue
+            for k in range(na + 1, nb + 1):
+                add_cite(title, str(k), m.group(0), n_override=k)
+
+        # 并列引用：补第二、第三个条号
+        for m in CITE_MULTI_RE.finditer(text):
+            arts = re.findall(rf"第({_ART})条", m.group(2))
+            for art in arts[1:]:
+                add_cite(m.group(1), art, m.group(0))
 
     # ---- 统计 ----
     deg = collections.Counter()

@@ -46,16 +46,20 @@ def load_features(index: dict[str, list[str]]) -> dict[str, torch.Tensor]:
     return {t: torch.from_numpy(np.load(os.path.join(FEAT, f"{t}.npy"))) for t in index}
 
 
-def build_data(index, feats, arrays, split: int | None) -> HeteroData:
-    """split=None 用全部边（导出用）；否则只用 split==0 的边做消息传递。"""
+def build_data(index, feats, arrays, split: int | None, edge_types: list[str]) -> HeteroData:
+    """split=None 用全部边（导出用）；否则只用 split==0 的边做消息传递。
+
+    ⚠ 只遍历 split.json 里登记的边类型：npz 里还有 `{et}_neg_src/_neg_dst`
+    （验证/测试的负例采样），它们同样以 `_src` 结尾，不能当边类型。
+    """
     data = HeteroData()
     for t, ids in index.items():
         data[t].num_nodes = len(ids)
         data[t].x = feats[t]
-    for key in arrays:
-        if not key.endswith("_src"):
+    for et in edge_types:
+        key = f"{et}_src"
+        if key not in arrays or f"{et}_dst" not in arrays:
             continue
-        et = key[:-4]
         src_type, rel, dst_type = et.split("|")
         src, dst = arrays[key], arrays[f"{et}_dst"]
         if split is not None:
@@ -87,33 +91,43 @@ def sample_batch(arrays, et: str, n_pos: int, rng, dst_n: int):
 @torch.no_grad()
 def evaluate(model, h, arrays, et: str, split_val: int, dst_n: int,
              n_neg: int = 100, seed: int = 0) -> dict:
+    """向量化评估：一次算 n×100 个负例分数，别用逐条 Python 循环（会慢几十倍）。"""
     src_all, dst_all = arrays[f"{et}_src"], arrays[f"{et}_dst"]
     mask = arrays[f"{et}_split"] == split_val
-    src, dst = src_all[mask], dst_all[mask]
-    if len(src) == 0:
+    src_np, dst_np = src_all[mask], dst_all[mask]
+    n = len(src_np)
+    if n == 0:
         return {"n": 0}
-    src_type = et.split("|")[0]
+
+    src_type, _, dst_type = et.split("|")
     dev = h[src_type].device
-    known = edge_set(arrays, et)
+    known = {(int(a), int(b)) for a, b in zip(src_all.tolist(), dst_all.tolist())}
     rng = np.random.default_rng(seed)
-    ranks = []
-    for s, d in zip(src.tolist(), dst.tolist()):
-        cands = {int(d)}
-        while len(cands) < n_neg + 1:
-            c = int(rng.integers(0, dst_n))
-            if c != d and (s, c) not in known:
-                cands.add(c)
-        cand = torch.tensor(sorted(cands), dtype=torch.long, device=dev)
-        sc = model.score(h, et, torch.full_like(cand, s), cand).cpu().numpy()
-        order = np.argsort(-sc)
-        ranks.append(int(np.where(cand[order].cpu().numpy() == d)[0][0]) + 1)
-    ranks = np.asarray(ranks)
+    neg = rng.integers(0, dst_n, size=(n, n_neg))
+    # 只对少数撞上已有边/正例的负例重采样（碰撞率很低）
+    for i in range(n):
+        s, d = int(src_np[i]), int(dst_np[i])
+        for j in range(n_neg):
+            while neg[i, j] == d or (s, int(neg[i, j])) in known:
+                neg[i, j] = rng.integers(0, dst_n)
+
+    src_t = torch.as_tensor(src_np, dtype=torch.long, device=dev)
+    dst_t = torch.as_tensor(dst_np, dtype=torch.long, device=dev)
+    neg_t = torch.as_tensor(neg, dtype=torch.long, device=dev)
+
+    rel = model.rel[et]
+    src_vec = h[src_type][src_t] * rel              # (n, d)
+    pos_score = (src_vec * h[dst_type][dst_t]).sum(-1)          # (n,)
+    neg_vec = h[dst_type][neg_t]                     # (n, K, d)
+    neg_score = torch.einsum("nd,nkd->nk", src_vec, neg_vec)    # (n, K)
+    ranks = (neg_score >= pos_score[:, None]).sum(dim=1).float() + 1.0
+    ranks_np = ranks.cpu().numpy()
     return {
-        "n": int(len(ranks)),
-        "hits@1": float((ranks <= 1).mean()),
-        "hits@10": float((ranks <= 10).mean()),
-        "mrr": float((1.0 / ranks).mean()),
-        "mean_rank": float(ranks.mean()),
+        "n": int(n),
+        "hits@1": float((ranks_np <= 1).mean()),
+        "hits@10": float((ranks_np <= 10).mean()),
+        "mrr": float((1.0 / ranks_np).mean()),
+        "mean_rank": float(ranks_np.mean()),
     }
 
 
@@ -127,6 +141,8 @@ def main() -> int:
     ap.add_argument("--batch", type=int, default=4096)
     ap.add_argument("--patience", type=int, default=30)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--protocol", choices=("lp", "doc"), default="lp",
+                    help="lp=按边划分（链接预测，默认）；doc=按文档划分（检索口径）")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
 
@@ -134,11 +150,20 @@ def main() -> int:
     np.random.seed(args.seed)
     index = load_index()
     feats = load_features(index)
-    arrays = dict(np.load(os.path.join(SPLIT, "edges.npz")))
-    split_report = json.load(open(os.path.join(SPLIT, "split.json"), encoding="utf-8"))
+    split_dir = os.path.join(OUT, "split")
+    lp_npz = os.path.join(split_dir, "edges_lp.npz")
+    if args.protocol == "lp" and os.path.isfile(lp_npz):
+        npz_path, report_path = lp_npz, os.path.join(split_dir, "split_lp.json")
+    else:
+        if args.protocol == "lp":
+            print("[WARN] 没找到 edges_lp.npz，退回按文档划分；建议先跑 python kg/split_lp.py")
+        npz_path, report_path = os.path.join(split_dir, "edges.npz"), os.path.join(split_dir, "split.json")
+    print(f"split  : {os.path.relpath(npz_path, ROOT)}")
+    arrays = dict(np.load(npz_path))
+    split_report = json.load(open(report_path, encoding="utf-8"))
     keys = [k for k in split_report["edge_types"] if f"{k}_src" in arrays]
 
-    data = build_data(index, feats, arrays, split=0)
+    data = build_data(index, feats, arrays, split=0, edge_types=keys)
     metadata = data.metadata()
     in_dims = {t: feats[t].shape[1] for t in index}
     model = HGTLinkPredictor(metadata, in_dims, hidden=args.hidden,
@@ -177,10 +202,10 @@ def main() -> int:
                                    dst_n=len(index[dst_type]))
         common = [m["mrr"] for m in metrics.values() if m.get("n", 0) >= 5]
         val_mrr = float(np.mean(common)) if common else 0.0
-        history.append({"epoch": epoch, "loss": float(loss), "val_mrr": val_mrr,
+        history.append({"epoch": epoch, "loss": float(loss.detach()), "val_mrr": val_mrr,
                         "metrics": metrics})
         if epoch % 10 == 0 or epoch == 1:
-            print(f"[{epoch:3d}] loss={float(loss):.4f} val_mrr={val_mrr:.4f}")
+            print(f"[{epoch:3d}] loss={float(loss.detach()):.4f} val_mrr={val_mrr:.4f}")
         if val_mrr > best:
             best, best_state, bad_epochs = val_mrr, {k: v.detach().cpu() for k, v in model.state_dict().items()}, 0
         else:
@@ -196,7 +221,7 @@ def main() -> int:
                os.path.join(OUT, "model_hgt.pt"))
 
     # 最终导出：用**全部边**再编码一遍（模型选择已经结束，这是常见做法）
-    full = build_data(index, feats, arrays, split=None).to(args.device)
+    full = build_data(index, feats, arrays, split=None, edge_types=keys).to(args.device)
     model.eval()
     with torch.no_grad():
         z = model.encode(full.x_dict, full.edge_index_dict)

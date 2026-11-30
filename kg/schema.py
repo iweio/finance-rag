@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 # ---- 节点类型 ----
-CLAUSE = "Clause"          # 条文（8163）
+CLAUSE = "Clause"          # 条文（当前图 8,352；Milvus 共 8,669 chunk）
 CHAPTER = "Chapter"        # 章节（doc_id + chapter 文本）
 DOC = "Doc"                # 法规（159）
 AGENCY = "Agency"          # 发文机关（23）

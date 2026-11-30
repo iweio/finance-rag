@@ -105,6 +105,9 @@ services:
       MILVUS_COLLECTION: finance_clause
       OUTPUT_DIR: /app/产出
       EMBED_MODEL: ${EMBED_MODEL:-BAAI/bge-m3}
+      ENABLE_GRAPH_RERANK: ${ENABLE_GRAPH_RERANK:-1}
+      GRAPH_RERANK_ALPHA: ${GRAPH_RERANK_ALPHA:-0.05}
+      ENABLE_GRAPH_EXPAND: ${ENABLE_GRAPH_EXPAND:-0}
       EMBED_DIM: "${EMBED_DIM:-1024}"
       QUERY_PREFIX: ${QUERY_PREFIX:-为这个句子生成表示以用于检索相关文章：}
       RERANK_MODEL: ${RERANK_MODEL:-BAAI/bge-reranker-v2-m3}
@@ -117,10 +120,6 @@ services:
       APP_ENV: ${APP_ENV:-development}
       RAG_MODE: ${RAG_MODE:-real}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
-      # M8 知识图谱：/graph/* 三个接口只读这一份目录（kg/export_serving.py 产出）。
-      # 默认值与 backend/graph_service.py:DEFAULT_DIR 同一个路径口径，容器里指向镜像内副本；
-      # 挂了 ./kg/out/serving 之后改产物不用重建镜像。
-      KG_SERVING_DIR: ${KG_SERVING_DIR:-/app/kg/out/serving}
       TZ: Asia/Shanghai
       # D5：模型权重放在卷里，容器重建不重新下载。
       # 国内直连 huggingface.co 常常拉不动，用 HF_ENDPOINT=https://hf-mirror.com 走镜像。
@@ -135,8 +134,8 @@ services:
       # 只读挂脚本，用来在容器里跑一次性的 ingest / seed（镜像里不带 脚本/）：
       #   docker compose exec backend python 脚本/ingest.py --recreate
       - ./脚本:/app/脚本:ro
-      # 图谱产物只读挂进来：重跑 kg/export_serving.py 后 restart backend 就生效，不用 rebuild。
-      - ./kg/out/serving:/app/kg/out/serving:ro
+      # 知识图谱：训练产物（embeddings.npz）放回 kg/out 后重启 backend 即生效，不必重建镜像
+      - ./kg:/app/kg:ro
       - model_cache:/models
     depends_on:
       mysql:
@@ -160,11 +159,38 @@ services:
     expose:
       - "80"
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost/"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 20s
+    restart: unless-stopped
+
+  neo4j:
+    # 可选服务：`docker compose --profile graph up -d neo4j`
+    # 不参与默认 7 服务，避免演示机内存不够（heap 1G + pagecache 512M）
+    image: neo4j:5.26-community
+    container_name: rag-neo4j
+    profiles: ["graph"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-rag_neo4j_pwd}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-rag_neo4j_pwd}
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+      TZ: Asia/Shanghai
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      # LOAD CSV 的 file:/// 根目录
+      - ./kg/neo4j/import:/var/lib/neo4j/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$$NEO4J_PASSWORD\" 'RETURN 1' || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
     restart: unless-stopped
 
   nginx:
@@ -192,3 +218,4 @@ volumes:
   milvus_data:
   mysql_data:
   model_cache:
+  neo4j_data:

@@ -1,6 +1,8 @@
 """第 7 步：向量化。`产出/chunks/*.jsonl` → `产出/embeddings/`。
 
-输入由 `pipeline.py` 从 `产出/完整Markdown/` 十步切片得到；全量基线 **8669 个 chunk**。
+输入 `产出/chunks/*.jsonl` 中的全部 chunk（普通条文与整表 table chunk 同一条通路），
+由 `pipeline.py` 从 `产出/完整Markdown/` 十步切片得到；全量基线 **8669 个 chunk**
+（8,554 clause + 115 table）。
 对每个 chunk 的 **`embed_text`**（不是 `text`）编码成 1024 维向量。
 
 **三条不可违反（[契约/MODULE.md](../契约/MODULE.md) §8）：**
@@ -9,8 +11,9 @@
    加错任何一侧都会掉点，而且不报错，只表现为「怎么召回的都不对」。
 2. **`normalize_embeddings=True`**，与 Milvus 的 `metric_type="COSINE"` 配对
    （[契约/DB.md](../契约/DB.md) §3.3）。
-3. **编码的是 `embed_text`（带上下文头），不是 `text`。** 头是「《制度名》章节 条款号」，
-   让「第五十三条」这种孤立条文号在向量里带上出处。`text` 原样入库供前端展示，
+3. **编码的是 `embed_text`（带上下文头），不是 `text`。** 普通条文头是
+   「《制度名》章节 条款号」，整表 chunk 头是「《制度名》章节 表格」，让「第五十三条」
+   或一张孤立的监管指标表在向量里带上出处。`text` 原样入库供前端展示，
    两个字段分开存的原因见 [契约/DB.md](../契约/DB.md) §3.2。
 
 用法：
@@ -53,7 +56,7 @@ def load_chunks() -> list[dict]:
 
 
 def build_encoder(model_name: str):
-    """加载 sentence-transformers 模型。缺依赖时给出可照做的提示，不抛裸 ImportError。"""
+    """加载 sentence-transformers 模型。HF 权重不全时自动切 ModelScope。"""
     try:
         from sentence_transformers import SentenceTransformer
     except ImportError:
@@ -61,10 +64,26 @@ def build_encoder(model_name: str):
             "缺 sentence-transformers。装：\n"
             "  pip install torch --index-url https://download.pytorch.org/whl/cpu\n"
             "  pip install sentence-transformers\n"
-            "bge-m3 首次运行会从 HuggingFace 下载约 2.3GB；国内建议先设\n"
+            "bge-m3 首次运行会下载约 2.3GB；国内建议先设\n"
             "  set HF_ENDPOINT=https://hf-mirror.com")
+
     print(f"加载 {model_name} …（首次会下载约 2.3GB）")
-    return SentenceTransformer(model_name, device="cpu")
+    try:
+        return SentenceTransformer(model_name, device="cpu")
+    except Exception as exc:  # noqa: BLE001
+        print(f"HuggingFace 加载失败：{type(exc).__name__}: {exc}")
+        print("改用 ModelScope 下载权重（国内可达）…")
+        try:
+            from modelscope import snapshot_download
+        except ImportError:
+            sys.exit("modelscope 未安装。装：pip install modelscope，或手动放本地模型后用 --model 路径")
+        local = snapshot_download(
+            model_name,
+            cache_dir=os.path.join(ROOT, "..", "modelscope_cache"),
+            allow_file_pattern=["*.json", "*.safetensors", "*.bin", "*.model", "*.txt"],
+        )
+        print(f"ModelScope 权重：{local}")
+        return SentenceTransformer(local, device="cpu")
 
 
 def main() -> None:

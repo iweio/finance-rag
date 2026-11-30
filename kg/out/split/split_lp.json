@@ -1,0 +1,86 @@
+{
+  "protocol": "edge",
+  "seed": 42,
+  "edge_types": {
+    "Chapter|IN_DOC|Doc": {
+      "total": 922,
+      "by_split": {
+        "0": 738,
+        "1": 92,
+        "2": 92
+      }
+    },
+    "Clause|CITES|Clause": {
+      "total": 137,
+      "by_split": {
+        "0": 109,
+        "1": 14,
+        "2": 14
+      }
+    },
+    "Clause|IN_CHAPTER|Chapter": {
+      "total": 7590,
+      "by_split": {
+        "0": 6072,
+        "1": 759,
+        "2": 759
+      }
+    },
+    "Clause|IN_DOC|Doc": {
+      "total": 8352,
+      "by_split": {
+        "0": 6682,
+        "1": 835,
+        "2": 835
+      }
+    },
+    "Clause|MENTIONS_DOC|Doc": {
+      "total": 454,
+      "by_split": {
+        "0": 364,
+        "1": 45,
+        "2": 45
+      }
+    },
+    "Clause|MENTIONS_EXT|ExternalLaw": {
+      "total": 580,
+      "by_split": {
+        "0": 464,
+        "1": 58,
+        "2": 58
+      }
+    },
+    "Clause|NEXT|Clause": {
+      "total": 16398,
+      "by_split": {
+        "0": 13118,
+        "1": 1640,
+        "2": 1640
+      }
+    },
+    "Doc|CITES_DOC|Doc": {
+      "total": 202,
+      "by_split": {
+        "0": 162,
+        "1": 20,
+        "2": 20
+      }
+    },
+    "Doc|HAS_TAG|TopicTag": {
+      "total": 206,
+      "by_split": {
+        "0": 164,
+        "1": 21,
+        "2": 21
+      }
+    },
+    "Doc|ISSUED_BY|Agency": {
+      "total": 232,
+      "by_split": {
+        "0": 186,
+        "1": 23,
+        "2": 23
+      }
+    }
+  }
+}

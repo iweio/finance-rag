@@ -45,9 +45,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "脚本"))
 from pipeline import load_meta  # 元数据表的唯一读法，别再写第二份
 
-# 口径（Markdown 十步切片，159 份）：全量 8669 个 chunk。
-# 上一轮 PDF/DOCX 口径是 8163。语料或切片规则一变这个数就变，改前先跑
-# `pipeline.py --all`；临时覆盖用 `--expect-rows` / `EXPECT_ROWS`。
+# 口径（Markdown 十步切片，159 份）：全量 8,669 = 8,554 clause + 115 table
+# （旧口径 8,156 = 锚点 8,036 + 超长条二次切 120）。语料或切片规则一变这个数就变，
+# 改前先跑 `pipeline.py --all`；临时覆盖用 `--expect-rows` / `EXPECT_ROWS`。
 EXPECT_ROWS = int(os.environ.get("EXPECT_ROWS", "8669"))
 
 

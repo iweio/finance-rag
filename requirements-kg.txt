@@ -1,0 +1,18 @@
+# 训练侧依赖（只在「有 GPU 的机器」上装；服务端不需要）
+#
+# ★ RTX 50 系（sm_120）必须 CUDA 12.8+：torch >= 2.7，推荐 2.10.0+cu128。
+#   cu126/cu121 会报 "no kernel image is available"。
+#
+# 推荐直接用脚本（会自动回退镜像源 + 自检）：
+#   powershell -ExecutionPolicy Bypass -File kg/deps/install_gpu_deps.ps1
+#
+# 手动安装（PyPI 里没有 +cu128 本地版本号，必须指定 PyTorch 索引或镜像 find-links）：
+#   pip install torch==2.10.0+cu128 --index-url https://download.pytorch.org/whl/cu128 \
+#       --extra-index-url https://pypi.tuna.tsinghua.edu.cn/simple
+#   pip install torch-geometric==2.8.1 -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# HGT 不需要 torch-scatter / torch-sparse / pyg-lib。
+
+torch>=2.7
+torch-geometric>=2.5,<3
+numpy>=1.24

@@ -6,23 +6,28 @@ volumes/
 docs/
 文档/
 题目/
+.deps/
+.tmp/
+modelscope_cache/
 
 产出/clean/
 产出/embeddings/
+产出/embeddings_old_8156/
+产出/chunks_old_8156/
 产出/日志/
 产出/评估集/
 产出/_*
 产出/_fetch/
 产出/*.html
 
+# 知识图谱：只把 kg/out/serving 带进镜像；特征与训练产物走挂载/重建
+kg/out/features/
+kg/out/serving/embeddings.npz
+kg/out/*.npz
+kg/out/*.pt
+
 frontend/node_modules/
 frontend/dist/
-
-# M8 图谱：镜像只读 kg/out/serving/（6MB），中间产物可由 kg/build_graph.py 重算，别进上下文。
-kg/out/nodes.jsonl
-kg/out/edges.jsonl
-kg/out/features/
-kg/out/train/
 
 **/__pycache__/
 **/*.py[cod]
