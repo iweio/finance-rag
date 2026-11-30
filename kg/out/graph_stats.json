@@ -3,33 +3,33 @@
     "Doc": 159,
     "Agency": 23,
     "TopicTag": 22,
-    "Clause": 8156,
+    "Clause": 8163,
     "Chapter": 858,
     "ExternalLaw": 453
   },
   "edge_count": {
     "ISSUED_BY": 232,
     "HAS_TAG": 206,
-    "IN_DOC": 9014,
-    "IN_CHAPTER": 7024,
-    "NEXT": 15994,
-    "MENTIONS_EXT": 765,
-    "MENTIONS_DOC": 461,
+    "IN_DOC": 9021,
+    "IN_CHAPTER": 7027,
+    "NEXT": 16008,
+    "MENTIONS_EXT": 790,
+    "MENTIONS_DOC": 462,
     "CITES_DOC": 203,
     "CITES": 108
   },
-  "total_nodes": 9671,
-  "total_edges": 34007,
+  "total_nodes": 9678,
+  "total_edges": 34057,
   "orphans": {},
   "chapter_size_distribution": {
     "1": 10,
     "2": 37,
     "3": 75,
-    "4": 106,
+    "4": 105,
     "5": 107,
     "6": 88,
     "7": 67,
-    "8": 73,
+    "8": 74,
     "9": 61,
     "10": 37,
     "11": 34,
@@ -39,8 +39,8 @@
     "15": 16,
     "16": 11,
     "17": 9,
-    "18": 9,
-    "19": 8,
+    "18": 10,
+    "19": 7,
     "20": 7,
     "21": 4,
     "22": 6,
@@ -61,7 +61,7 @@
   "external_top": [
     [
       "中华人民共和国公司法",
-      110
+      112
     ],
     [
       "中华人民共和国外汇管理条例",
@@ -101,12 +101,12 @@
     ]
   ],
   "citation": {
-    "instances": 182,
+    "instances": 183,
     "by_resolution": {
       "clause": 126,
-      "external": 49,
+      "external": 50,
       "generic": 7
     }
   },
-  "avg_degree": 7.033
+  "avg_degree": 7.038
 }

@@ -30,6 +30,25 @@ skips = []
 REF_CANDIDATES = ("NPC-010-A181", "CSRC-001-A22", "NFRA-016-A26")
 
 
+def count_chunks() -> int:
+    """`产出/chunks/*.jsonl` 的行数 = 应该入库的行数。
+
+    这里不写死数字：切分口径一动（超长条二次切、表格装箱）行数就变，写死的值
+    会让自检**反向**要求产物去迁就一个旧数。权威口径见 `脚本/_counts.py`。
+    """
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    d = os.path.join(root, "产出", "chunks")
+    n = 0
+    for fn in os.listdir(d):
+        if fn.endswith(".jsonl"):
+            with open(os.path.join(d, fn), encoding="utf-8") as f:
+                n += sum(1 for line in f if line.strip())
+    return n
+
+
+EXPECT_ROWS = count_chunks()
+
+
 def check(name, ok_, detail=""):
     tag = "PASS" if ok_ else "FAIL"
     print(f"[{tag}] {name}{'  ' + detail if detail else ''}")
@@ -171,7 +190,8 @@ def main():
                   f"milvus={mv.get('status')} mysql={my.get('status')}")
             if mv.get("row_count") is not None:
                 milvus_rows = mv["row_count"]
-                check(f"{label} 行数 == 8156", milvus_rows == 8156, f"实际 {milvus_rows}")
+                check(f"{label} 行数 == chunks 行数 {EXPECT_ROWS}",
+                      milvus_rows == EXPECT_ROWS, f"实际 {milvus_rows}")
 
     # ---- 3. /search：字段必须真的填上了（pymilvus 2.5 那个坑就在这里暴露）----
     st, p = req("POST", f"{API}/search", {"keyword": "反洗钱 客户身份识别", "page": 1, "size": 5})

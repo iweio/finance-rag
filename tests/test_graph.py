@@ -5,14 +5,15 @@
 """
 from __future__ import annotations
 
+import json
 import os
 
 import pytest
 
 from backend.graph_service import GraphData, GraphDataError
 
-SERVING = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       "kg", "out", "serving")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SERVING = os.path.join(ROOT, "kg", "out", "serving")
 pytestmark = pytest.mark.skipif(
     not os.path.isfile(os.path.join(SERVING, "manifest.json")),
     reason="kg/out/serving 不存在，先跑 kg/build_graph.py + kg/export_serving.py",
@@ -23,7 +24,13 @@ def test_stats_totals():
     st = GraphData().stats()
     assert st["total_nodes"] > 9000
     assert st["total_edges"] > 30000
-    assert st["node_counts"]["Clause"] == 8156
+    # 图谱可来自已归档基线，Clause 数应与构图层 nodes.jsonl 对齐，而非当前 chunks。
+    n_clause = 0
+    with open(os.path.join(ROOT, "kg", "out", "nodes.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            if line.strip() and json.loads(line)["type"] == "Clause":
+                n_clause += 1
+    assert st["node_counts"]["Clause"] == n_clause
     assert st["has_embeddings"] in (True, False)
 
 

@@ -1,0 +1,949 @@
+﻿路径,顶层目录,大小KB,类别,用途,为什么保留,建议
+.dockerignore,<根目录>,0.7,代码/配置/文档,排除大语料、卷、缓存和 .env，控制 Docker 构建上下文,防泄密并减少镜像构建量,保留
+.env,<根目录>,1.3,代码/配置/文档,保存本机 Milvus、MySQL、模型和 LLM 等运行环境变量,本机运行必需；不得提交 Git,保留
+.env.example,<根目录>,1.2,代码/配置/文档,提供环境变量模板，便于新机器初始化,部署交接必需,保留
+.gitignore,<根目录>,3.5,代码/配置/文档,排除密钥、缓存和生成物，避免误提交,版本控制安全规则,保留
+.pytest_cache/.gitignore,.pytest_cache,0.0,临时/缓存,pytest 自动生成的缓存元数据或测试节点缓存,运行测试会重新生成，无证据价值,可删除
+.pytest_cache/CACHEDIR.TAG,.pytest_cache,0.2,临时/缓存,pytest 自动生成的缓存元数据或测试节点缓存,运行测试会重新生成，无证据价值,可删除
+.pytest_cache/README.md,.pytest_cache,0.3,临时/缓存,pytest 自动生成的缓存元数据或测试节点缓存,运行测试会重新生成，无证据价值,可删除
+.pytest_cache/v/cache/lastfailed,.pytest_cache,0.0,临时/缓存,pytest 自动生成的缓存元数据或测试节点缓存,运行测试会重新生成，无证据价值,可删除
+.pytest_cache/v/cache/nodeids,.pytest_cache,7.2,临时/缓存,pytest 自动生成的缓存元数据或测试节点缓存,运行测试会重新生成，无证据价值,可删除
+.pytest_cache/v/cache/stepwise,.pytest_cache,0.0,临时/缓存,pytest 自动生成的缓存元数据或测试节点缓存,运行测试会重新生成，无证据价值,可删除
+.tmp-probe/ab_metrics.json,.tmp-probe,33.5,临时/缓存,记录表格方案 A/B 指标,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/ab_tables.log,.tmp-probe,16.2,临时/缓存,记录表格方案 A/B 运行日志,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/ab_tables.py,.tmp-probe,9.9,临时/缓存,执行表格方案 A/B 实验,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/dedup_overprint.json,.tmp-probe,155.8,临时/缓存,记录叠印去重检测结果,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/dedup_overprint.py,.tmp-probe,4.5,临时/缓存,执行叠印去重探针,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/manual-md-manifest.json,.tmp-probe,107.9,临时/缓存,记录人工整理 Markdown 的转换清单,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/markdown/GOV-004-章节与叠印.md,.tmp-probe,30.8,临时/缓存,GOV-004 章节与叠印预览,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/markdown/NFRA-012-页脚与表格.md,.tmp-probe,8.8,临时/缓存,NFRA-012 页脚与表格预览,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/markdown/NPC-012-章节页眉.md,.tmp-probe,18.2,临时/缓存,NPC-012 章节页眉预览,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/markdown/PBC-039-叠印去重.md,.tmp-probe,15.3,临时/缓存,PBC-039 叠印去重预览,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/markdown/PBC-075-跨页表格.md,.tmp-probe,125.7,临时/缓存,PBC-075 跨页表格预览,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/markdown/scan_report.json,.tmp-probe,2.4,临时/缓存,汇总 Markdown 预览扫描报告,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/probe.py,.tmp-probe,2.3,临时/缓存,通用语料探针入口,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/render_markdown.py,.tmp-probe,4.4,临时/缓存,渲染 Markdown 预览,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/retrieval_metrics.json,.tmp-probe,35.5,临时/缓存,记录表格检索指标,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/retrieve_tables.log,.tmp-probe,2.7,临时/缓存,记录表格检索运行日志,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-probe/retrieve_tables.py,.tmp-probe,5.6,临时/缓存,执行表格检索实验,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/all.log,.tmp-slice-check,11.1,临时/缓存,记录全量切片检查输出,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/blast.log,.tmp-slice-check,0.6,临时/缓存,记录影响面爆破检查输出,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/blast.py,.tmp-slice-check,1.4,临时/缓存,估算切片规则改动的影响面,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/counts.log,.tmp-slice-check,2.0,临时/缓存,记录切片计数检查输出,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/dry-all.log,.tmp-slice-check,0.3,临时/缓存,记录全量 dry-run 输出,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/dump.py,.tmp-slice-check,2.4,临时/缓存,导出切片样本供检查,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/dun.py,.tmp-slice-check,1.0,临时/缓存,检查顿号标题切分,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/gapcheck.py,.tmp-slice-check,2.1,临时/缓存,检查切片内容缺口,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/kb_block.txt,.tmp-slice-check,6.0,临时/缓存,保存知识库块检查文本,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/media_inventory.png,.tmp-slice-check,209.9,临时/缓存,媒体资源盘点截图,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/pbc074_drafters.png,.tmp-slice-check,179.5,临时/缓存,PBC-074 起草说明截图,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/pbc074_name_crop.png,.tmp-slice-check,8.0,临时/缓存,PBC-074 名称裁剪截图,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/rules.py,.tmp-slice-check,3.9,临时/缓存,切片检查规则实验,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/sanity.py,.tmp-slice-check,3.4,临时/缓存,切片合理性检查,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/unique_media.png,.tmp-slice-check,438.6,临时/缓存,唯一媒体资源截图,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+.tmp-slice-check/zoom.py,.tmp-slice-check,1.4,临时/缓存,生成语料局部放大图,包含实验指标、预览或截图等过程证据；结题归档前保留,条件保留
+backend/__init__.py,backend,0.0,代码/配置/文档,标识 backend 为 Python 包,包导入需要,保留
+backend/auth.py,backend,6.0,代码/配置/文档,实现 bcrypt、JWT 和用户归属校验,认证与权限核心,保留
+backend/corpus_meta.py,backend,3.4,代码/配置/文档,读取 xlsx 元数据并按 mtime 缓存计数,筛选和灌库共用,保留
+backend/database.py,backend,2.4,代码/配置/文档,创建数据库引擎、会话和表，适配 SQLite,数据访问基础,保留
+backend/errors.py,backend,3.9,代码/配置/文档,统一错误响应、错误码和异常处理,API 契约需要,保留
+backend/graph_service.py,backend,6.5,代码/配置/文档,读取 serving JSON，提供图谱统计、邻居和边过滤,图谱接口运行核心,保留
+backend/main.py,backend,27.0,代码/配置/文档,定义路由、SSE 落库、历史、收藏、健康和认证接口,后端程序入口,保留
+backend/meta_dict.py,backend,3.1,代码/配置/文档,生成文档级筛选字典、日期范围和缓存,筛选接口需要,保留
+backend/models.py,backend,5.7,代码/配置/文档,定义五张表的字段、约束、索引和 SQLite 变体,持久化契约,保留
+docker-compose.milvus.yml,<根目录>,4.2,代码/配置/文档,独立启动 Milvus 三件套并执行灌库,仅独立灌库时需要,条件保留
+docker-compose.override.yml,<根目录>,4.1,代码/配置/文档,覆盖本机端口、镜像源、缓存和 LLM 配置,仅本机需要；换机或不需要覆盖时可删,条件保留
+docker-compose.yml,<根目录>,6.4,代码/配置/文档,编排 MySQL、Milvus、后端、前端、Nginx 等 7 个服务,完整部署入口,保留
+Dockerfile.backend,<根目录>,2.7,代码/配置/文档,构建后端镜像，复制核心检索、切片、元数据和图谱代码,Compose 部署必需,保留
+frontend/.dockerignore,frontend,0.2,代码/配置/文档,排除前端依赖和产物，控制镜像上下文,减少构建量,保留
+frontend/.env.development,frontend,0.1,代码/配置/文档,配置开发环境 Mock 和 API 地址,离线开发与演示,保留
+frontend/.env.production,frontend,0.2,代码/配置/文档,配置生产环境 API 地址,连接真实后端,保留
+frontend/.gitignore,frontend,0.4,代码/配置/文档,排除前端依赖、产物和环境文件,防止误提交,保留
+frontend/Dockerfile.frontend,frontend,2.2,代码/配置/文档,构建前端镜像,Compose 部署必需,保留
+frontend/index.html,frontend,0.4,代码/配置/文档,Vite 入口 HTML，挂载 Vue 应用,构建和运行必需,保留
+frontend/nginx.conf,frontend,0.9,代码/配置/文档,托管 SPA 并回退历史路由,深链刷新必需,保留
+frontend/package.json,frontend,0.9,代码/配置/文档,声明前端依赖和构建脚本,安装、开发、构建入口,保留
+frontend/README.md,frontend,2.3,代码/配置/文档,记录前端运行、开发和接口约定,交接依据；部分内容需更新,保留
+frontend/src/api/auth.ts,frontend,0.5,代码/配置/文档,封装登录和注册接口,认证功能,保留
+frontend/src/api/chat.ts,frontend,1.5,代码/配置/文档,封装 POST SSE 问答接口,流式回答,保留
+frontend/src/api/clause.ts,frontend,0.6,代码/配置/文档,封装条文详情和关联接口,详情页数据,保留
+frontend/src/api/client.ts,frontend,4.5,代码/配置/文档,封装 Axios、令牌和响应拆包,普通接口基座,保留
+frontend/src/api/favorite.ts,frontend,1.4,代码/配置/文档,封装收藏增删查接口,收藏功能,保留
+frontend/src/api/graph.ts,frontend,0.8,代码/配置/文档,封装图谱统计和子图接口,图谱页数据,保留
+frontend/src/api/health.ts,frontend,1.0,代码/配置/文档,封装健康和库量接口,顶栏状态,保留
+frontend/src/api/history.ts,frontend,1.1,代码/配置/文档,封装历史查询和删除接口,历史功能,保留
+frontend/src/api/index.ts,frontend,1.2,代码/配置/文档,统一真实 API 与 Mock 门面,隔离页面与实现,保留
+frontend/src/api/meta.ts,frontend,0.3,代码/配置/文档,封装筛选字典接口,检索条件,保留
+frontend/src/api/mock/fixtures.json,frontend,127.1,代码/配置/文档,提供 Mock 语料样例,Mock 数据源,保留
+frontend/src/api/mock/index.ts,frontend,17.6,代码/配置/文档,实现全接口 Mock,离线联调,保留
+frontend/src/api/mock/stream.ts,frontend,6.0,代码/配置/文档,模拟流式回答和异常,问答演示,保留
+frontend/src/api/search.ts,frontend,0.5,代码/配置/文档,封装混合检索接口,检索页数据,保留
+frontend/src/api/types.ts,frontend,6.8,代码/配置/文档,定义接口和 DTO 类型,前后端契约,保留
+frontend/src/App.vue,frontend,0.4,代码/配置/文档,根布局和路由出口,全站框架,保留
+frontend/src/components/AppShell.vue,frontend,8.8,代码/配置/文档,侧栏、顶栏和健康状态区,全站框架,保留
+frontend/src/components/ClauseMetaTable.vue,frontend,2.9,代码/配置/文档,展示条文元数据表,详情展示,保留
+frontend/src/components/ConfidenceBadge.vue,frontend,1.4,代码/配置/文档,展示可信度标签,结果解释,保留
+frontend/src/components/CopyButton.vue,frontend,2.0,代码/配置/文档,复制文本到剪贴板,答案复制,保留
+frontend/src/components/EmptyState.vue,frontend,1.4,代码/配置/文档,统一空状态,多页复用,保留
+frontend/src/components/ErrorBanner.vue,frontend,1.0,代码/配置/文档,统一错误提示,多页复用,保留
+frontend/src/components/FilterBar.vue,frontend,5.0,代码/配置/文档,展示筛选器和字典,检索交互,保留
+frontend/src/components/LoadingSkeleton.vue,frontend,1.0,代码/配置/文档,统一加载骨架,加载反馈,保留
+frontend/src/components/MarkdownView.vue,frontend,0.8,代码/配置/文档,安全渲染答案 Markdown,答案排版,保留
+frontend/src/components/RelatedGroup.vue,frontend,3.2,代码/配置/文档,分组展示关联条文,详情关联,保留
+frontend/src/components/SourceCard.vue,frontend,4.4,代码/配置/文档,展示引用条文卡片,答案溯源,保留
+frontend/src/components/UserMenu.vue,frontend,2.5,代码/配置/文档,登录、退出和用户菜单,用户操作,保留
+frontend/src/composables/useSSE.ts,frontend,7.8,代码/配置/文档,解析 SSE 并维护流式状态,流式渲染核心,保留
+frontend/src/env.d.ts,frontend,0.4,代码/配置/文档,声明环境和 Vite 类型,类型安全,保留
+frontend/src/main.ts,frontend,0.9,代码/配置/文档,启动应用并处理 401,程序入口,保留
+frontend/src/router/index.ts,frontend,2.4,代码/配置/文档,定义路由表和登录守卫,导航与鉴权,保留
+frontend/src/stores/auth.ts,frontend,3.1,代码/配置/文档,管理登录态和持久化,认证状态,保留
+frontend/src/stores/chat.ts,frontend,1.6,代码/配置/文档,管理多轮对话状态,切页不丢会话,保留
+frontend/src/stores/favorite.ts,frontend,2.3,代码/配置/文档,管理收藏共享状态,跨页同步,保留
+frontend/src/stores/filters.ts,frontend,1.0,代码/配置/文档,管理筛选条件,问答和检索共用,保留
+frontend/src/stores/index.ts,frontend,0.2,代码/配置/文档,创建 Pinia 状态管理单例,路由守卫依赖,保留
+frontend/src/stores/meta.ts,frontend,0.9,代码/配置/文档,缓存筛选字典,避免重复请求,保留
+frontend/src/stores/session.ts,frontend,1.2,代码/配置/文档,持久化会话 ID,历史归属,保留
+frontend/src/styles/base.css,frontend,1.2,代码/配置/文档,定义全局和移动端样式,布局基线,保留
+frontend/src/styles/var.css,frontend,0.8,代码/配置/文档,定义主题变量,全站视觉基础,保留
+frontend/src/utils/error.ts,frontend,2.3,代码/配置/文档,统一错误类型和文案,异常处理,保留
+frontend/src/utils/format.ts,frontend,2.9,代码/配置/文档,统一日期和分数格式,展示一致性,保留
+frontend/src/utils/markdown.ts,frontend,1.4,代码/配置/文档,净化 Markdown，防止 XSS,答案安全渲染,保留
+frontend/src/views/ChatView.vue,frontend,12.3,代码/配置/文档,流式问答页面,核心业务,保留
+frontend/src/views/ClauseView.vue,frontend,6.3,代码/配置/文档,条文详情和收藏页面,溯源落地,保留
+frontend/src/views/FavoriteView.vue,frontend,4.7,代码/配置/文档,收藏管理页面,收藏查询删除,保留
+frontend/src/views/GraphView.vue,frontend,11.8,代码/配置/文档,SVG 知识图谱页面,图谱浏览,保留
+frontend/src/views/HistoryView.vue,frontend,7.1,代码/配置/文档,历史记录管理页面,记录查询删除,保留
+frontend/src/views/LoginView.vue,frontend,9.2,代码/配置/文档,登录注册页面,账户入口,保留
+frontend/src/views/NotFoundView.vue,frontend,1.2,代码/配置/文档,404 兜底页面,无效路由处理,保留
+frontend/src/views/SearchView.vue,frontend,8.8,代码/配置/文档,关键词检索页面,核心检索,保留
+frontend/tsconfig.json,frontend,0.7,代码/配置/文档,配置源码 TypeScript 检查,类型安全,保留
+frontend/tsconfig.node.json,frontend,0.3,代码/配置/文档,配置 Vite 配置文件的 Node 类型检查,当前构建未引用；保留独立 Node 类型检查,条件保留
+frontend/vite.config.ts,frontend,1.3,代码/配置/文档,配置 Vite 插件、代理和输出,开发与构建必需,保留
+kg/__init__.py,kg,0.5,代码/配置/文档,标识 kg 为 Python 包,模块导入需要,保留
+kg/build_graph.py,kg,15.4,代码/配置/文档,从元数据和 chunks 生成节点、边、统计和 CSV,图谱重建源头,保留
+kg/export_serving.py,kg,3.5,代码/配置/文档,把原始图和可选表示导出为 serving 三文件,服务产物生成器,保留
+kg/features.py,kg,5.7,代码/配置/文档,从图和向量生成六类特征及索引,正式放弃 HGT 前保留；尚未实跑,条件保留
+kg/model_hgt.py,kg,2.1,代码/配置/文档,实现 HGT 编码器和链接预测头,正式放弃 HGT 前保留；尚未实跑,条件保留
+kg/out/citation_edges.csv,kg,22.2,代码/配置/文档,记录 183 处引用解析明细,引用准确性审计证据,保留
+kg/out/edges.jsonl,kg,2984.0,代码/配置/文档,保存 34057 条全量边,可用 build_graph.py 重建；保留便于离线复现,条件保留
+kg/out/graph_stats.json,kg,1.7,代码/配置/文档,记录节点、边和引用统计,图谱质量证据,保留
+kg/out/nodes.jsonl,kg,3156.8,代码/配置/文档,保存 9678 个全量节点,可用 build_graph.py 重建；保留便于离线复现,条件保留
+kg/out/serving/adjacency.json,kg,3488.1,代码/配置/文档,保存双向邻接表，供邻居和子图查询,运行必需,保留
+kg/out/serving/manifest.json,kg,0.5,代码/配置/文档,记录版本、计数、维度和表示状态,运行必需,保留
+kg/out/serving/nodes.json,kg,2575.1,代码/配置/文档,保存精简节点，供图谱服务读取,运行必需,保留
+kg/out/split/edges.npz,kg,105.8,代码/配置/文档,保存边索引、划分和负例,HGT 实验复现需要,条件保留
+kg/out/split/split.json,kg,3.4,代码/配置/文档,保存文档划分和分折统计,HGT 实验复现需要,条件保留
+kg/out/spotcheck_sample.csv,kg,8.1,代码/配置/文档,提供 100 条人工抽检模板,QA 工作底稿；尚未填写,保留
+kg/README.md,kg,2.6,代码/配置/文档,记录图谱、HGT 和导出操作说明,复现入口；部分数字已过期,保留
+kg/schema.py,kg,2.7,代码/配置/文档,定义六类节点、九类边和 ID 规则,图谱类型单一真源,保留
+kg/split.py,kg,5.5,代码/配置/文档,生成训练划分和负例,正式放弃 HGT 前保留,条件保留
+kg/train_hgt.py,kg,8.9,代码/配置/文档,训练 HGT 并输出模型、表示和指标,正式放弃 HGT 前保留；尚未实跑,条件保留
+nginx.conf,<根目录>,1.7,代码/配置/文档,反向代理 API、SSE 和健康检查，托管前端深链,网关运行必需,保留
+pyproject.toml,<根目录>,0.5,代码/配置/文档,配置 pytest、coverage 和 Ruff 规则,测试与代码规范入口,保留
+rag_core/__init__.py,rag_core,0.6,代码/配置/文档,导出引擎、模型和异常，维持包接口,调用方依赖包契约,保留
+rag_core/errors.py,rag_core,0.7,代码/配置/文档,定义 RagError 及错误分类,核心层与 API 层解耦,保留
+rag_core/generator.py,rag_core,11.1,代码/配置/文档,流式调用 LLM，执行拒答、引用校验和重生成,可信答案生成核心,保留
+rag_core/mock_engine.py,rag_core,9.4,代码/配置/文档,用 fixtures 模拟问答、搜索、详情和健康接口,离线联调和测试夹具依赖,保留
+rag_core/models.py,rag_core,2.8,代码/配置/文档,定义筛选、摘要、详情和流式事件模型,类型契约,保留
+rag_core/retriever.py,rag_core,16.0,代码/配置/文档,实现向量检索、BM25、RRF 融合、重排和关联扩展,检索核心,保留
+rag_core/service.py,rag_core,5.4,代码/配置/文档,校验请求并编排检索、生成和字段映射,RAG 核心入口,保留
+requirements-backend.txt,<根目录>,0.9,代码/配置/文档,安装后端依赖并排除重量级 OCR,后端镜像构建需要,保留
+requirements.txt,<根目录>,0.5,代码/配置/文档,安装解析、检索、LLM、数据库等脚本依赖,运行维护脚本需要,保留
+start.bat,<根目录>,2.1,代码/配置/文档,Windows 一键启动服务并做健康检查,仅 Windows 交付需要,条件保留
+start.sh,<根目录>,2.1,代码/配置/文档,Linux 一键启动服务并做健康检查,跨平台部署入口,保留
+tests/conftest.py,tests,2.5,代码/配置/文档,准备 Mock、SQLite、JWT 和测试夹具,测试隔离与复用,保留
+tests/test_api.py,tests,7.9,代码/配置/文档,回归健康、字段、错误码、SSE、拒答和历史接口,API 契约回归,保留
+tests/test_auth.py,tests,5.4,代码/配置/文档,回归注册、登录、跨用户和收藏隔离,权限安全回归,保留
+tests/test_graph.py,tests,2.7,代码/配置/文档,回归图谱统计、邻居、边过滤、限流和异常,图谱接口回归,保留
+tests/test_md_slice_flow.py,tests,25.7,代码/配置/文档,回归十步切片、路由、表格、长文、来源和 159 篇语料,切片器正确性保障,保留
+tests/test_pipeline.py,tests,2.6,代码/配置/文档,回归无 PDF 导入、语料对应、单文档/全量切片、dry-run 和库保护,生产流水线安全保障,保留
+tests/test_rag_core.py,tests,5.2,代码/配置/文档,回归筛选式检索、SSE、拒答、越界引用和字段映射,RAG 核心回归,保留
+交付说明.md,<根目录>,6.1,代码/配置/文档,说明交付包内容、启动步骤和验证边界,接手第一入口；状态需更新,保留
+产出/_bak_语料元数据_20261027_120316.xlsx,产出,26.7,产出,元数据修改前的 xlsx 回滚备份,用于回滚；项目结题或确认无需回滚后可删,条件保留
+产出/_bak_语料元数据_20261027_nfra016前.xlsx,产出,32.3,产出,元数据修改前的 xlsx 回滚备份,用于回滚；项目结题或确认无需回滚后可删,条件保留
+产出/_bak_语料元数据_20261027_note改前.xlsx,产出,33.4,产出,元数据修改前的 xlsx 回滚备份,用于回滚；项目结题或确认无需回滚后可删,条件保留
+产出/_bak_语料元数据_20261027b.xlsx,产出,30.9,产出,元数据修改前的 xlsx 回滚备份,用于回滚；项目结题或确认无需回滚后可删,条件保留
+产出/_bak_语料元数据_20261027c.xlsx,产出,31.0,产出,元数据修改前的 xlsx 回滚备份,用于回滚；项目结题或确认无需回滚后可删,条件保留
+产出/_bak_语料元数据_20261122_锚点修复前.xlsx,产出,33.4,产出,元数据修改前的 xlsx 回滚备份,用于回滚；项目结题或确认无需回滚后可删,条件保留
+产出/_embed_resume.log,产出,8.3,产出,向量化断点续跑日志,一次性排障日志；无长期证据价值,可删除
+产出/_embed_resume2.log,产出,0.2,产出,向量化断点续跑日志,一次性排障日志；无长期证据价值,可删除
+产出/_fetch/add_nfra016_row.py,产出,2.3,产出,把 NFRA-016 元数据追加到 xlsx,特殊来源件的复现脚本；一次性使用,条件保留
+产出/_fetch/gen_before.json,产出,42.9,产出,生成前的元数据快照,回滚快照；确认无需回滚后可删,可删除
+产出/_fetch/gov1.html,产出,378.2,产出,NFRA-016 采集时缓存的中国政府网页面,该文件非下载原件的唯一官方页面证据,保留
+产出/_fetch/spotcheck_nfra016.py,产出,4.3,产出,对 NFRA-016 全量 207 条做逐字抽检,特殊来源件的全量验收脚本,保留
+产出/_pubdate_results.json,产出,4.5,产出,发布日期修正的官方证据,元数据日期修正可复核,保留
+产出/_source_url_todo.json,产出,35.7,产出,source_url 待查工作单,URL 查证过程清单；查证结束后可归档,条件保留
+产出/_url_results_NFRACSRC.json,产出,8.7,产出,官方 URL 并行查证结果,source_url 版本一致性证据,保留
+产出/_url_results_NPCGOV.json,产出,9.5,产出,官方 URL 并行查证结果,source_url 版本一致性证据,保留
+产出/_url_results_PBC1.json,产出,10.0,产出,官方 URL 并行查证结果,source_url 版本一致性证据,保留
+产出/_url_results_PBC2.json,产出,8.5,产出,官方 URL 并行查证结果,source_url 版本一致性证据,保留
+产出/_url_results_PBC3.json,产出,9.6,产出,官方 URL 并行查证结果,source_url 版本一致性证据,保留
+产出/_url_results_SPCEX.json,产出,6.5,产出,官方 URL 并行查证结果,source_url 版本一致性证据,保留
+产出/clean/BSE-001.txt,产出,198.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CAC-001.txt,产出,7.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-001.txt,产出,31.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-002.txt,产出,27.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-003.txt,产出,59.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-004.txt,产出,32.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-005.txt,产出,48.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-006.txt,产出,10.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-007.txt,产出,23.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-008.txt,产出,9.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-009.txt,产出,36.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-010.txt,产出,20.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-011.txt,产出,28.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-012.txt,产出,36.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-013.txt,产出,7.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-014.txt,产出,13.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-015.txt,产出,9.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-016.txt,产出,7.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-017.txt,产出,10.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-018.txt,产出,29.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-019.txt,产出,15.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-020.txt,产出,19.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-021.txt,产出,38.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-022.txt,产出,21.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-023.txt,产出,18.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/CSRC-024.txt,产出,32.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-001.txt,产出,10.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-002.txt,产出,18.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-003.txt,产出,43.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-004.txt,产出,31.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-005.txt,产出,17.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-006.txt,产出,14.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-007.txt,产出,41.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-008.txt,产出,9.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-009.txt,产出,17.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-010.txt,产出,24.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-011.txt,产出,8.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-012.txt,产出,11.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-013.txt,产出,16.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-014.txt,产出,11.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-015.txt,产出,7.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/GOV-016.txt,产出,17.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-001.txt,产出,28.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-002.txt,产出,12.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-003.txt,产出,7.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-004.txt,产出,31.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-005.txt,产出,12.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-006.txt,产出,13.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-007.txt,产出,10.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-008.txt,产出,9.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-009.txt,产出,16.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-010.txt,产出,1.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-011.txt,产出,8.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-012.txt,产出,8.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-013.txt,产出,7.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-014.txt,产出,24.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-015.txt,产出,8.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NFRA-016.txt,产出,93.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-001.txt,产出,13.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-002.txt,产出,62.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-003.txt,产出,18.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-004.txt,产出,12.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-005.txt,产出,32.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-006.txt,产出,28.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-007.txt,产出,66.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-008.txt,产出,30.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-009.txt,产出,61.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-010.txt,产出,98.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-011.txt,产出,25.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/NPC-012.txt,产出,17.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-001.txt,产出,48.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-002.txt,产出,3.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-003.txt,产出,19.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-004.txt,产出,5.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-005.txt,产出,15.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-006.txt,产出,16.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-007.txt,产出,10.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-008.txt,产出,4.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-009.txt,产出,9.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-010.txt,产出,4.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-011.txt,产出,8.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-012.txt,产出,77.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-013.txt,产出,10.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-014.txt,产出,29.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-015.txt,产出,12.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-016.txt,产出,8.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-017.txt,产出,6.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-018.txt,产出,13.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-019.txt,产出,11.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-020.txt,产出,1.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-021.txt,产出,5.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-022.txt,产出,5.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-023.txt,产出,1.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-024.txt,产出,23.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-025.txt,产出,6.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-026.txt,产出,39.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-027.txt,产出,30.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-028.txt,产出,8.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-029.txt,产出,16.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-030.txt,产出,20.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-031.txt,产出,3.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-032.txt,产出,6.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-033.txt,产出,8.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-034.txt,产出,12.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-035.txt,产出,13.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-036.txt,产出,11.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-037.txt,产出,17.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-038.txt,产出,8.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-039.txt,产出,16.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-040.txt,产出,37.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-041.txt,产出,31.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-042.txt,产出,24.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-043.txt,产出,14.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-044.txt,产出,8.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-045.txt,产出,33.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-046.txt,产出,52.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-047.txt,产出,28.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-048.txt,产出,8.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-049.txt,产出,31.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-050.txt,产出,20.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-051.txt,产出,4.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-052.txt,产出,10.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-053.txt,产出,5.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-054.txt,产出,1.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-055.txt,产出,8.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-056.txt,产出,8.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-057.txt,产出,13.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-058.txt,产出,3.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-059.txt,产出,15.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-060.txt,产出,28.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-061.txt,产出,9.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-062.txt,产出,20.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-063.txt,产出,14.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-064.txt,产出,14.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-065.txt,产出,7.4,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-066.txt,产出,6.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-067.txt,产出,11.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-068.txt,产出,4.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-069.txt,产出,4.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-070.txt,产出,5.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-071.txt,产出,4.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-072.txt,产出,5.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-073.txt,产出,5.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-074.txt,产出,61.0,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/PBC-075.txt,产出,109.9,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-001.txt,产出,9.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-002.txt,产出,18.6,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-003.txt,产出,4.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-004.txt,产出,2.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-005.txt,产出,9.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-006.txt,产出,7.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SPC-007.txt,产出,8.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SSE-001.txt,产出,214.1,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SSE-002.txt,产出,53.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SSE-003.txt,产出,2.5,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SSE-004.txt,产出,49.8,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SSE-005.txt,产出,278.7,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SZSE-001.txt,产出,49.2,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/clean/SZSE-002.txt,产出,216.3,产出,旧 PDF/DOCX 清洗全文,旧基线和人工核查中间层；新基线切换前保留,保留
+产出/org_归一表.md,产出,3.8,产出,机构简称归一和逐行改动留痕,org 筛选一致性和审计证据,保留
+产出/PDF清洗效果手工预览.md,产出,7.8,产出,五份 PDF 清洗效果的人工摘要,旧清洗流程的人工证据,保留
+产出/topic_tags_词表.md,产出,12.6,产出,22 个业务标签词表和逐份回标,topic_tags 筛选依据,保留
+产出/全量_chunks/BSE-001.jsonl,产出,669.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CAC-001.jsonl,产出,28.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-001.jsonl,产出,106.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-002.jsonl,产出,87.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-003.jsonl,产出,173.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-004.jsonl,产出,111.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-005.jsonl,产出,138.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-006.jsonl,产出,38.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-007.jsonl,产出,87.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-008.jsonl,产出,45.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-009.jsonl,产出,126.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-010.jsonl,产出,70.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-011.jsonl,产出,96.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-012.jsonl,产出,119.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-013.jsonl,产出,31.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-014.jsonl,产出,51.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-015.jsonl,产出,30.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-016.jsonl,产出,24.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-017.jsonl,产出,36.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-018.jsonl,产出,100.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-019.jsonl,产出,56.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-020.jsonl,产出,56.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-021.jsonl,产出,137.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-022.jsonl,产出,69.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-023.jsonl,产出,65.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/CSRC-024.jsonl,产出,116.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-001.jsonl,产出,31.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-002.jsonl,产出,64.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-003.jsonl,产出,138.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-004.jsonl,产出,100.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-005.jsonl,产出,62.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-006.jsonl,产出,54.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-007.jsonl,产出,139.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-008.jsonl,产出,33.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-009.jsonl,产出,57.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-010.jsonl,产出,95.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-011.jsonl,产出,39.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-012.jsonl,产出,40.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-013.jsonl,产出,61.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-014.jsonl,产出,43.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-015.jsonl,产出,35.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/GOV-016.jsonl,产出,52.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-001.jsonl,产出,156.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-002.jsonl,产出,56.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-003.jsonl,产出,38.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-004.jsonl,产出,120.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-005.jsonl,产出,58.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-006.jsonl,产出,53.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-007.jsonl,产出,42.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-008.jsonl,产出,40.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-009.jsonl,产出,65.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-010.jsonl,产出,8.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-011.jsonl,产出,20.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-012.jsonl,产出,20.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-013.jsonl,产出,18.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-014.jsonl,产出,78.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-015.jsonl,产出,36.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NFRA-016.jsonl,产出,337.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-001.jsonl,产出,59.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-002.jsonl,产出,237.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-003.jsonl,产出,81.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-004.jsonl,产出,55.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-005.jsonl,产出,102.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-006.jsonl,产出,117.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-007.jsonl,产出,235.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-008.jsonl,产出,119.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-009.jsonl,产出,227.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-010.jsonl,产出,334.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-011.jsonl,产出,115.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/NPC-012.jsonl,产出,68.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-001.jsonl,产出,167.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-002.jsonl,产出,15.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-003.jsonl,产出,62.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-004.jsonl,产出,17.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-005.jsonl,产出,59.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-006.jsonl,产出,46.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-007.jsonl,产出,47.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-008.jsonl,产出,20.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-009.jsonl,产出,37.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-010.jsonl,产出,18.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-011.jsonl,产出,22.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-012.jsonl,产出,200.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-013.jsonl,产出,41.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-014.jsonl,产出,104.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-015.jsonl,产出,34.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-016.jsonl,产出,21.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-017.jsonl,产出,28.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-018.jsonl,产出,52.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-019.jsonl,产出,49.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-020.jsonl,产出,6.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-021.jsonl,产出,18.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-022.jsonl,产出,17.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-023.jsonl,产出,5.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-024.jsonl,产出,70.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-025.jsonl,产出,22.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-026.jsonl,产出,119.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-027.jsonl,产出,97.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-028.jsonl,产出,22.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-029.jsonl,产出,68.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-030.jsonl,产出,66.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-031.jsonl,产出,13.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-032.jsonl,产出,28.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-033.jsonl,产出,27.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-034.jsonl,产出,53.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-035.jsonl,产出,37.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-036.jsonl,产出,51.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-037.jsonl,产出,66.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-038.jsonl,产出,36.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-039.jsonl,产出,54.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-040.jsonl,产出,111.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-041.jsonl,产出,110.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-042.jsonl,产出,83.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-043.jsonl,产出,59.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-044.jsonl,产出,38.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-045.jsonl,产出,98.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-046.jsonl,产出,161.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-047.jsonl,产出,86.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-048.jsonl,产出,39.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-049.jsonl,产出,101.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-050.jsonl,产出,63.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-051.jsonl,产出,19.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-052.jsonl,产出,40.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-053.jsonl,产出,17.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-054.jsonl,产出,5.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-055.jsonl,产出,31.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-056.jsonl,产出,35.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-057.jsonl,产出,56.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-058.jsonl,产出,12.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-059.jsonl,产出,46.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-060.jsonl,产出,100.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-061.jsonl,产出,43.9,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-062.jsonl,产出,81.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-063.jsonl,产出,55.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-064.jsonl,产出,52.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-065.jsonl,产出,19.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-066.jsonl,产出,19.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-067.jsonl,产出,39.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-068.jsonl,产出,18.0,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-069.jsonl,产出,16.5,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-070.jsonl,产出,21.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-071.jsonl,产出,24.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-072.jsonl,产出,23.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-073.jsonl,产出,26.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-074.jsonl,产出,165.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/PBC-075.jsonl,产出,302.1,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-001.jsonl,产出,29.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-002.jsonl,产出,78.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-003.jsonl,产出,15.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-004.jsonl,产出,10.4,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-005.jsonl,产出,39.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-006.jsonl,产出,31.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SPC-007.jsonl,产出,31.7,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SSE-001.jsonl,产出,728.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SSE-002.jsonl,产出,219.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SSE-003.jsonl,产出,6.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SSE-004.jsonl,产出,201.8,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SSE-005.jsonl,产出,930.6,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SZSE-001.jsonl,产出,196.2,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_chunks/SZSE-002.jsonl,产出,716.3,产出,159 份完整 Markdown 切出的 8669 条新基线 chunks,尚未切换的新生产基线,保留
+产出/全量_embeddings/manifest.json,产出,0.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-000.jsonl,产出,15.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-000.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-001.jsonl,产出,14.6,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-001.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-002.jsonl,产出,14.5,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-002.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-003.jsonl,产出,14.2,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-003.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-004.jsonl,产出,14.2,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-004.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-005.jsonl,产出,14.5,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-005.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-006.jsonl,产出,14.4,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-006.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-007.jsonl,产出,14.2,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-007.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-008.jsonl,产出,14.3,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-008.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-009.jsonl,产出,14.0,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-009.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-010.jsonl,产出,14.0,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-010.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-011.jsonl,产出,14.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-011.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-012.jsonl,产出,14.0,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-012.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-013.jsonl,产出,14.5,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-013.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-014.jsonl,产出,14.9,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-014.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-015.jsonl,产出,15.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-015.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-016.jsonl,产出,15.6,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-016.npy,产出,2000.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-017.jsonl,产出,5.4,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/全量_embeddings/parts/part-017.npy,产出,676.1,产出,与 8669 条新基线配套的 18 对向量分片或清单,尚未切换的新生产向量基线,保留
+产出/完整Markdown/BSE-001-北京证券交易所股票上市规则.md,产出,203.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CAC-001-网络安全审查办法.md,产出,8.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-001-上市公司信息披露管理办法.md,产出,32.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-002-上市公司并购重组财务顾问业务管理办法.md,产出,28.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-003-上市公司收购管理办法.md,产出,60.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-004-上市公司股权激励管理办法.md,产出,33.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-005-上市公司重大资产重组管理办法.md,产出,48.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-006-中国证券监督管理委员会冻结、查封实施办法.md,产出,10.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-007-中国证监会派出机构监管职责规定.md,产出,24.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-008-全国中小企业股份转让系统有限责任公司管理暂行办法.md,产出,9.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-009-公司债券发行与交易管理办法.md,产出,37.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-010-公开募集证券投资基金信息披露管理办法.md,产出,21.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-011-公开募集证券投资基金运作管理办法.md,产出,28.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-012-公开募集证券投资基金销售机构监督管理办法.md,产出,37.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-013-公开募集证券投资基金风险准备金监督管理暂行办法.md,产出,7.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-014-境外交易者和境外经纪机构从事境内特定品种期货交易管理暂行办法.md,产出,13.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-015-境外证券期货交易所驻华代表机构管理办法.md,产出,9.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-016-外商投资期货公司管理办法.md,产出,7.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-017-外商投资证券公司管理办法.md,产出,10.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-018-存托凭证发行与交易管理办法（试行）.md,产出,30.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-019-客户交易结算资金管理办法.md,产出,15.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-020-股票期权交易试点管理办法.md,产出,20.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-021-证券交易所管理办法.md,产出,39.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-022-证券公司和证券投资基金管理公司合规管理办法.md,产出,21.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-023-证券公司和证券投资基金管理公司境外设立、收购、参股经营机构管理办法.md,产出,18.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/CSRC-024-证券基金经营机构董事、监事、高级管理人员及从业人员监督管理办法.md,产出,33.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-001-存款保险条例.md,产出,10.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-002-征信业管理条例.md,产出,19.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-003-期货交易管理条例.md,产出,44.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-004-私募投资基金监督管理条例.md,产出,30.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-005-融资担保公司监督管理条例.md,产出,17.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-006-证券、期货投资咨询管理暂行办法.md,产出,15.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-007-证券公司监督管理条例.md,产出,40.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-008-证券期货行政执法当事人承诺制度实施办法.md,产出,10.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-009-防范和处置非法集资条例.md,产出,17.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-010-中华人民共和国外资银行管理条例.md,产出,25.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-011-储蓄管理条例.md,产出,9.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-012-农业保险条例.md,产出,11.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-013-机动车交通事故责任强制保险条例.md,产出,16.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-014-金融机构撤销条例.md,产出,11.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-015-金融资产管理公司条例.md,产出,7.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/GOV-016-金融违法行为处罚办法.md,产出,18.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-001-中国银行保险监督管理委员会关于印发《融资担保公司监督管理条例》四项配套制度的通知.md,产出,29.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-002-国家金融监督管理总局 中国人民银行关于印发《个人住房贷款管理办法(试行)》的通知.md,产出,12.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-003-国家金融监督管理总局关于印发《保险公司资本保证金管理办法》的通知.md,产出,7.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-004-国家金融监督管理总局关于印发《信托公司开展房地产领域信托业务管理办法(试行)》的通知.md,产出,32.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-005-国家金融监督管理总局关于印发《商业地产贷款管理办法(试行)》的通知.md,产出,12.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-006-国家金融监督管理总局关于印发《商业银行并购贷款管理办法》的通知.md,产出,13.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-007-国家金融监督管理总局关于印发《商品住房开发贷款管理办法(试行)》的通知.md,产出,10.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-008-国家金融监督管理总局关于印发《理财公司监管评级暂行办法》的通知.md,产出,9.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-009-国家金融监督管理总局关于印发《财产保险公司保险产品开发管理规定》的通知.md,产出,17.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-010-国家金融监督管理总局关于调整保险公司相关业务风险因子的通知.md,产出,1.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-011-国家金融监督管理总局关于部分规范性文件废止和宣布失效的通知.md,产出,8.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-012-国家金融监督管理总局关于部分规范性文件废止和宣布失效的通知.md,产出,8.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-013-国家金融监督管理总局关于部分规范性文件废止和宣布失效的通知.md,产出,7.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-014-地方资产管理公司监督管理暂行办法.md,产出,24.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-015-金融监管总局 住房城乡建设部关于印发《城市更新项目贷款管理办法(试行)》的通知.md,产出,8.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NFRA-016-商业银行资本管理办法.md,产出,97.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-001-中国人民银行法.md,产出,13.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-002-保险法.md,产出,62.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-003-信托法.md,产出,19.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-004-军人保险法.md,产出,12.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-005-反洗钱法.md,产出,32.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-006-中华人民共和国商业银行法.md,产出,29.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-007-中华人民共和国期货和衍生品法.md,产出,68.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-008-中华人民共和国社会保险法.md,产出,31.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-009-中华人民共和国证券投资基金法.md,产出,64.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-010-中华人民共和国证券法.md,产出,99.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-011-中华人民共和国票据法.md,产出,26.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/NPC-012-中华人民共和国银行业监督管理法.md,产出,18.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-001-中国人民银行、中华人民共和国国家发展和改革委员会、中国证券监督管理委员会 公告〔2020〕第22号.md,产出,49.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-002-中国人民银行、中国证监会、国家外汇局 公告〔2025〕第21号.md,产出,3.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-003-金融基础设施监督管理办法.md,产出,20.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-004-中国人民银行、中国银行保险监督管理委员会、中国证券监督管理委员会、国家外汇管理局 公告〔2020〕第5号.md,产出,5.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-005-全球系统重要性银行总损失吸收能力管理办法.md,产出,16.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-006-系统重要性银行附加监管规定（试行）.md,产出,16.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-007-商业汇票承兑、贴现与再贴现管理办法.md,产出,10.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-008-中国人民银行 中国银行保险监督管理委员会关于保险公司发行无固定期限资本债券有关事项的通知.md,产出,4.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-009-中国人民银行 中国银行保险监督管理委员会关于印发《系统重要性银行评估办法》的通知.md,产出,9.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-010-中国人民银行 中国银行保险监督管理委员会关于建立银行业金融机构房地产贷款集中度管理制度的通知.md,产出,4.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-011-中国人民银行 中央网信办 最高人民法院 最高人民检察院 工业和信息化部 公安部 市场监管总局 银保监会 证监会 外汇局关于进一步防范和处置虚拟货币交易炒作风险的通知.md,产出,8.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-012-中国人民银行 发展改革委 证监会关于印发《绿色债券支持项目目录（2021年版）》的通知.md,产出,78.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-013-中国人民银行 国家发展和改革委员会 商务部 国务院国有资产监督管理委员会 中国银行保险监督管理委员会 国家外汇管理局关于进一步优化跨境人民币政策支持稳外贸稳外资的通知.md,产出,11.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-014-信用评级业管理暂行办法.md,产出,30.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-015-中国人民银行 国家发展改革委 工业和信息化部 公安部 市场监管总局 金融监管总局 中国证监会 国家外汇局关于进一步防范和处置虚拟货币等相关风险的通知.md,产出,13.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-016-中国人民银行 国家发展改革委 财政部 银保监会 证监会关于促进债券市场信用评级行业健康发展的通知.md,产出,8.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-017-中国人民银行、国家发展改革委、金融监管总局 公告〔2025〕第29号.md,产出,6.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-018-中国人民银行、国家外汇管理局 公告〔2024〕第7号.md,产出,13.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-019-中国人民银行 国家外汇管理局关于印发《境外机构投资者投资中国债券市场资金管理规定》的通知.md,产出,11.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-020-中国人民银行 国家外汇管理局关于境外机构境内发行债券资金管理有关事宜的通知.md,产出,2.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-021-中国人民银行 国家外汇管理局关于提升银行办理资本项目业务数字化服务水平的通知.md,产出,6.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-022-中国人民银行 国家外汇管理局关于支持新型离岸国际贸易发展有关问题的通知.md,产出,5.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-023-中国人民银行 国家外汇管理局关于调整银行业金融机构境外贷款业务有关事宜的通知.md,产出,1.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-024-中国人民银行 国家外汇管理局关于跨国公司本外币跨境资金集中运营业务有关事宜的通知.md,产出,24.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-025-受益所有人信息管理办法.md,产出,6.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-026-金融机构客户尽职调查和客户身份资料及交易记录保存管理办法.md,产出,39.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-027-银行卡清算机构管理办法.md,产出,31.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-028-中国人民银行 国家金融监督管理总局关于印发《系统重要性保险公司评估办法》的通知.md,产出,8.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-029-中国人民银行 国家金融监督管理总局印发《关于改革完善房地产信贷管理 推动加快构建房地产发展新模式的意见》的通知.md,产出,16.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-030-金融产品网络营销管理办法.md,产出,21.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-031-中国人民银行、市场监管总局 公告〔2026〕第19号.md,产出,3.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-032-中国人民银行 民政部关于印发《社会组织反恐怖融资管理办法》的通知.md,产出,6.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-033-中国人民银行 财政部 国家税务总局关于跨境税费缴库退库业务管理有关事项的通知.md,产出,8.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-034-中国人民银行 财政部关于印发 《储蓄国债（凭证式）管理办法》的通知.md,产出,12.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-035-中国人民银行 金融监管总局 最高人民法院 国家发展改革委 商务部 市场监管总局关于规范供应链金融业务 引导供应链信息服务机构更好服务中小企业融资有关事宜的通知.md,产出,14.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-036-个人信用信息基础数据库管理暂行办法.md,产出,11.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-037-同业拆借管理办法.md,产出,18.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-038-银行办理结售汇业务管理办法.md,产出,8.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-039-中国人民银行规章制定程序与管理规定.md,产出,14.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-040-金融控股公司监督管理试行办法.md,产出,37.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-041-中国人民银行金融消费者权益保护实施办法.md,产出,31.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-042-非银行支付机构客户备付金存管办法.md,产出,24.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-043-征信业务管理办法.md,产出,15.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-044-动产和权利担保统一登记办法.md,产出,9.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-045-金融控股公司关联交易管理办法.md,产出,33.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-046-非银行支付机构监督管理条例实施细则.md,产出,53.8,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-047-金融机构客户受益所有人识别管理办法.md,产出,29.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-048-银行间外汇市场管理规定.md,产出,9.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-049-中国人民银行业务领域数据安全管理办法.md,产出,31.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-050-中国人民银行业务领域网络安全事件报告管理办法.md,产出,20.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-051-中国人民银行残缺污损人民币兑换办法.md,产出,5.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-052-标准化票据管理办法.md,产出,10.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-053-完善银行间债券市场现券做市商管理有关事宜.md,产出,5.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-054-修订银行间债券市场债券交易流通有关公告.md,产出,1.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-055-中国人民银行 公告〔2023〕第19号.md,产出,8.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-056-中国人民银行 公告〔2025〕第26号.md,产出,9.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-057-中国人民银行 公告〔2026〕第25号.md,产出,13.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-058-中国人民银行 公告〔2026〕第8号.md,产出,4.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-059-中国人民银行关于加强支付受理终端及相关业务管理的通知.md,产出,15.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-060-中国人民银行关于印发《中央银行存款账户管理办法》的通知.md,产出,29.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-061-中国人民银行关于印发《人民币跨境支付系统业务规则》的通知.md,产出,9.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-062-中国人民银行关于印发《贵金属和宝石从业机构反洗钱和反恐怖融资管理办法》的通知.md,产出,20.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-063-中国人民银行关于印发《非银行支付机构分类评级管理办法》的通知.md,产出,15.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-064-中国人民银行关于印发《非银行支付机构重大事项报告管理办法》的通知.md,产出,14.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-065-中国人民银行关于印发假币收缴、鉴定业务专用凭证印章等样式有关事项的通知.md,产出,7.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-066-中国人民银行关于支持外贸新业态跨境人民币结算的通知.md,产出,6.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-067-中国人民银行关于规范代收业务的通知.md,产出,11.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-068-中国人民银行关于银行间债券市场柜台业务有关事项的通知.md,产出,5.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-069-中国人民银行关于非银行支付机构开展大额交易报告工作有关要求的通知.md,产出,5.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-070-中国人民银行办公厅关于印发《黄金租借业务管理暂行办法》的通知.md,产出,5.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-071-全国银行间债券市场债券买断式回购业务管理规定.md,产出,5.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-072-证券公司短期融资券管理办法.md,产出,6.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-073-银行间债券市场债券借贷业务管理办法.md,产出,6.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-074-个人金融信息保护技术规范.md,产出,61.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/PBC-075-金融数据安全 数据安全分级指南.md,产出,109.2,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-001-最高人民法院 最高人民检察院关于办理操纵证券、期货市场刑事案件适用法律若干问题的解释.md,产出,9.7,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-002-最高人民法院关于审理期货纠纷案件若干问题的规定.md,产出,19.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-003-最高人民法院关于审理期货纠纷案件若干问题的规定（二）.md,产出,4.3,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-004-最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（一）.md,产出,2.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-005-最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）.md,产出,10.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-006-最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）.md,产出,8.0,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SPC-007-最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（四）.md,产出,8.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SSE-001-上海证券交易所上市公司自律监管指引第1号——规范运作.md,产出,223.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SSE-002-上海证券交易所交易规则.md,产出,55.5,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SSE-003-上海证券交易所交易规则（2026年修订）暂缓实施条文.md,产出,2.6,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SSE-004-上海证券交易所债券交易规则.md,产出,52.4,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SSE-005-上海证券交易所股票上市规则.md,产出,289.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SZSE-001-深圳证券交易所交易规则.md,产出,50.1,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/完整Markdown/SZSE-002-深圳证券交易所创业板股票上市规则.md,产出,220.9,产出,人工校对后的完整 Markdown 语料,新十步切片管线的输入真源,保留
+产出/抽检报告.md,产出,8.7,产出,条文与原文逐字对照抽检,内容可追溯验收证据,保留
+产出/日志/embed_20261122.log,产出,0.2,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/embed_20261122_table.log,产出,0.2,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/embed_20261123_table.log,产出,0.4,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/第4步-切分全量158份.log,产出,9.8,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/第7步-向量化-全量7949条.log,产出,1.2,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/第7步-向量化-全量8156条.log,产出,1.3,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/第7步-向量化-冒烟8条.log,产出,2.6,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/第8步-重灌-元数据修正后.log,产出,0.3,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/第8步-重灌-日期改正后.log,产出,0.3,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/日志/装依赖-pip.log,产出,7.7,产出,切分、向量化、灌库或依赖安装日志,运行时间和验收过程证据,保留
+产出/测试_chunks/NFRA-001.jsonl,产出,156.1,产出,5 份特征样例的 805 条测试 chunks,切片与向量化回归样例,保留
+产出/测试_chunks/NFRA-016.jsonl,产出,337.3,产出,5 份特征样例的 805 条测试 chunks,切片与向量化回归样例,保留
+产出/测试_chunks/NPC-001.jsonl,产出,59.0,产出,5 份特征样例的 805 条测试 chunks,切片与向量化回归样例,保留
+产出/测试_chunks/PBC-057.jsonl,产出,56.6,产出,5 份特征样例的 805 条测试 chunks,切片与向量化回归样例,保留
+产出/测试_chunks/SZSE-002.jsonl,产出,716.3,产出,5 份特征样例的 805 条测试 chunks,切片与向量化回归样例,保留
+产出/测试_embeddings/manifest.json,产出,0.1,产出,5 份测试 chunks 的配套向量或清单,隔离测试灌库和检索回归,保留
+产出/测试_embeddings/parts/part-000.jsonl,产出,24.6,产出,5 份测试 chunks 的配套向量或清单,隔离测试灌库和检索回归,保留
+产出/测试_embeddings/parts/part-000.npy,产出,3220.1,产出,5 份测试 chunks 的配套向量或清单,隔离测试灌库和检索回归,保留
+产出/评估集/50题.jsonl,产出,8.1,产出,50 题检索评测金标,检索和生成评测基准,保留
+产出/评估集/结果_top5.json,产出,13.9,产出,50 题 top5 检索结果,检索基线证据,保留
+产出/语料元数据.xlsx,产出,33.6,产出,159×19 当前元数据表,检索筛选、灌库和切片的文档级元数据真源,保留
+产出/语料时效核查报告.html,产出,43.5,产出,159 份发布、生效和废止日期核查,时效性验收证据,保留
+契约/API.md,契约,25.8,代码/配置/文档,定义 13 个 HTTP 接口、字段、错误码、SSE、鉴权和图谱接口,前后端联调基准,保留
+契约/DB.md,契约,23.3,代码/配置/文档,定义 MySQL 五表、Milvus schema、索引、过滤和写入规范,数据职责边界,保留
+契约/DEPLOY.md,契约,16.3,代码/配置/文档,定义七服务、端口、镜像、环境变量、挂载卷和自检,Docker 部署契约,保留
+契约/MODULE.md,契约,12.7,代码/配置/文档,定义 RagEngine 四方法、模型、事件、异常和嵌入参数,核心与 API 解耦契约,保留
+契约/README.md,契约,30.8,代码/配置/文档,契约索引、冻结项、冲突裁决和变更台账,防止契约漂移，保留决策依据,保留
+契约/SPEC.md,契约,46.8,代码/配置/文档,定义 19 列元数据、ID、切分、日期、状态和校验规则,数据交付基准,保留
+数据源/1.全国人民代表大会及其常务委员会/失效/全国人民代表大会常务委员会关于延长授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定期限的决定.docx,数据源,16.4,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/失效/全国人民代表大会常务委员会关于授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定的决定.docx,数据源,16.3,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/失效/全国人民代表大会常务委员会关于授权国务院在河北省邯郸市等十二个试点城市行政区域暂时调整适用《中华人民共和国社会保险法》有关规定的决定.docx,数据源,17.9,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/中华人民共和国反洗钱法.docx,数据源,19.6,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/中华人民共和国社会保险法.docx,数据源,26.9,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/中华人民共和国证券法.docx,数据源,58.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/最高人民法院关于审理期货纠纷案件若干问题的规定_最高人民法院_法释〔2003〕10号.docx,数据源,29.1,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/最高人民法院关于审理期货纠纷案件若干问题的规定（二）_最高人民法院_法释〔2011〕1号.docx,数据源,24.6,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）_最高人民法院_法释〔2015〕21号.docx,数据源,26.5,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）_最高人民法院_法释〔2013〕14号.docx,数据源,26.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/旧版(已被修订)/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（四）_最高人民法院_法释〔2018〕13号.docx,数据源,25.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国中国人民银行法.docx,数据源,20.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国保险法.docx,数据源,47.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国信托法.docx,数据源,26.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国军人保险法.docx,数据源,19.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国反洗钱法.docx,数据源,26.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国商业银行法.docx,数据源,26.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国期货和衍生品法.docx,数据源,47.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国社会保险法.docx,数据源,27.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国证券投资基金法.docx,数据源,46.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/中华人民共和国证券法.docx,数据源,62.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院 最高人民检察院关于办理操纵证券、期货市场刑事案件适用法律若干问题的解释_最高人民法院_法释〔2019〕9号.docx,数据源,28.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院关于审理期货纠纷案件若干问题的规定_最高人民法院.docx,数据源,21.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院关于审理期货纠纷案件若干问题的规定（二）_最高人民法院.docx,数据源,14.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（一）_最高人民法院_法释〔2009〕12号.docx,数据源,24.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）_最高人民法院.docx,数据源,17.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）_最高人民法院.docx,数据源,16.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/1.全国人民代表大会及其常务委员会/有效文件/最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（四）_最高人民法院.docx,数据源,16.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/旧版(已被修订)/证券公司监督管理条例.pdf,数据源,318.1,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/2.行政法规/有效文件/存款保险条例.pdf,数据源,219.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/征信业管理条例.pdf,数据源,240.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/期货交易管理条例.docx,数据源,36.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/私募投资基金监督管理条例.pdf,数据源,363.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/融资担保公司监督管理条例.pdf,数据源,268.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/证券、期货投资咨询管理暂行办法.docx,数据源,24.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/证券公司监督管理条例.pdf,数据源,308.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/证券期货行政执法当事人承诺制度实施办法.docx,数据源,19.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/2.行政法规/有效文件/防范和处置非法集资条例.pdf,数据源,280.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中华人民共和国国家发展和改革委员会 中国证券监督管理委员会公告〔2020〕第22号（公.pdf,数据源,345.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国证监会 国家外汇局公告〔2025〕第21号.pdf,数据源,113.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国证监会令〔2025〕第7号（金融基础设施监督管理办法）.pdf,数据源,255.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会 中国证券监督管理委员会 国家外汇管理局公告〔2020〕第5.pdf,数据源,151.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会 财政部令〔2021〕第6号（全球系统重要性银行总损失吸收能.pdf,数据源,194.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会令〔2021〕第5号（系统重要性银行附加监管规定（试行））.pdf,数据源,251.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会令〔2022〕第4号(商业汇票承兑、贴现与再贴现管理办法).pdf,数据源,184.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会关于保险公司发行无固定期限资本债券有关事项的通知（银发〔2022〕175号）.pdf,数据源,112.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会关于印发《系统重要性银行评估办法》的通知（银发〔2020〕2.pdf,数据源,180.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中国银行保险监督管理委员会关于建立银行业金融机构房地产贷款集中度管理制度的通知（银发〔.pdf,数据源,127.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 中央网信办 最高人民法院 最高人民检察院 工业和信息化部 公安部 市场监管总局 银保监.pdf,数据源,206.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 发展改革委 证监会关于印发《绿色债券支持项目目录（2021年版）》的通知（银发〔202.pdf,数据源,333.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家发展和改革委员会 商务部 国务院国有资产监督管理委员会 中国银行保险监督管理委员会 国家外汇管理局关于进一步优化跨境人民币政策支持稳外贸稳外资的通知（银发〔2020〕330号）.pdf,数据源,186.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家发展和改革委员会 财政部 中国证券监督管理委员会令〔2019〕第5号（信用评级业管.pdf,数据源,298.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家发展改革委 工业和信息化部 公安部 市场监管总局 金融监管总局 中国证监会 国家外.pdf,数据源,222.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家发展改革委 财政部 银保监会 证监会关于促进债券市场信用评级行业健康发展的通知.pdf,数据源,232.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家发展改革委 金融监管总局公告〔2025〕第29号.pdf,数据源,168.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局公告〔2024〕第7号.pdf,数据源,166.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局关于印发《境外机构投资者投资中国债券市场资金管理规定》的通知(银发〔20.pdf,数据源,159.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局关于境外机构境内发行债券资金管理有关事宜的通知(银发〔2022〕272号.pdf,数据源,110.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局关于提升银行办理资本项目业务数字化服务水平的通知（银发〔2023〕231.pdf,数据源,157.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局关于支持新型离岸国际贸易发展有关问题的通知（银发〔2021〕329号）.pdf,数据源,164.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局关于调整银行业金融机构境外贷款业务有关事宜的通知（银发〔2026〕72号.pdf,数据源,81.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家外汇管理局关于跨国公司本外币跨境资金集中运营业务有关事宜的通知（银发〔2026〕1.pdf,数据源,235.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家市场监督管理总局令〔2024〕第3号（受益所有人信息管理办法）.pdf,数据源,144.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家金融监督管理总局 中国证券监督管理委员会令〔2025〕第11号（金融机构客户尽职调.pdf,数据源,297.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家金融监督管理总局令〔2025〕第2号（银行卡清算机构管理办法）.pdf,数据源,276.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家金融监督管理总局关于印发《系统重要性保险公司评估办法》的通知（银发〔2023〕20.pdf,数据源,167.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 国家金融监督管理总局印发《关于改革完善房地产信贷管理 推动加快构建房地产发展新模式的意见》的通知（银发〔2026〕171号）.pdf,数据源,235.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 工业和信息化部 市场监管总局 金融监管总局 中国证监会 国家知识产权局 国家网信办 国家外汇局公告〔2026〕第9号（金融产品网络营销管理办法）.pdf,数据源,270.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 市场监管总局公告〔2026〕第19号.pdf,数据源,128.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 民政部关于印发《社会组织反恐怖融资管理办法》的通知（银发〔2025〕57号）.pdf,数据源,149.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 财政部 国家税务总局关于跨境税费缴库退库业务管理有关事项的通知（银发〔2024〕4号）.pdf,数据源,159.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 财政部关于印发 《储蓄国债（凭证式）管理办法》的通知（银发〔2021〕20号）.pdf,数据源,190.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行 金融监管总局 最高人民法院 国家发展改革委 商务部 市场监管总局关于规范供应链金融业务.pdf,数据源,242.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2005〕第3号（个人信用信息基础数据库管理暂行办法）.pdf,数据源,175.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2007〕第3号（同业拆借管理办法）.pdf,数据源,210.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2014〕第2号（银行办理结售汇业务管理办法）.pdf,数据源,155.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2018〕第3号（中国人民银行规章制定程序与管理规定）.pdf,数据源,147.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2020〕第4号（金融控股公司监督管理试行办法）.pdf,数据源,319.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2020〕第5号（中国人民银行金融消费者权益保护实施办法）.pdf,数据源,313.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2021〕第1号（非银行支付机构客户备付金存管办法）.pdf,数据源,242.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2021〕第4号（征信业务管理办法）.pdf,数据源,220.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2021〕第7号（动产和权利担保统一登记办法）.pdf,数据源,188.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2023〕第1号（金融控股公司关联交易管理办法）.pdf,数据源,289.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2024〕第4号（非银行支付机构监督管理条例实施细则）.pdf,数据源,308.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2025〕第12号（金融机构客户受益所有人识别管理办法）.pdf,数据源,271.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2025〕第13号（银行间外汇市场管理规定）.pdf,数据源,191.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2025〕第3号（中国人民银行业务领域数据安全管理办法）.pdf,数据源,310.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2025〕第4号(中国人民银行业务领域网络安全事件报告管理办法).pdf,数据源,253.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行令〔2026〕第2号（中国人民银行残缺污损人民币兑换办法）.pdf,数据源,125.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2020〕6号（标准化票据管理办法）.pdf,数据源,190.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2020〕第21号（完善银行间债券市场现券做市商管理有关事宜）.pdf,数据源,165.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2021〕第4号（修订银行间债券市场债券交易流通有关公告）.pdf,数据源,74.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2023〕第19号.pdf,数据源,197.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2025〕第26号.pdf,数据源,188.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2026〕第25号.pdf,数据源,165.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行公告〔2026〕第8号.pdf,数据源,125.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于加强支付受理终端及相关业务管理的通知（银发〔2021〕259号）.pdf,数据源,213.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于印发《中央银行存款账户管理办法》的通知(银发〔2023〕127号).pdf,数据源,224.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于印发《人民币跨境支付系统业务规则》的通知（ 银发〔2025〕248号）.pdf,数据源,187.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于印发《贵金属和宝石从业机构反洗钱和反恐怖融资管理办法》的通知（银发〔2025〕124.pdf,数据源,249.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于印发《非银行支付机构分类评级管理办法》的通知（银发〔2025〕250号）.pdf,数据源,224.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于印发《非银行支付机构重大事项报告管理办法》的通知（银发〔2021〕198号）.pdf,数据源,226.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于印发假币收缴、鉴定业务专用凭证印章等样式有关事项的通知（银发〔2020〕281号）.pdf,数据源,154.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于支持外贸新业态跨境人民币结算的通知（银发〔2022〕139号）.pdf,数据源,168.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于规范代收业务的通知（银发〔2020〕248号）.pdf,数据源,198.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于银行间债券市场柜台业务有关事项的通知（银发〔2024〕45号）.pdf,数据源,133.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行关于非银行支付机构开展大额交易报告工作有关要求的通知（银发〔2018〕163号）.pdf,数据源,116.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/中国人民银行办公厅关于印发《黄金租借业务管理暂行办法》的通知（银办发〔2022〕88号）.pdf,数据源,136.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/全国银行间债券市场债券买断式回购业务管理规定.pdf,数据源,132.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/证券公司短期融资券管理办法（中国人民银行公告[2021]第10号）.pdf,数据源,153.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/3.中国人民银行/有效文件/银行间债券市场债券借贷业务管理办法(中国人民银行公告〔2022〕第1号）.pdf,数据源,155.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/废止及失效/全国人民代表大会常务委员会关于中国银行业监督管理委员会履行原由中国人民银行履行的监督管理职责的决定.pdf,数据源,50.4,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/4.国家金融监督管理总局/废止及失效/国有重点金融机构监事会暂行条例.pdf,数据源,137.2,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/中华人民共和国外资银行管理条例.pdf,数据源,176.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/中华人民共和国票据法.pdf,数据源,163.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/中华人民共和国银行业监督管理法.pdf,数据源,161.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/储蓄管理条例.pdf,数据源,131.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/农业保险条例.pdf,数据源,151.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/机动车交通事故责任强制保险条例.pdf,数据源,159.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/金融机构撤销条例.pdf,数据源,140.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/金融资产管理公司条例.pdf,数据源,127.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/法律行政法规/金融违法行为处罚办法.pdf,数据源,135.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/中国银行保险监督管理委员会关于印发《融资担保公司监督管理条例》四项配套制度的通知_中国银行保险监督管理委员会_银保监发〔2018〕1号.pdf,数据源,342.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局 中国人民银行关于印发《个人住房贷款管理办法(试行)》的通知_金规〔2026〕5号.pdf,数据源,187.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《保险公司资本保证金管理办法》的通知_金规〔2025〕18号.pdf,数据源,127.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《信托公司开展房地产领域信托业务管理办法(试行)》的通知_金规〔2026〕8号.pdf,数据源,241.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《商业地产贷款管理办法(试行)》的通知_金规〔2026〕6号.pdf,数据源,158.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《商业银行并购贷款管理办法》的通知_金规〔2025〕27号.pdf,数据源,169.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《商品住房开发贷款管理办法(试行)》的通知_金规〔2026〕4号.pdf,数据源,156.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《理财公司监管评级暂行办法》的通知_金规〔2026〕1号.pdf,数据源,154.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于印发《财产保险公司保险产品开发管理规定》的通知_金规〔2026〕9号.pdf,数据源,187.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于调整保险公司相关业务风险因子的通知_金规〔2025〕24号.pdf,数据源,74.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于部分规范性文件废止和宣布失效的通知_金规〔2025〕17号.pdf,数据源,119.1,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于部分规范性文件废止和宣布失效的通知_金规〔2025〕22号.pdf,数据源,124.8,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/国家金融监督管理总局关于部分规范性文件废止和宣布失效的通知_金规〔2025〕26号.pdf,数据源,130.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/地方资产管理公司监督管理暂行办法_金规〔2025〕16号.pdf,数据源,228.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/行政规范性文件/金融监管总局 住房城乡建设部关于印发《城市更新项目贷款管理办法(试行)》的通知_金规〔2026〕7号.pdf,数据源,148.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/4.国家金融监督管理总局/有效文件/部门规章/商业银行资本管理办法_国家金融监督管理总局.docx,数据源,59.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/废止/上市公司证券发行管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,378.2,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/废止/中国证券监督管理委员会发行审核委员会办法_中国证券监督管理委员会_中国政府网.pdf,数据源,332.2,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/废止/行政和解试点实施办法_中国证券监督管理委员会_中国政府网.pdf,数据源,314.4,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/废止/证券业从业人员资格管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,302.8,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/上市公司信息披露管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,398.8,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/上市公司收购管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,459.8,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/上市公司股权激励管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,385.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/上市公司重大资产重组管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,427.4,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/中国证监会派出机构监管职责规定_中国证券监督管理委员会_中国政府网.pdf,数据源,347.2,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/公司债券发行与交易管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,419.6,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/外商投资证券公司管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,289.0,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/存托凭证发行与交易管理办法（试行）_中国证券监督管理委员会_中国政府网.pdf,数据源,394.9,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/旧版(已被修订)/证券基金经营机构董事、监事、高级管理人员及从业人员监督管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,429.1,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/上市公司信息披露管理办法_中国证券监督管理委员会_证监会官网.pdf,数据源,296.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/上市公司并购重组财务顾问业务管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,385.4,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/上市公司收购管理办法_中国证券监督管理委员会_证监会官网.pdf,数据源,554.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/上市公司股权激励管理办法_中国证券监督管理委员会_证监会官网.pdf,数据源,453.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/上市公司重大资产重组管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,426.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/中国证券监督管理委员会冻结、查封实施办法_中国证券监督管理委员会_中国政府网.pdf,数据源,304.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/中国证监会派出机构监管职责规定_中国证券监督管理委员会_证监会官网.pdf,数据源,217.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/全国中小企业股份转让系统有限责任公司管理暂行办法_中国证券监督管理委员会_中国政府网.pdf,数据源,334.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/公司债券发行与交易管理办法_中国证券监督管理委员会_证监会官网.pdf,数据源,231.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/公开募集证券投资基金信息披露管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,373.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/公开募集证券投资基金运作管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,390.3,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/公开募集证券投资基金销售机构监督管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,457.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/公开募集证券投资基金风险准备金监督管理暂行办法_中国证券监督管理委员会_中国政府网.pdf,数据源,318.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/境外交易者和境外经纪机构从事境内特定品种期货交易管理暂行办法_中国证券监督管理委员会_中国政府网.pdf,数据源,358.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/境外证券期货交易所驻华代表机构管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,324.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/外商投资期货公司管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,275.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/外商投资证券公司管理办法_中国证券监督管理委员会_证监会官网.pdf,数据源,376.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/存托凭证发行与交易管理办法（试行）_中国证券监督管理委员会_证监会官网.pdf,数据源,260.9,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/客户交易结算资金管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,313.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/网络安全审查办法_国家互联网信息办公室_中国政府网.pdf,数据源,257.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/股票期权交易试点管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,327.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/证券交易所管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,421.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/证券公司和证券投资基金管理公司合规管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,352.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/证券公司和证券投资基金管理公司境外设立、收购、参股经营机构管理办法_中国证券监督管理委员会_中国政府网.pdf,数据源,386.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/5.中国证券管理委员会部门规章/有效文件/证券基金经营机构董事、监事、高级管理人员及从业人员监督管理办法_中国证券监督管理委员会_证监会官网.pdf,数据源,456.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/旧版(已被修订)/上海证券交易所交易规则_上海证券交易所_2023年修订.docx,数据源,50.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/6.交易所规则/旧版(已被修订)/上海证券交易所交易规则（2023年修订）暂缓实施条文_上海证券交易所.docx,数据源,17.6,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/6.交易所规则/旧版(已被修订)/上海证券交易所股票上市规则_上海证券交易所_2025年4月修订.docx,数据源,143.7,语料,历史版本、失效或废止语料原件,用于版本沿革和时效审计,保留
+数据源/6.交易所规则/有效文件/上海证券交易所上市公司自律监管指引第1号——规范运作_上海证券交易所_2026年4月修订.docx,数据源,166.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/上海证券交易所交易规则_上海证券交易所_2026年修订.docx,数据源,63.8,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/上海证券交易所交易规则（2026年修订）暂缓实施条文_上海证券交易所.docx,数据源,16.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/上海证券交易所债券交易规则_上海证券交易所.docx,数据源,63.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/上海证券交易所股票上市规则_上海证券交易所_2026年4月修订.docx,数据源,171.0,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/北京证券交易所股票上市规则_北京证券交易所.pdf,数据源,672.6,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/深圳证券交易所交易规则_深圳证券交易所_2026年修订.pdf,数据源,275.5,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/6.交易所规则/有效文件/深圳证券交易所创业板股票上市规则_深圳证券交易所_2026年修订.pdf,数据源,586.1,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/7.金融数据安全/有效文件/个人金融信息保护技术规范_中国人民银行_JR∕T 0171—2020.pdf,数据源,409.2,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/7.金融数据安全/有效文件/金融数据安全 数据安全分级指南_中国人民银行_JR∕T 0197—2020.pdf,数据源,1019.7,语料,当前语料原始 PDF/DOCX 原件,完整 Markdown 和元数据的溯源根基,保留
+数据源/8.重复文件/中华人民共和国保险法（4与1重复_留1）.pdf,数据源,258.7,语料,与其他目录重复的语料副本，不进入生产,内容与有效目录重复；确认无审计需求后可删,可删除
+数据源/8.重复文件/中华人民共和国信托法（4与1重复_留1）.pdf,数据源,154.1,语料,与其他目录重复的语料副本，不进入生产,内容与有效目录重复；确认无审计需求后可删,可删除
+数据源/8.重复文件/中华人民共和国反洗钱法（4与1重复_留1）.pdf,数据源,215.1,语料,与其他目录重复的语料副本，不进入生产,内容与有效目录重复；确认无审计需求后可删,可删除
+数据源/8.重复文件/中华人民共和国商业银行法（4与1重复_留1）.pdf,数据源,197.1,语料,与其他目录重复的语料副本，不进入生产,内容与有效目录重复；确认无审计需求后可删,可删除
+数据源/8.重复文件/融资担保公司监督管理条例（4与2重复_留2）.pdf,数据源,166.2,语料,与其他目录重复的语料副本，不进入生产,内容与有效目录重复；确认无审计需求后可删,可删除
+数据源/8.重复文件/防范和处置非法集资条例（4与2重复_留2）.pdf,数据源,178.0,语料,与其他目录重复的语料副本，不进入生产,内容与有效目录重复；确认无审计需求后可删,可删除
+文件用途清单.csv,<根目录>,0,清单,逐文件列出路径、大小、用途、保留理由和处理建议,便于用户查询、筛选和后续清理,保留
+文档/全流程说明.md,文档,53.2,代码/配置/文档,说明数据源到前端十二步流程与踩坑,端到端理解；含旧口径,保留
+文档/前后端补齐整改计划.md,文档,49.2,代码/配置/文档,记录历史缺口、估时、排期和裁决,计划已执行；确认裁决已入契约后可归档,条件保留
+文档/数据来源合规说明.md,文档,10.5,代码/配置/文档,记录 robots 实测、禁止域 URL 和采集缺口,合规红线证据,保留
+文档/有Docker机器部署清单.md,文档,8.8,代码/配置/文档,记录部署步骤、故障处理和真机验证,交接、复现和验收,保留
+文档/本轮实施记录.md,文档,8.7,代码/配置/文档,记录落地项、实跑结果和未验证边界,验收和责任追溯,保留
+文档/知识图谱与GNN方案.md,文档,9.0,代码/配置/文档,说明图 schema、HGT、重排、服务化和进度,支撑图谱接口与后续实验,保留
+文档/金融制度知识库构建技术方案.docx,文档,55.6,代码/配置/文档,初始 P2 数据工程执行手册,旧 P2 手册；确认课程不要求过程原件后可归档,条件保留
+脚本/_contract_check.py,脚本,7.0,代码/配置/文档,校验契约、xlsx、chunks 和 Compose 配置,防字段和容量漂移,保留
+脚本/_counts.py,脚本,3.7,代码/配置/文档,统计 chunks 和元数据字段空值,改语料后同步契约数字,保留
+脚本/_ef_sweep.py,脚本,3.8,代码/配置/文档,扫描 Milvus ef 参数并报告饱和点,检索调参依据,保留
+脚本/_eval_generate.py,脚本,5.5,代码/配置/文档,用金标和 RagEngine 生成评测 JSON,引用、拒答和延迟验收,保留
+脚本/_eval_retrieval.py,脚本,12.1,代码/配置/文档,用金标和 Milvus 生成 top-k 检索结果,检索基线证据,保留
+脚本/_export_frontend_fixtures.py,脚本,15.6,代码/配置/文档,从 chunks 和元数据导出前端 fixtures,Mock 和 API 测试依赖,保留
+脚本/_fullstack_check.py,脚本,19.0,代码/配置/文档,检查 Nginx、API、SSE、MySQL 和图谱接口,全链路验收,保留
+脚本/_kb.py,脚本,20.9,代码/配置/文档,读取 PDF/DOCX 并提取旧锚点,现行 _verify 仍依赖；非生产切片器,保留
+脚本/_meta.py,脚本,41.8,代码/配置/文档,从旧 PDF/DOCX 目录生成元数据,历史生成器；重跑危险，现行流程不调用,条件保留
+脚本/_verify.py,脚本,10.2,代码/配置/文档,校验元数据、原文、chunks 和 Markdown 追溯,16 项语料验收,保留
+脚本/embed.py,脚本,8.5,代码/配置/文档,把 chunks 编码为 1024 维归一化向量,向量生产入口,保留
+脚本/ingest.py,脚本,12.0,代码/配置/文档,把向量、chunks 和元数据灌入 Milvus,入库与闸门校验,保留
+脚本/md_slice_flow.py,脚本,45.5,代码/配置/文档,实现 Markdown 十步切片和校验,生产核心，且被测试和校验导入,保留
+脚本/md_test_pipeline.py,脚本,10.3,代码/配置/文档,把样例 Markdown 切片、向量化并灌入隔离测试集,安全实验与回归，防污染生产,保留
+脚本/pipeline.py,脚本,8.0,代码/配置/文档,从完整 Markdown 和元数据生成 chunks,生产切片总入口,保留
+脚本/seed_mysql.py,脚本,6.6,代码/配置/文档,把 chunks 和元数据写入 MySQL knowledge_point,仅验收表种子需要；运行时不查该表,条件保留
+题目/RAG项目任务拆分与三人分工.xlsx,题目,22.4,代码/配置/文档,M0–M7、P1–P3、16 周分工和验收拆解,职责与需求追溯,保留
+题目/创新实践课程校企合作企业命题-信雅达.docx,题目,212.0,代码/配置/文档,课程企业命题、学生任务书和评分要求,课程要求原始依据,保留
+题目/校企合作创新实践课题汇总.xlsx,题目,13.6,代码/配置/文档,课程要求和评分口径摘要,摘要副本；原始命题和任务拆分已保留,条件保留

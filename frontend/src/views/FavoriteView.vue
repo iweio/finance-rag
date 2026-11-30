@@ -13,7 +13,7 @@
     <ErrorBanner
       v-else-if="favorite.error"
       :message="favorite.error"
-      code=""
+      :code="null"
       title="收藏加载失败"
     >
       <template #action>

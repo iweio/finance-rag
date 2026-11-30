@@ -62,7 +62,10 @@ def main() -> int:
                                 **{k: z[k].astype(np.float16) for k in z.files})
         has_emb = True
 
-    index = json.load(open(os.path.join(OUT, "features", "node_index.json"), encoding="utf-8"))
+    # features/ 是训练侧的中间产物（要 embedding 模型才能生成），没跑训练时目录就是空的。
+    # manifest 里的 node_index 只是给人看的计数，服务端不读，缺了就记 0，不该为此中断导出。
+    idx_path = os.path.join(OUT, "features", "node_index.json")
+    index = json.load(open(idx_path, encoding="utf-8")) if os.path.isfile(idx_path) else {}
     manifest = {
         "version": "kg-v1",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),

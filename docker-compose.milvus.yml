@@ -1,7 +1,7 @@
 # Milvus 单机版 —— P2 开发/演示用，**不是**最终交付的那份 `docker-compose.yml`。
 #
 # 为什么单独一份：契约/DEPLOY.md §2 说的 7 服务 `docker-compose.yml` 是 P1/P3 的交付物，
-# 里面还要接 MySQL / backend / frontend。P2 只需要「能把 8156 条灌进 Milvus」，
+# 里面还要接 MySQL / backend / frontend。P2 只需要「能把 8163 条灌进 Milvus」，
 # 单独起最小的三个容器，互不干扰。
 #
 # 文件名不是 `docker-compose.yml`，所以 `docker compose up` **不会**自动捡到它，必须显式 -f：

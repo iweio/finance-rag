@@ -1,6 +1,7 @@
 """第 7 步：向量化。`产出/chunks/*.jsonl` → `产出/embeddings/`。
 
-输入 7949 个 chunk，对每个 chunk 的 **`embed_text`**（不是 `text`）编码成 1024 维向量。
+输入由 `pipeline.py` 从 `产出/完整Markdown/` 十步切片得到；全量基线 **8669 个 chunk**。
+对每个 chunk 的 **`embed_text`**（不是 `text`）编码成 1024 维向量。
 
 **三条不可违反（[契约/MODULE.md](../契约/MODULE.md) §8）：**
 
@@ -35,7 +36,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "产出", "embeddings")
 PARTS = os.path.join(OUT, "parts")
 
-SHARD = 1000  # 每个分片多少条，便于中断续跑
+# 每个分片多少条，便于中断续跑。默认 500 与当前全量基线（18 片）一致；
+# 改这个数会让已有分片全部对不上 clause_id，必须同时 --redo。
+SHARD = max(1, int(os.environ.get("EMBED_SHARD", "500")))
 
 
 def load_chunks() -> list[dict]:
@@ -94,6 +97,15 @@ def main() -> None:
     model = build_encoder(args.model)
 
     n_shard = (len(rows) + SHARD - 1) // SHARD
+    # 上一轮如果分片更多，多出来的 part-*.npy 不会被本轮覆盖，却会被
+    # ingest.py 的 glob 读进向量列表 —— 表现为「顺序不一致」，很难看出根因。
+    if not args.limit:      # --limit 只验通路，不要求与全量分片数一致
+        stale = sorted(
+            os.path.basename(p) for p in glob.glob(os.path.join(PARTS, "part-*.npy"))
+            if int(os.path.basename(p)[5:8]) >= n_shard)
+        if stale:
+            sys.exit(f"{PARTS} 里残留本轮用不到的分片：{stale[:5]}。"
+                     f"确认后删掉这些 part-*.npy/.jsonl 再重跑")
     done = 0
     t0 = time.time()
     for s in range(n_shard):
@@ -102,10 +114,14 @@ def main() -> None:
         jl = os.path.join(PARTS, f"part-{s:03d}.jsonl")
 
         if not args.redo and os.path.exists(npy) and os.path.exists(jl):
-            n = sum(1 for _ in open(jl, encoding="utf-8"))
-            if n == len(part):
-                print(f"  分片 {s:03d} 已有（{n} 条），跳过")
-                done += n
+            # 必须比 clause_id，不能只比条数：改过切分后，旧分片条数常常**恰好**
+            # 和新片一样（每片都是 SHARD 条），只比条数会把它当已完成跳过，
+            # 拼出一半新一半旧的向量，且只有跑到收尾校验才暴露。实测 2026-11-23。
+            with open(jl, encoding="utf-8") as f:
+                ids = [json.loads(x)["clause_id"] for x in f if x.strip()]
+            if ids == [r["clause_id"] for r in part]:
+                print(f"  分片 {s:03d} 已有（{len(ids)} 条，id 一致），跳过")
+                done += len(ids)
                 continue
 
         vecs = model.encode(

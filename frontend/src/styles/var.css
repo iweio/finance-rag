@@ -1,34 +1,36 @@
 :root {
-  /* 主色 */
   --rag-primary: #2563eb;
-  --rag-primary-600: #1d4ed8;
+  --rag-primary-700: #1d4ed8;
+  --rag-primary-600: #2563eb;
+  --rag-primary-100: #dbeafe;
   --rag-primary-50: #eff6ff;
-  --rag-primary-200: #bfdbfe;
   --rag-accent-50: #f0f9ff;
 
-  /* 背景与表面 */
-  --rag-bg: #f5f7fa;
+  --rag-bg: #f4f6fa;
   --rag-surface: #ffffff;
-  --rag-fill: #f0f2f5;
+  --rag-surface-soft: #f8fafc;
+  --rag-fill: #eef2f7;
 
-  /* 文本 */
-  --rag-text: #1f2937;
-  --rag-text-2: #4b5563;
-  --rag-text-3: #9ca3af;
+  --rag-text: #172033;
+  --rag-text-2: #46536a;
+  --rag-text-3: #68758b;
 
-  /* 语义色 */
-  --rag-success: #16a34a;
-  --rag-warning: #d97706;
+  --rag-success: #15803d;
+  --rag-success-soft: #f0fdf4;
+  --rag-warning: #b45309;
+  --rag-warning-soft: #fffbeb;
   --rag-danger: #dc2626;
+  --rag-danger-soft: #fef2f2;
   --rag-danger-200: #fecaca;
-  --rag-highlight: #fff7cc;
+  --rag-highlight: #fef08a;
 
-  /* 结构 */
-  --rag-border: #e4e7ed;
-  --rag-radius: 10px;
-  --rag-radius-sm: 6px;
-  --rag-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.06);
-  --rag-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --rag-sidebar-w: 232px;
-  --rag-topbar-h: 56px;
+  --rag-border: #e3e8f0;
+  --rag-border-strong: #cbd5e1;
+  --rag-radius-lg: 16px;
+  --rag-radius: 12px;
+  --rag-radius-sm: 8px;
+  --rag-shadow: 0 12px 32px rgba(23, 32, 51, 0.08), 0 2px 8px rgba(23, 32, 51, 0.04);
+  --rag-shadow-sm: 0 2px 8px rgba(23, 32, 51, 0.05);
+  --rag-sidebar-w: 240px;
+  --rag-topbar-h: 64px;
 }

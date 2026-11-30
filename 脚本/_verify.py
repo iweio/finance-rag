@@ -1,8 +1,9 @@
-"""按 SPEC.md §6 的 15 项校验逐条验 `语料元数据.xlsx`。跑完即删。
+"""按 SPEC.md §6 的 15 项 + 本轮加的 1 项内容可追溯校验，逐条验。跑完即删。
 
 这是 SPEC 的验收脚本：SPEC 里写了什么，这里就查什么。任一项 FAIL 都说明表或 SPEC 有一方是错的。
 """
 import collections
+import glob
 import os
 import re
 import sys
@@ -35,7 +36,11 @@ def anchors(scheme: str, text: str) -> list[str]:
 SPEC_ROWS, SPEC_COLS = 159, 19
 POOLS = {"PBC": 75, "CSRC": 24, "GOV": 16, "NFRA": 16, "NPC": 12,
          "SPC": 7, "SSE": 5, "SZSE": 2, "CAC": 1, "BSE": 1}
-SCHEMES = {"第X条": 119, "一、二、三": 32, "X.Y.Z": 8}
+SCHEMES = {"第X条": 119, "一、二、三": 32, "X.Y.Z": 7, "无": 1}
+# 「无」目前只有 SSE-003 一份：整篇是一张「序号|条款内容|暂缓实施内容」对照表，
+# 条号在单元格中间不在行首 → 没有行首锚点，切分走表格按行装箱。
+# 以前这里断言「三种体例、每份至少一条」，是因为表格行会被当成条文行、
+# 表里的数字被误认成 X.Y.Z 锚点（SSE-003 当时虚报 5 条）。见 _kb.py 表格一节。
 STATUSES = {"有效": 155, "尚未生效": 3, "已废止": 1}
 NO_DOC_NO = 22
 
@@ -72,11 +77,15 @@ missing = [f"{r['source_dir']}\\{r['file_name']}" for r in rows
 check(6, "file_name 可打开", not missing, f"打不开 {len(missing)}: {missing[:2]}")
 
 sch = collections.Counter(r["clause_scheme"] for r in rows)
-check(7, "clause_scheme 分布", dict(sch) == SCHEMES and "无" not in sch,
+check(7, "clause_scheme 分布", dict(sch) == SCHEMES,
       "" if dict(sch) == SCHEMES else f"实际 {dict(sch)}")
-check(8, "clause_count 无 -1 / 无 0",
-      all(isinstance(r["clause_count"], int) and r["clause_count"] >= 1 for r in rows),
-      f"最小 {min(r['clause_count'] for r in rows)}")
+bad_n = ([r["doc_id"] for r in rows if not isinstance(r["clause_count"], int)
+          or r["clause_count"] < 0]
+         + [r["doc_id"] for r in rows
+            if r["clause_scheme"] != "无" and r["clause_count"] < 1]
+         + [r["doc_id"] for r in rows
+            if r["clause_scheme"] == "无" and r["clause_count"] != 0])
+check(8, "clause_count 无 -1 / 非「无」体例不为 0", not bad_n, f"越界 {bad_n[:4]}")
 
 blank = [r for r in rows if not r["doc_number"]]
 # §5.1 的四类：法律 / 交易所自律规则 / 证券、期货投资咨询管理暂行办法 / 促进债券市场信用评级
@@ -137,7 +146,8 @@ total_a = collide = blank_a = count_off = 0
 for r in rows:
     a = anchors(r["clause_scheme"], read_text(src_path(r)))
     total_a += len(a)
-    if not a:
+    # 体例「无」= 整篇表格，本来就没有行首锚点，不算空
+    if not a and r["clause_scheme"] != "无":
         blank_a += 1
     if len(set(a)) != len(a):
         collide += 1
@@ -147,10 +157,67 @@ check(15, "clause_id 契约可落地",
       not collide and not blank_a and not count_off,
       f"{total_a} 锚点 / 撞车 {collide} / 空 {blank_a} / 与 clause_count 不符 {count_off}")
 
+# ---------- #16 chunk 内容可追溯（Markdown 口径）----------
+# 只查条数查不出「内容掉在切分里」。这里独立于切片器再查三件事：
+#   1. 每片的 source_block_ids 都是本文档真实存在的块；
+#   2. 每片正文的每一行都能在 Markdown 解析后的块文本里找到；
+#   3. 除表格整行外，没有一片超过 LONG_CHAR。
+CHUNK_DIR = os.path.join(ROOT, "产出", "chunks")
+MD_DIR = os.path.join(ROOT, "产出", "完整Markdown")
+import json  # noqa: E402
+
+import md_slice_flow as M  # noqa: E402
+
+LONG_CHAR = 1000
+lost: list[str] = []
+oversize: list[str] = []
+bad_blocks: list[str] = []
+n_chunk = 0
+for fn in sorted(os.listdir(CHUNK_DIR)):
+    if not fn.endswith(".jsonl"):
+        continue
+    cid = fn[:-6]
+    matches = sorted(glob.glob(os.path.join(MD_DIR, f"{cid}-*.md")))
+    if len(matches) != 1:
+        lost.append(f"{cid} 没有唯一的 Markdown 源：{matches}")
+        continue
+    md = open(matches[0], encoding="utf-8").read()
+    blocks = M.clean_blocks(M.parse_markdown(md))
+    valid_blocks = {b["block_id"] for b in blocks}
+    haystack = "\n".join(
+        (b.get("caption", "") + "\n" + b.get("text", "")) if b["type"] == "table"
+        else b.get("text", "") for b in blocks)
+    for line in open(os.path.join(CHUNK_DIR, fn), encoding="utf-8"):
+        if not line.strip():
+            continue
+        c = json.loads(line)
+        n_chunk += 1
+        unknown = [bid for bid in c.get("source_block_ids", []) if bid not in valid_blocks]
+        if unknown:
+            bad_blocks.append(f'{c["clause_id"]} 引用了不存在的块 {unknown[:3]}')
+        if len(c["text"]) > LONG_CHAR:
+            long_table = c.get("chunk_type") == "table" or any(
+                M.is_table_line(ln) and len(ln) > LONG_CHAR
+                for ln in c["text"].split("\n"))
+            if not long_table:
+                oversize.append(f'{c["clause_id"]} {len(c["text"])}字')
+        for ln in c["text"].split("\n"):
+            s = ln.strip()
+            if len(s) >= 8 and s not in haystack:
+                lost.append(f'{c["clause_id"]} 有 Markdown 里找不到的行: {s[:40]}')
+                break
+check(16, "chunk 每行可追溯到 Markdown 原文 / 无非法块 / 无超长片",
+      not lost and not oversize and not bad_blocks,
+      f"{n_chunk} 片 / 找不到来源 {len(lost)} / 非法块 {len(bad_blocks)}"
+      f" / 超 {LONG_CHAR} 字 {len(oversize)}"
+      + (f" 前2 {lost[:2]}" if lost else "")
+      + (f" {bad_blocks[:2]}" if bad_blocks else "")
+      + (f" {oversize[:2]}" if oversize else ""))
+
 print()
 if fails:
     print(f"### {len(fails)} 项未过：")
     for f in fails:
         print("   -", f)
 else:
-    print("### SPEC §6 全部 15 项校验通过")
+    print("### 全部 16 项校验通过")

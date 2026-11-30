@@ -1,5 +1,8 @@
 """第 8 步：入 Milvus。`产出/embeddings/` + `产出/chunks/` + 语料元数据 → collection `finance_clause`。
 
+`产出/chunks/` 已由 `pipeline.py` 从 `产出/完整Markdown/` 十步切片生成；本文件不再关心
+上游是 PDF 还是 Markdown，只按固定字段装配并过三道闸门。
+
 **字段名逐字取自 [契约/DB.md](../契约/DB.md) §3.1**，本文件不自己起名字。
 
 插入用**行式字典**（`list[dict]`），字段名就是字典的键，对不上会直接报错。
@@ -17,8 +20,8 @@
    而实测 174 字节，就是这道闸门要拦的（§3.1.1）。
 2. **对齐预检**：向量条数、clause_id 顺序、chunk 条数三者一致，错一个就整批串行。
 3. **落库复核**：插入后查 `count(*)`，必须等于重跑后的入库行数（[契约/DB.md](../契约/DB.md) §5）。
-   表格 chunk 加入后行数会变；先全量重跑 `pipeline.py` → `embed.py`，用 `_counts.py`
-   的新数通过 `--expect-rows` 或环境变量 `EXPECT_ROWS` 传入，别沿用旧 8156。
+   切片口径一变行数就变；先全量重跑 `pipeline.py --all` → `embed.py`，再更新下面的
+   `EXPECT_ROWS`（或临时用 `--expect-rows` / 环境变量覆盖）。
 
 用法：
 
@@ -42,9 +45,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "脚本"))
 from pipeline import load_meta  # 元数据表的唯一读法，别再写第二份
 
-# 旧口径：8156 = 锚点 8036 + 超长条二次切 120。
-# 表格独立成 chunk 后这个数必然变化；全量重跑后必须以 脚本/_counts.py 的新值覆盖。
-EXPECT_ROWS = int(os.environ.get("EXPECT_ROWS", "8156"))
+# 口径（Markdown 十步切片，159 份）：全量 8669 个 chunk。
+# 上一轮 PDF/DOCX 口径是 8163。语料或切片规则一变这个数就变，改前先跑
+# `pipeline.py --all`；临时覆盖用 `--expect-rows` / `EXPECT_ROWS`。
+EXPECT_ROWS = int(os.environ.get("EXPECT_ROWS", "8669"))
 
 
 # ---------- schema：与 DB.md §3.1 逐字对应 ----------
@@ -64,7 +68,7 @@ def build_schema(dim: int):
         FieldSchema("doc_title",      V, max_length=256),
         FieldSchema("doc_type",       V, max_length=32),
         FieldSchema("clause_no",      V, max_length=64),
-        # clause=普通条文；table=整表 chunk。与 pipeline.py 的 chunk_type 逐字对应。
+        # clause=普通条文；table=整表 chunk。与 pipeline.py 产出的 chunk_type 逐字对应。
         FieldSchema("chunk_type",     V, max_length=16),
         FieldSchema("chapter",        V, max_length=256, nullable=True),
         # org 是 256 不是 128：4 份联合发文实测 174 字节（§3.1.1）
@@ -212,7 +216,7 @@ def main() -> None:
     if vec_ids != [c["clause_id"] for c in chunks]:
         probs.append("clause_id 顺序与 chunk 不一致（会整批串行）")
     if len(chunks) != expect_rows:
-        probs.append(f"条数 {len(chunks)} != 期望 {expect_rows}（DB.md §5；表格改造后请用 --expect-rows 传新数）")
+        probs.append(f"条数 {len(chunks)} != 期望 {expect_rows}（DB.md §5；切片口径变更后请用 --expect-rows 传新数）")
     if probs:
         sys.exit("### 闸门 2 未过：\n" + "\n".join("   - " + p for p in probs))
     print(f"闸门 2 过：{len(chunks)} 条，向量与 chunk 的 clause_id 顺序一致")

@@ -34,7 +34,7 @@ src/
 2. 日期是 `int YYYYMMDD`，`created_at` 是 14 位 `int YYYYMMDDHHMMSS`，用 `utils/format.ts`，别自己拼。
 3. `/chat` 是 POST + SSE，**`EventSource` 用不了**；解析在 `composables/useSSE.ts`。
 4. `highlight` 是后端转义过的 HTML，`v-html` 前必须再过 DOMPurify（`utils/markdown.ts` 已封装）。
-5. 不写死业务数字（8156 / 159）：从 `/health` 与 `/meta/filters` 读。
+5. 不写死业务数字（8163 / 159）：从 `/health` 与 `/meta/filters` 读。
 6. `topic_tags` 只展示、不进 `filters`（裁决 §9 #1）；`filters` 只有 domain/status/org。
 
 ## 已知限制

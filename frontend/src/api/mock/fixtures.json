@@ -2,10 +2,10 @@
  "_meta": {
   "generated_at": "2026-11-09",
   "sources": [
-   "产出/chunks/*.jsonl",
+   "产出/全量_chunks/*.jsonl",
    "产出/语料元数据.xlsx"
   ],
-  "chunk_total": 8156,
+  "chunk_total": 8669,
   "doc_total": 159,
   "note": "MOCK-XSS-1 是刻意造的 XSS 测试数据，只进 mock，不入库"
  },
@@ -2790,7 +2790,7 @@
    "status": "mock",
    "latency_ms": 1,
    "collection": "finance_clause",
-   "row_count": 8156
+   "row_count": 8669
   },
   "version": "0.1.0",
   "mode": "mock"

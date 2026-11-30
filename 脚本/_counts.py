@@ -2,13 +2,12 @@
 
     python 脚本/_counts.py
 
-数的是：chunk 总数、锚点数、超长条二次切数、各字段空值数。
-**每次动语料之后跑一次**，把结果抄进 契约/*.md —— 那几个数散在六份文档里，
-手改容易漏，所以这里只负责报数，改还是人工改（改错了性质不同）。
+数的是：`产出/chunks` 的 chunk 总数、表格片/超短片、空 chapter、切片器分布，
+以及 `产出/语料元数据.xlsx` 的列非空统计。切片产物由 `pipeline.py` 从
+`产出/完整Markdown/` 生成，本脚本不再重读 PDF/DOCX。
 
-锚点数用 `_kb.anchor_spans` 重读原文现算，与 `_verify.py` #15 同一份逻辑；
-二次切数只能靠「chunk 数 − 锚点数」倒推 —— chunk 里没有标记哪片是二次切出来的，
-`clause_id` 的 `-N` 尾缀也不可靠（`X.Y.Z` 体例的锚点自带点号数字，会误判）。
+**每次动语料或切片规则之后跑一次**，把结果抄进 契约/*.md —— 那几个数散在六份
+文档里，手改容易漏，所以这里只负责报数，改还是人工改（改错了性质不同）。
 """
 import collections
 import json
@@ -17,16 +16,16 @@ import sys
 
 import openpyxl
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _kb import anchor_spans, read_text       # noqa: E402
-
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHUNKS = os.path.join(ROOT, "产出", "chunks")
+CHUNKS = os.environ.get("PIPELINE_CHUNK_DIR", os.path.join(ROOT, "产出", "chunks"))
 XLSX = os.path.join(ROOT, "产出", "语料元数据.xlsx")
 
 n_chunk = 0
 blank_chapter = 0
+table_chunk = 0
+short_chunk = 0
+slicers: collections.Counter[str] = collections.Counter()
 per_doc: collections.Counter[str] = collections.Counter()
 for fn in sorted(os.listdir(CHUNKS)):
     if not fn.endswith(".jsonl"):
@@ -38,6 +37,9 @@ for fn in sorted(os.listdir(CHUNKS)):
             r = json.loads(line)
             n_chunk += 1
             per_doc[r["doc_id"]] += 1
+            slicers[r.get("slicer") or "未标记"] += 1
+            table_chunk += r.get("chunk_type") == "table"
+            short_chunk += bool(r.get("is_short"))
             if not r.get("chapter"):
                 blank_chapter += 1
 
@@ -46,22 +48,20 @@ ws = wb.active
 hdr = [c.value for c in ws[1]]
 meta = [dict(zip(hdr, r)) for r in ws.iter_rows(min_row=2, values_only=True)]
 
-# 锚点数：重读 159 份原文现算（要几十秒，这是唯一可信的口径）
-n_anchor = 0
-off: list[str] = []
-for m in meta:
-    p = os.path.join(ROOT, m["source_dir"], m["file_name"])
-    n = len(anchor_spans(read_text(p), m["clause_scheme"]))
-    n_anchor += n
-    if per_doc.get(m["doc_id"], 0) != n and per_doc.get(m["doc_id"], 0) != n:
-        off.append(f"{m['doc_id']} 锚点{n} chunk{per_doc.get(m['doc_id'], 0)}")
-
 print("元数据行数 / 列数   ", len(meta), "/", len(hdr))
-print("chunk 总数          ", n_chunk)
-print("锚点数              ", n_anchor, "  ← 须等于 _verify.py #15 报的数")
-print("超长条二次切        ", n_chunk - n_anchor, "  ← chunk − 锚点")
+print("有 chunk 的文档     ", len(per_doc), "/", len(meta))
+print("chunk 总数          ", n_chunk, "  ← ingest.py 的 EXPECT_ROWS")
+print("表格片              ", table_chunk)
+print("超短片              ", short_chunk)
 print("空 chapter          ", blank_chapter, "/", n_chunk)
+print("切片器分布          ", dict(slicers))
 print()
+
+missing_docs = sorted({m["doc_id"] for m in meta} - set(per_doc))
+extra_docs = sorted(set(per_doc) - {m["doc_id"] for m in meta})
+if missing_docs or extra_docs:
+    print("文档不对齐：缺 chunk", missing_docs[:5], " 多出", extra_docs[:5])
+
 for col in ("publish_date", "effective_date", "expire_date", "source_url", "topic_tags"):
     n = sum(1 for m in meta if m[col] not in (None, ""))
     print(f"{col:<20}", f"{n} / {len(meta)}  = {n / len(meta):.1%}")
@@ -78,7 +78,3 @@ print("domain 分布         ", dict(collections.Counter(m["domain"] for m in me
 print("clause_scheme 分布  ", dict(collections.Counter(m["clause_scheme"] for m in meta)))
 print("status 分布         ", dict(collections.Counter(m["status"] for m in meta)))
 print("机构池              ", dict(collections.Counter(str(m["doc_id"]).split("-")[0] for m in meta)))
-if off:
-    print("\n锚点 ≠ chunk 分的文件（差额即该文件的二次切数）：")
-    for x in off:
-        print("  ", x)

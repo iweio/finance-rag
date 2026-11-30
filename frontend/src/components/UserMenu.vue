@@ -89,4 +89,9 @@ function onCommand(command: string): void {
   white-space: nowrap;
   font-size: 13px;
 }
+@media (max-width: 767px) {
+  .user-menu__name {
+    display: none;
+  }
+}
 </style>
