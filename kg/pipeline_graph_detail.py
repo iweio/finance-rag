@@ -71,7 +71,7 @@ def main() -> int:
             "输入  PDF/DOCX 159 份（195 个文件）",
             "参数  长条 >1000 字二次切；重叠 80 字",
             "      超短条 30 字；章节/条款锚点",
-            "输出  8,156 条 chunk（159 个 jsonl）",
+            "输出  8,669 条 chunk（159 个 jsonl）",
             "字段  clause_id / doc_id / clause_no",
             "      chapter / text / embed_text",
             "产物  产出/chunks/*.jsonl",
@@ -98,7 +98,7 @@ def main() -> int:
         ], PURPLE),
         (4, "节点特征", "FEATURES", [
             "脚本  kg/features.py",
-            "输入  bge-m3 向量 8,156×1024",
+            "输入  bge-m3 向量 8,669×1024",
             "聚合  Chapter / Doc / ExternalLaw / Agency",
             "      TopicTag：成员条文向量均值 + L2",
             "输出  6 类 .npy（38MB）",
@@ -124,7 +124,7 @@ def main() -> int:
             "      early stop 30；按 val MRR 选模型",
             "指标  best val MRR 0.9552",
             "产物  model_hgt.pt（22.4MB）",
-            "      embeddings.npz（8156×256）/ train_metrics.json",
+            "      embeddings.npz（8352×256）/ train_metrics.json",
         ], PURPLE),
         (7, "导出 serving", "EXPORT", [
             "脚本  kg/export_serving.py",

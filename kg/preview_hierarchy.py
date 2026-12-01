@@ -254,7 +254,7 @@ def main() -> int:
     for y, text, sub in ((yA, "第 1 层 · 抽象", "机关 23 · 标签 22"),
                          (yD, "第 2 层 · 法规", f"159 部 · {n_comm} 个社区"),
                          (yC, "第 3 层 · 章节", f"抽样 {len(sampled_ch)} / 848"),
-                         (yCl, "第 4 层 · 条文", f"抽样 {len(sampled_cl)} / 8,156")):
+                         (yCl, "第 4 层 · 条文", f"抽样 {len(sampled_cl)} / 8,669")):
         draw.text((30 * S, y - 10 * S), text, font=font(14 * S, True), fill="#0f172a", anchor="lm")
         draw.text((30 * S, y + 12 * S), sub, font=font(9 * S), fill="#64748b", anchor="lm")
 

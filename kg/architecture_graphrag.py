@@ -113,11 +113,11 @@ def main() -> int:
 
     tops = [
         (60, 220, 210, "法规文件", ["PDF / DOCX", "159 份"], BLUE),
-        (295, 220, 230, "解析 + 条款切分", ["8,156 条", "条款级 chunk"], BLUE),
+        (295, 220, 230, "解析 + 条款切分", ["8,669 条", "条文 + 整表"], BLUE),
         (550, 220, 250, "规则抽取", ["《X》第N条 引用", "章节 / 机关 / 标签"], BLUE),
         (825, 220, 250, "知识图谱", ["9,661 节点", "33,960 条边"], PURPLE),
         (1100, 220, 220, "HGT 训练", ["链接预测 200 轮", "val MRR 0.955"], PURPLE),
-        (1345, 220, 220, "条文表示", ["8,156 × 256", "float16 导出"], PURPLE),
+        (1345, 220, 220, "条文表示", ["8,352 × 256", "float16 导出"], PURPLE),
         (1590, 220, 220, "serving", ["nodes / adjacency", "embeddings.npz"], GREEN),
         (1835, 220, 250, "Neo4j", ["16 个 CSV", "Analytics 用"], GRAY),
     ]
@@ -173,7 +173,7 @@ def main() -> int:
            width=3 if planned else 2, dash=planned)
 
     # 向量库 / BM25
-    bx(500, 790, 200, 90, "Milvus", ["HNSW COSINE", "8,156 行"], BLUE, title_size=14, line_size=10)
+    bx(500, 790, 200, 90, "Milvus", ["HNSW COSINE", "8,669 行"], BLUE, title_size=14, line_size=10)
     bx(720, 790, 150, 90, "BM25", ["倒排索引"], BLUE, title_size=14, line_size=10)
     ar((600, 790), (600, 690))
     ar((795, 790), (640, 690))

@@ -223,7 +223,7 @@ query_vec = model.encode(QUERY_PREFIX + question, normalize_embeddings=True)
 
 1. **前缀只加在 query 侧，passage 侧不加。** 加错任何一侧都掉点，且不报错。
 2. **`normalize_embeddings=True`**，与 Milvus 的 `metric_type="COSINE"` 配对（[DB.md](DB.md) §3.3）。
-3. **模型与维度冻结后不改**（[README.md](README.md) §3）。改一次 = 8156 行全部重新编码 + 重建索引 + P1 查询侧同步改。
+3. **模型与维度冻结后不改**（[README.md](README.md) §3）。改一次 = 8669 行全部重新编码 + 重建索引 + P1 查询侧同步改。
 
 ## 8.1 `search_params` 显式带 `ef`（**P1 必读**）
 

@@ -153,7 +153,7 @@ fields = [
     # 2026-10-27 把简称归一成全称后又涨了一截 —— 最长 `PBC-030` 225 字节，**余量只剩 31**。
     # 再往库里加「联署机关更多」的件就要重新算，不能默认还有富余。
     FieldSchema("org",            DataType.VARCHAR,       max_length=256),
-    # nullable 的取据：实测章为空 1132/8156、doc_number 空 22/159、
+    # nullable 的取据：实测章为空 961/8669、doc_number 空 22/159、
     # publish_date 空 11/159、effective_date 空 9/159、source_url 空 18/159、
     # expire_date 空 159/159。语料一变就要重跑 脚本/_counts.py 重新取数。
     # Milvus 的非主键字段**默认不接受 None**，不加 nullable 会在 insert 时整批失败。
@@ -208,7 +208,7 @@ Milvus 的非主键字段**默认不接受 `None`**，硬塞会在 insert 时整
 | 字段 | 空 | 说明 |
 |---|---|---|
 | `expire_date` | **159 / 159** | 不是「没有废止件」——`status=已废止` 有 1 份（`PBC-011`）。是**本库没有废止日这个字段**，废止信息只在正文里 |
-| `chapter` | **1132 / 8156** | 无章节体例的文件（「一、二、三」「X.Y.Z」两类）。语料 +1 份而空值没动 —— `NFRA-016` 有章 |
+| `chapter` | **961 / 8669** | 无章节体例的文件（「一、二、三」「X.Y.Z」两类）与整表切片。整表独立成片后空值增加 —— 表格没有章节归属 |
 | `source_url` | **18 / 159** | ★ 见 §3.1.3 —— 已从 138 补到 18；剩下的仍有据 |
 | `doc_number` | 22 / 159 | 交易所自律规则等无发文字号（[SPEC.md](SPEC.md) §5.1） |
 | `publish_date` | 11 / 159 | — |
@@ -285,7 +285,7 @@ status        nullable=None   params={'max_length': 16}
 **注意 12 部分 NPC 法律是「本表 `doc_number` 为空」才被代理降成 `title-only` 的**，
 不是版本存疑；比对入库正文头的修正沿革后全部接收（详见 [SPEC.md](SPEC.md) §8.3）。
 
-**条文行口径**：`source_url != ""` 的条文 **7092 / 8156 = 87.0%**，
+**条文行口径**：`source_url != ""` 的切片 **7584 / 8669 = 87.5%**，
 即 API 的溯源卡片（[API.md](API.md) §1.1 `ClauseBrief.source_url`）对约 **13.0%** 的条文
 显示不出原文链接 —— 前端仍要能优雅处理「有 `doc_title` + `clause_no` 但没 URL」这种情况。
 **注意这两口径不等价**：某份文件有 URL，它下面每条条文的这一列才有值，
@@ -365,7 +365,7 @@ client.load_collection("finance_clause")
 
 `metric_type` 必须是 `COSINE`，与编码时的 `normalize_embeddings=True` 配对（[MODULE.md](MODULE.md) §4）。备选 `IVF_FLAT(nlist=128)`，但 1000+ 条量级不需要调 `nprobe`，用 HNSW。
 
-**不分区**（技术方案 §8.4）：数据量只有 8156 行，按 `domain` 分区没有检索收益，反而增加写入与维护复杂度。
+**不分区**（技术方案 §8.4）：数据量只有 8669 行，按 `domain` 分区没有检索收益，反而增加写入与维护复杂度。
 
 ### 3.4 索引必须建在 `status` / `domain` / `effective_date` 上
 
@@ -423,7 +423,7 @@ coll.flush()
 ```python
 coll.query(expr="clause_id != ''", output_fields=["count(*)"])
 # 期望 = 重跑后入库行数（超长条二次切 + 整表 chunk 后）。锚点数见 SPEC.md §6。
-# 表格独立成 chunk 后旧值 8156 不再成立；先跑 pipeline.py --all 与 _counts.py 更新。
+# 表格独立成 chunk 后旧值 8156 不再成立；当前口径 8669，以 _counts.py 重跑结果为准。
 ```
 
 **空库不报错是本项目最大的隐性风险**（技术方案 §3.1）：对扫描件直接 `get_text()` 会得到空字符串，程序不报错，直到第 10 周才发现知识库是空的。所以当前入库行数这个数字要出现在 `/api/v1/health` 的 `row_count` 里（[API.md](API.md) §8），随时可见；表格 chunk 改造后以重跑后的新数为准。

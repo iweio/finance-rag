@@ -54,14 +54,14 @@ docker compose ps            # 等 7 个都 healthy（backend 有 120s start_per
 
 # ⑤ 灌库（**第一次必须做**，否则前端能开、问不出东西）
 docker compose exec backend python 脚本/ingest.py --recreate
-#    期望最后一行：落库 count(*) = 8156
+#    期望最后一行：落库 count(*) = 8669
 ```
 
 验收：
 
 ```bash
 curl -s http://localhost/api/v1/health
-# data.mysql.status=ok、data.mysql.schema=ok、data.milvus.row_count=8156、data.mode=real
+# data.mysql.status=ok、data.mysql.schema=ok、data.milvus.row_count=8669、data.mode=real
 
 curl -s http://localhost/api/v1/meta/filters | head -c 300
 # 能看到 5 个轴 + date_range

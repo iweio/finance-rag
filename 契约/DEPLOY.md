@@ -94,7 +94,7 @@ docker compose -f docker-compose.milvus.yml up -d
 技术方案写的是 `v2.4.x`，**实际停不下来**：`pymilvus 2.4.x` 的 `FieldSchema` 把 `nullable`
 **静默吞掉** —— 建表不报错，但字段实际不可为空，行式列式两条插入路径都拒 `None`。
 而 [DB.md](DB.md) §3.1.2 有 7 个字段必须能存空值（`expire_date` 159/159 全空、
-`chapter` 1132/8156、`source_url` 18/159）。完整实测对照见 DB.md §3.1.2。
+`chapter` 961/8669、`source_url` 18/159）。完整实测对照见 DB.md §3.1.2。
 
 ```
 milvusdb/milvus:v2.5.27      # 服务端
@@ -152,7 +152,7 @@ DATA_DIR=./数据源
 
 **`QUERY_PREFIX`**：bge 系列的查询前缀，只在 query 侧加，passage 侧不加（[MODULE.md](MODULE.md) §7）。写死在两处代码里迟早会有一处漂移，漂移的后果是检索掉点且不报错。放 `.env`，两边都读同一个变量。
 
-**`EMBED_MODEL` + `EMBED_DIM`**：第 4 周冻结后不改（[README.md](README.md) §3）。中途换 = 8156 行全部重新编码 + 重建索引 + P1 查询侧同步改。
+**`EMBED_MODEL` + `EMBED_DIM`**：第 4 周冻结后不改（[README.md](README.md) §3）。中途换 = 8669 行全部重新编码 + 重建索引 + P1 查询侧同步改。
 
 ## 4. 挂载卷
 
@@ -224,7 +224,7 @@ docker compose ps                    # 7 个服务都应 Up / healthy
 curl http://localhost/api/v1/health
 ```
 
-`/api/v1/health` 必须返回 `{"milvus": {"status": "ok", "row_count": 8156}}`（[API.md](API.md) §8）。
+`/api/v1/health` 必须返回 `{"milvus": {"status": "ok", "row_count": 8669}}`（[API.md](API.md) §8）。
 
 ### 5.1 空库不报错是本项目最大的隐性风险
 

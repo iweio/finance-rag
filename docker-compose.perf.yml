@@ -1,0 +1,9 @@
+# 本机压测用覆盖文件：复用已构建的 rag-backend 镜像（依赖齐全），
+# 把最新代码以只读卷覆盖进去，避免为改几行代码重装 torch。
+#   docker compose -p rag -f docker-compose.yml -f docker-compose.perf.yml up -d --no-build backend
+services:
+  backend:
+    volumes:
+      - ./rag_core:/app/rag_core:ro
+      - ./backend:/app/backend:ro
+      - ./kg/out/serving:/app/kg/out/serving:ro

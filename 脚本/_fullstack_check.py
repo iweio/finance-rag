@@ -27,6 +27,10 @@ skips = []
 
 # 引用边（CITES）全库只有 108 条、散在 170 个节点上，抽不到是运气问题，
 # 所以给几个**实测有出边**的条文当探针（来源 kg/out/serving/adjacency.json）。
+# 不进图的切片数：当前 8,669 = 条文 8,554 + 表格 115；可入图 8,352。
+# 差额 317 = 表格 115 + 无条款号的标题/前言 202。
+NON_GRAPH_CHUNKS = 8669 - 8352
+
 REF_CANDIDATES = ("NPC-010-A181", "CSRC-001-A22", "NFRA-016-A26")
 
 
@@ -162,9 +166,15 @@ def main():
     print(f"BASE = {BASE}\n")
 
     # ---- 0. nginx 自身 ----
-    st, p = req("GET", "/nginx-health", raw=True)
-    check("nginx /nginx-health", st == 200 and p.get("_text", "").startswith("ok"),
-          f"status={st} {p.get('_text', p.get('_err', ''))[:40]!r}")
+    from_nginx = BASE.rstrip("/").endswith(":80") or (
+        ":" not in BASE.split("//", 1)[-1].split("/")[0])
+    if not from_nginx:
+        skip("nginx /nginx-health", f"当前入口 {BASE} 不是 nginx(:80)，该项不适用")
+        skip("compat /health", "无前缀 /health 仅由 nginx 入口提供")
+    if from_nginx:
+        st, p = req("GET", "/nginx-health", raw=True)
+        check("nginx /nginx-health", st == 200 and p.get("_text", "").startswith("ok"),
+              f"status={st} {p.get('_text', p.get('_err', ''))[:40]!r}")
 
     # ---- 1. 前端静态资源经 nginx ----
     st, p = req("GET", "/", raw=True)
@@ -176,7 +186,10 @@ def main():
 
     # ---- 2. /health：两种入口都要是统一响应包 ----
     milvus_rows = None
-    for label, path in (("compat /health", "/health"), ("API /health", f"{API}/health")):
+    health_targets = [("API /health", f"{API}/health")]
+    if from_nginx:
+        health_targets.insert(0, ("compat /health", "/health"))
+    for label, path in health_targets:
         st, p = req("GET", path)
         d = p.get("data", {}) if env(p) else {}
         check(f"{label} 200 + 响应包", st == 200 and env(p) and p["code"] == 0,
@@ -322,9 +335,14 @@ def main():
     # 图与库必须同源：Clause 节点数 == Milvus 入库行数，Doc 节点数 == 语料元数据行数。
     # 对不上就是图谱产物过期（重切了语料没重跑 kg/build_graph.py）。
     if g:
-        check("graph Clause 节点数 == Milvus 行数",
-              g.get("node_counts", {}).get("Clause") == milvus_rows or milvus_rows is None,
-              f"Clause={g.get('node_counts', {}).get('Clause')} rows={milvus_rows}")
+        # 图只收「有条款号的条文」：表格切片与无条号的标题/前言片段不入图。
+        # 所以同源关系是 Clause + 不入图切片 == Milvus 行数，而不是 Clause == 行数。
+        clause_n = g.get("node_counts", {}).get("Clause")
+        check("graph Clause + 不入图切片 == Milvus 行数",
+              clause_n is not None and milvus_rows is not None
+              and clause_n + NON_GRAPH_CHUNKS == milvus_rows,
+              f"Clause={clause_n} + {NON_GRAPH_CHUNKS} = {(clause_n or 0) + NON_GRAPH_CHUNKS}，"
+              f"rows={milvus_rows}")
         check("graph Doc 节点数 == 159", g.get("node_counts", {}).get("Doc") == 159,
               f"Doc={g.get('node_counts', {}).get('Doc')}")
         check("stats 边计数自洽（Σ边 == adjacency 无向展开的一半）",

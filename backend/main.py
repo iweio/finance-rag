@@ -265,7 +265,7 @@ def _fav_enrich(rows: list[Favorite]) -> list[dict]:
 # ---------------------------------------------------------------- 1. chat
 
 @app.post(f"{API_PREFIX}/chat")
-async def chat(
+def chat(
     req: ChatRequest,
     user: User | None = Depends(auth.get_current_user_optional),
 ):
@@ -363,7 +363,7 @@ async def chat(
 # ---------------------------------------------------------------- 2. search
 
 @app.post(f"{API_PREFIX}/search")
-async def search(
+def search(
     req: SearchRequest,
     user: User | None = Depends(auth.get_current_user_optional),
 ):
@@ -397,7 +397,7 @@ async def search(
 # ---------------------------------------------------------------- 3/4. clause
 
 @app.get(f"{API_PREFIX}/clause/{{clause_id}}")
-async def get_clause(clause_id: str):
+def get_clause(clause_id: str):
     try:
         d = rag_engine.get_clause(clause_id)
     except RagError as exc:
@@ -413,7 +413,7 @@ async def get_clause(clause_id: str):
 
 
 @app.get(f"{API_PREFIX}/clause/{{clause_id}}/related")
-async def get_related_clauses(clause_id: str, top_k: int = Query(default=5, ge=1, le=20)):
+def get_related_clauses(clause_id: str, top_k: int = Query(default=5, ge=1, le=20)):
     try:
         related = rag_engine.get_related_clauses(clause_id, top_k)
     except RagError as exc:

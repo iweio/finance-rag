@@ -145,9 +145,9 @@ def main() -> int:
     bx(70, 800, 360, 120, "MySQL 8.0 · rag_finance",
        ["user / session / qa_history", "favorite / knowledge_point", "业务库，不参与检索"], BLUE)
     bx(460, 800, 380, 120, "本地文件产物",
-       ["产出/chunks 8,156 条", "产出/embeddings（32MB）", "kg/out：图 + serving"], BLUE)
+       ["产出/chunks 8,669 条", "产出/embeddings（32MB）", "kg/out：图 + serving"], BLUE)
     bx(870, 800, 360, 120, "Milvus 2.5.27",
-       ["etcd + MinIO", "finance_clause 8,156×1024", "HNSW COSINE"], BLUE)
+       ["etcd + MinIO", "finance_clause 8,669×1024", "HNSW COSINE"], BLUE)
     bx(1260, 800, 260, 120, "Neo4j（可选）", ["16 个 CSV", "profile=graph"], GRAY, True)
     bx(1550, 800, 330, 120, "LLM API", ["Qwen / DeepSeek", "OpenAI 兼容"], ORANGE)
     bx(1910, 800, 380, 120, "模型缓存（model_cache）", ["bge-m3 / bge-reranker", "HuggingFace 权重"], GRAY)
@@ -170,7 +170,7 @@ def main() -> int:
     seq1 = [
         (80, "法规文件", ["PDF / DOCX", "159 份"]),
         (350, "解析 + 清洗", ["去页脚/页码", "统一标题"]),
-        (620, "条款切分", ["8,156 条", "条款级 chunk"]),
+        (620, "条款切分", ["8,669 条", "条文 + 整表"]),
         (890, "向量化", ["bge-m3", "1024 维"]),
         (1160, "入库", ["Milvus / MySQL", "ingest.py"]),
     ]
@@ -182,7 +182,7 @@ def main() -> int:
     # 图谱线
     d.text((sc(80), sc(1218)), "② 图谱流水线", font=font(sc(14), True), fill=hexc("#6d28d9"))
     seq2 = [
-        (80, "chunks + 元数据", ["8,156 条", "159×19"]),
+        (80, "chunks + 元数据", ["8,669 条", "159×19"]),
         (350, "规则抽取", ["引用/章节", "机关/标签"]),
         (620, "图构建", ["9,661 节点", "33,960 条边"]),
         (890, "HGT 训练", ["链接预测", "val MRR 0.955"]),

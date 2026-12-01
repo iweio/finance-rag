@@ -105,7 +105,7 @@ def main() -> int:
                         fill=hexc("#f8fafc"), outline=hexc("#e2e8f0"), width=sc(2))
     d.text((sc(60), sc(138)), "① 离线：建索引", font=font(sc(16), True), fill=hexc("#047857"))
     bx(60, 175, 220, 90, "法规文件", ["PDF / DOCX", "159 份"], GREEN, ts=14, ls=10)
-    bx(310, 175, 240, 90, "解析 + 条款切分", ["8,156 条", "条款级 chunk"], GREEN, ts=14, ls=10)
+    bx(310, 175, 240, 90, "解析 + 条款切分", ["8,669 条", "条文 + 整表"], GREEN, ts=14, ls=10)
     bx(580, 175, 240, 90, "bge-m3 向量化", ["1024 维", "normalize=True"], GREEN, ts=14, ls=10)
     bx(850, 175, 340, 90, "两类索引", ["Milvus：HNSW COSINE", "BM25：jieba + BM25Okapi"], GREEN, ts=14, ls=10)
     ar((280, 220), (310, 220))

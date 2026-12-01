@@ -1,0 +1,593 @@
+{
+  "started_at": "2026-12-01 23:10:10",
+  "base": "http://localhost:8000",
+  "health": {
+    "service": "ok",
+    "mysql": {
+      "status": "ok",
+      "latency_ms": 1,
+      "schema": "ok"
+    },
+    "milvus": {
+      "status": "ok",
+      "latency_ms": 9,
+      "collection": "finance_clause",
+      "row_count": 8669
+    },
+    "version": "0.1.0",
+    "mode": "real"
+  },
+  "warmup": {
+    "warmup_ms": 2644.8
+  },
+  "search": {
+    "samples": [
+      {
+        "ms": 1273.2,
+        "ok": true
+      },
+      {
+        "ms": 1136.2,
+        "ok": true
+      },
+      {
+        "ms": 1319.0,
+        "ok": true
+      },
+      {
+        "ms": 1003.4,
+        "ok": true
+      },
+      {
+        "ms": 904.9,
+        "ok": true
+      },
+      {
+        "ms": 1754.1,
+        "ok": true
+      },
+      {
+        "ms": 1109.3,
+        "ok": true
+      },
+      {
+        "ms": 1050.1,
+        "ok": true
+      },
+      {
+        "ms": 1291.5,
+        "ok": true
+      },
+      {
+        "ms": 1010.3,
+        "ok": true
+      },
+      {
+        "ms": 1398.0,
+        "ok": true
+      },
+      {
+        "ms": 1252.2,
+        "ok": true
+      },
+      {
+        "ms": 1464.2,
+        "ok": true
+      },
+      {
+        "ms": 1156.6,
+        "ok": true
+      },
+      {
+        "ms": 889.7,
+        "ok": true
+      },
+      {
+        "ms": 1750.8,
+        "ok": true
+      },
+      {
+        "ms": 984.3,
+        "ok": true
+      },
+      {
+        "ms": 1070.4,
+        "ok": true
+      },
+      {
+        "ms": 1317.1,
+        "ok": true
+      },
+      {
+        "ms": 946.0,
+        "ok": true
+      },
+      {
+        "ms": 1380.7,
+        "ok": true
+      },
+      {
+        "ms": 1236.5,
+        "ok": true
+      },
+      {
+        "ms": 1467.6,
+        "ok": true
+      },
+      {
+        "ms": 1031.4,
+        "ok": true
+      },
+      {
+        "ms": 847.6,
+        "ok": true
+      },
+      {
+        "ms": 1600.9,
+        "ok": true
+      },
+      {
+        "ms": 925.1,
+        "ok": true
+      },
+      {
+        "ms": 977.6,
+        "ok": true
+      },
+      {
+        "ms": 1259.3,
+        "ok": true
+      },
+      {
+        "ms": 928.1,
+        "ok": true
+      }
+    ],
+    "n": 30,
+    "p50": 1136.2,
+    "p95": 1750.8,
+    "max": 1754.1,
+    "mean": 1191.2,
+    "min": 847.6,
+    "success_rate": 1.0
+  },
+  "chat_cold": {
+    "rows": [
+      {
+        "question": "商业银行贷款应当遵守哪些资产负债比例管理规定",
+        "first_ms": 1138.7713000003714,
+        "total_ms": 1150.9689999948023,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "存款保险基金管理机构在什么情况下可以接管投保机构",
+        "first_ms": 1327.7170000073966,
+        "total_ms": 1344.3656000017654,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "证券公司客户交易结算资金如何存管",
+        "first_ms": 1619.7754000022542,
+        "total_ms": 1631.4598999888403,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "保险公司资本保证金应当存放在哪些银行",
+        "first_ms": 938.7841000134358,
+        "total_ms": 951.0752000060165,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "上市公司重大资产重组的披露要求是什么",
+        "first_ms": 1319.6108999982243,
+        "total_ms": 1331.10179999494,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "个人征信机构设立需要满足哪些条件",
+        "first_ms": 1075.8176000090316,
+        "total_ms": 1094.2724000051385,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "商业银行资本充足率的最低监管要求是多少",
+        "first_ms": 1578.314300000784,
+        "total_ms": 1589.344499996514,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "期货公司风险监管指标包括哪些",
+        "first_ms": 1323.155999998562,
+        "total_ms": 1349.2515999969328,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "绿色债券募集资金用途有什么限制",
+        "first_ms": 1149.2484000045806,
+        "total_ms": 1161.3350999978138,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "反洗钱客户身份识别的基本要求是什么",
+        "first_ms": 1756.9437999918591,
+        "total_ms": 1768.8022999936948,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "证券投资基金销售机构的准入条件",
+        "first_ms": 1238.8332999980776,
+        "total_ms": 1250.9678000060376,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "question": "银行理财子公司净资本管理要求",
+        "first_ms": 947.1114000043599,
+        "total_ms": 959.6268000022974,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      }
+    ],
+    "first": {
+      "n": 12,
+      "p50": 1319.6,
+      "p95": 1619.8,
+      "max": 1756.9,
+      "mean": 1284.5,
+      "min": 938.8
+    },
+    "total": {
+      "n": 12,
+      "p50": 1331.1,
+      "p95": 1631.5,
+      "max": 1768.8,
+      "mean": 1298.5,
+      "min": 951.1
+    },
+    "success_rate": 1.0
+  },
+  "chat_cached": {
+    "rows": [
+      {
+        "first_ms": 79.87249999132473,
+        "total_ms": 91.95309999631718,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 69.442899999558,
+        "total_ms": 81.223899993347,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 81.33839999209158,
+        "total_ms": 93.1912999949418,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 79.53969998925459,
+        "total_ms": 90.99569999671075,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 73.79429999855347,
+        "total_ms": 84.05920000222977,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 84.05790000688285,
+        "total_ms": 94.99310000683181,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 72.10600000689737,
+        "total_ms": 81.90650001051836,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 58.75329999253154,
+        "total_ms": 70.0617999973474,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 81.97880000807345,
+        "total_ms": 93.05020001193043,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 76.4676000108011,
+        "total_ms": 88.75450000050478,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 75.88099999702536,
+        "total_ms": 87.73679999285378,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      },
+      {
+        "first_ms": 59.991800007992424,
+        "total_ms": 71.12930000585038,
+        "events": [
+          "delta",
+          "sources",
+          "score",
+          "done"
+        ],
+        "ok": true
+      }
+    ],
+    "total": {
+      "n": 12,
+      "p50": 88.8,
+      "p95": 93.2,
+      "max": 95.0,
+      "mean": 85.8,
+      "min": 70.1
+    },
+    "success_rate": 1.0
+  },
+  "conc_search_4": {
+    "samples": [
+      3254.8,
+      3403.5,
+      3681.5,
+      3690.3,
+      2659.3,
+      2882.1,
+      3036.7,
+      3681.4,
+      3580.9,
+      2958.9,
+      3410.7,
+      3331.2,
+      2981.0,
+      3389.4,
+      2777.5,
+      3871.6,
+      3110.7,
+      3167.7,
+      3454.0,
+      3006.1,
+      3499.0,
+      3408.3,
+      3721.5,
+      3319.5,
+      2663.3,
+      3124.4,
+      3775.4,
+      3110.2,
+      3563.6,
+      3120.5,
+      3507.8,
+      3412.0,
+      3682.0,
+      3034.5,
+      2773.6,
+      3675.4,
+      3075.8,
+      3035.1,
+      3220.9,
+      2265.8
+    ],
+    "n": 40,
+    "p50": 3319.5,
+    "p95": 3721.5,
+    "max": 3871.6,
+    "mean": 3257.9,
+    "min": 2265.8,
+    "wall_s": 33.08,
+    "qps": 1.2,
+    "concurrency": 20,
+    "success_rate": 1.0
+  },
+  "conc_search": {
+    "samples": [
+      12459.5,
+      13036.2,
+      13936.5,
+      13960.1,
+      14005.1,
+      14292.3,
+      14458.6,
+      15193.7,
+      15260.5,
+      15616.2,
+      15817.4,
+      16110.9,
+      17176.8,
+      17193.6,
+      17804.6,
+      17812.3,
+      17881.6,
+      18132.0,
+      18614.8,
+      19253.6,
+      13920.3,
+      14257.3,
+      16580.5,
+      17530.5,
+      14415.9,
+      16135.3,
+      15626.8,
+      13561.1,
+      14059.6,
+      18002.5,
+      16713.9,
+      16042.5,
+      14063.2,
+      15076.3,
+      16619.1,
+      13324.7,
+      18338.4,
+      15891.9,
+      14527.7,
+      15386.6
+    ],
+    "n": 40,
+    "p50": 15626.8,
+    "p95": 18338.4,
+    "max": 19253.6,
+    "mean": 15702.3,
+    "min": 12459.5,
+    "wall_s": 33.2,
+    "qps": 1.2,
+    "concurrency": 20,
+    "success_rate": 1.0
+  },
+  "conc_chat": {
+    "first": {
+      "n": 5,
+      "p50": 3786.7,
+      "p95": 3975.2,
+      "max": 3975.2,
+      "mean": 3824.7,
+      "min": 3681.9
+    },
+    "total": {
+      "n": 5,
+      "p50": 3809.4,
+      "p95": 3988.2,
+      "max": 3988.2,
+      "mean": 3848.7,
+      "min": 3720.6
+    },
+    "concurrency": 5,
+    "wall_s": 3.99,
+    "success_rate": 1.0
+  }
+}

@@ -332,8 +332,8 @@ data: {"qa_id": 10241, "elapsed_ms": 1360}
 
 `count` 的口径：**文档数**（不是条文数）。五个轴各自合计 159（`topic_tags` 例外，它是多选，
 各项之和 206 > 159，前端**不能**拿它当总数）。数据源是 `产出/语料元数据.xlsx` 的文档级统计，
-不查 MySQL 的条文表 —— 条文级口径会得到 8156 量级，与本节的示例数不符。
-（`clause_count` 合计 8036，但入库条文是 8156 条 —— 超长条二次切多出 120 条，口径别混。）
+不查 MySQL 的条文表 —— 条文级口径会得到 8669 量级，与本节的示例数不符。
+（`clause_count` 合计 8013，但入库切片是 8669 条 —— 超长条二次切、表格独立成片与标题片段共同造成差额，口径别混。）
 
 `org` 取值必须与 SPEC 第 5 列完全一致（顿号 `、` 分隔的多机关要拆开单项返回，否则前端筛不出来）。
 **当前数据 `org` 有同一机关多种写法**的问题（`中国证券监督管理委员会` 28 份 / `中国证监会` 4 份 / `证监会` 2 份；`国家发展改革委` 4 份 / `国家发展和改革委员会` 2 份 / `发展改革委` 1 份 / `中华人民共和国国家发展和改革委员会` 1 份）。P3 拼字典前先按**全称**归一，否则下拉里同一部门会冒出好几个条目。见 [README.md](README.md) §4。
@@ -428,7 +428,7 @@ data: {"qa_id": 10241, "elapsed_ms": 1360}
   "data": {
     "service": "ok",
     "mysql":   { "status": "ok", "latency_ms": 3, "schema": "ok" },
-    "milvus":  { "status": "ok", "latency_ms": 8, "collection": "finance_clause", "row_count": 8156 },
+    "milvus":  { "status": "ok", "latency_ms": 8, "collection": "finance_clause", "row_count": 8669 },
     "version": "0.1.0",
     "mode":    "real"
   }
@@ -443,9 +443,9 @@ v1 的实现 503 时裸返回 `data` 对象，前端拿不到 `code`，已修正
 | `mysql.schema` | `ok` / `down` | 建表是否成功。**建表失败但连接正常**时这里是 `down`，否则接口逐个 500 而 health 显示 ok |
 | `mode` | `real` / `mock` | `RAG_MODE=mock` 时为 `mock`，用来防止把 mock 的健康检查当成「知识库已就位」 |
 
-`row_count` 取自 Milvus，用于确认知识库确实是 **8156** 行而不是空库——**第 10 周「知识库搭建完成」的关键证据**，空库不报错是本项目最大的隐性风险（[DEPLOY.md](DEPLOY.md) §5）。
+`row_count` 取自 Milvus，用于确认知识库确实是 **8669** 行而不是空库——**第 10 周「知识库搭建完成」的关键证据**，空库不报错是本项目最大的隐性风险（[DEPLOY.md](DEPLOY.md) §5）。
 
-> 8156 是**入库行数**（超长条二次切后的 chunk 数），不是锚点数。锚点数 8036 由 [SPEC.md](SPEC.md) §6 校验，两者差 120 全是超长条二次切造成的。数字变了以 `python 脚本/pipeline.py --all` 重跑为准。
+> 8669 是**入库切片数**（含条文 8554 条与整表 115 条），不是锚点数。锚点数与切片数不再相等：超长条二次切、整表独立成片、无条号的标题片段都会产生差额。数字变了以 `python 脚本/_counts.py` 重跑为准。
 
 ## 9. /api/v1/auth — 认证（2026-11-09 扩展）
 
@@ -510,7 +510,7 @@ Authorization: Bearer <token>
   "data": {
     "version": "kg-v1",
     "generated_at": "2026-11-21T16:10:10",
-    "node_counts": {"Clause": 8156, "Chapter": 858, "Doc": 159,
+    "node_counts": {"Clause": 8352, "Chapter": 922, "Doc": 159,
                     "Agency": 23, "TopicTag": 22, "ExternalLaw": 453},
     "edge_counts": {"NEXT": 15994, "IN_DOC": 9014, "IN_CHAPTER": 7024,
                     "MENTIONS_EXT": 765, "MENTIONS_DOC": 461,
