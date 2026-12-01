@@ -97,9 +97,10 @@ def main() -> int:
 
     print(f"BASE = {BASE}   会话 = {sid}")
     print("规则：每题只认第一次；出现 cache_hit=True 记为缓存命中，不计入达标统计。\n")
-    header = f"{'题号':<5}{'类别':<14}{'首响(ms)':>9}{'完整(ms)':>10}{'缓存':>6}  首条出处"
+    header = (f"{'题号':<5}{'类别':<14}{'首响(ms)':>9}{'完整(ms)':>10}{'缓存':>6}"
+              f"{'检索':>7}{'生成':>7}  模式/首条出处")
     print(header)
-    print("-" * 100)
+    print("-" * 118)
 
     cold_first: list[float] = []
     cached = 0
@@ -113,10 +114,20 @@ def main() -> int:
             cold_first.append(r["first_ms"])
         top = (r["sources"][0].get("doc_title") if r["sources"] else "—")
         first = f"{r['first_ms']:.0f}" if r["first_ms"] else "—"
-        print(f"{qid:<5}{kind:<14}{first:>9}{r['total_ms']:>10.0f}{('是' if hit else '否'):>6}  {top[:38]}")
+        stages = {s.get("name"): s.get("ms") for s in
+                  ((r["done"].get("trace") or {}).get("stages") or [])}
+        ret_ms = stages.get("retrieval")
+        gen_ms = stages.get("generation")
+        gen_ms = stages.get("pot") if gen_ms is None else gen_ms
+        mode = r["done"].get("mode") or "?"
+        ret_s = f"{ret_ms:.0f}" if ret_ms is not None else "—"
+        gen_s = f"{gen_ms:.0f}" if gen_ms is not None else "—"
+        print(f"{qid:<5}{kind:<14}{first:>9}{r['total_ms']:>10.0f}{('是' if hit else '否'):>6}"
+              f"{ret_s:>7}{gen_s:>7}  {mode}/{top[:30]}")
         rows.append({"qid": qid, "kind": kind, "question": q,
                      "first_ms": r["first_ms"], "total_ms": r["total_ms"],
-                     "cache_hit": hit, "mode": r["done"].get("mode"),
+                     "cache_hit": hit, "mode": mode,
+                     "retrieval_ms": ret_ms, "generation_ms": gen_ms,
                      "sources": [s.get("doc_title") for s in r["sources"][:3]]})
 
     print("-" * 100)
@@ -127,6 +138,20 @@ def main() -> int:
         print(f"非缓存样本 {len(cold_first)} 题：平均 {avg:.0f} ms，P95 {p95:.0f} ms，"
               f"最大 {max(cold_first):.0f} ms")
         print(f"判定（首响 ≤ 2000 ms）：{'达标' if p95 <= 2000 else '未达标'}")
+
+        cold_rows = [x for x in rows if not x["cache_hit"] and x["first_ms"]]
+        modes = {x["mode"] for x in cold_rows}
+        rets = [x["retrieval_ms"] for x in cold_rows if x.get("retrieval_ms") is not None]
+        gens = [x["generation_ms"] for x in cold_rows if x.get("generation_ms") is not None]
+        print(f"模式：{' / '.join(sorted(modes))}"
+              + ("   ← extractive 表示未调用大模型，耗时不包含生成" if "extractive" in modes else
+                 "   ← llm 表示已调用大模型" if "llm" in modes else ""))
+        if rets:
+            print(f"检索段平均 {sum(rets)/len(rets):.0f} ms", end="")
+        if gens:
+            print(f"；生成段平均 {sum(gens)/len(gens):.0f} ms")
+        else:
+            print()
     if cached:
         print(f"另有 {cached} 题为缓存命中（首响不计入统计）：这些题之前问过，"
               f"重启 backend 可清空缓存后重测。")
