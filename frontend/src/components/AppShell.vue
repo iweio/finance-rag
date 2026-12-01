@@ -111,7 +111,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ChatDotRound, Clock, Close, Expand, Lock, Search, Share, Star } from '@element-plus/icons-vue'
+import { ChatDotRound, Clock, Close, DataAnalysis, Expand, Lock, Search, Share, Star } from '@element-plus/icons-vue'
 
 import { api, IS_MOCK } from '@/api'
 import type { Health } from '@/api/types'
@@ -134,6 +134,7 @@ const primaryNav = [
   { path: '/chat', label: '问答', icon: ChatDotRound },
   { path: '/search', label: '检索', icon: Search },
   { path: '/graph', label: '图谱', icon: Share },
+  { path: '/stats', label: '统计', icon: DataAnalysis },
 ] as const
 
 const personalNav = [

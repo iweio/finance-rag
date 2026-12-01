@@ -40,6 +40,15 @@ REFUSAL_TEXT = (
 )
 CONFIDENCE_THRESHOLD = 0.3
 
+# trace 用：无 usage 回传时的 token 估算（中文约 1.6 字/token）。仅作计量参考。
+TOKEN_CHARS_PER_TOKEN = float(os.environ.get("TOKEN_CHARS_PER_TOKEN", "1.6"))
+
+
+def _estimate_tokens(text: str) -> int:
+    if not text:
+        return 0
+    return max(1, int(len(text) / TOKEN_CHARS_PER_TOKEN + 0.999))
+
 
 def _build_prompt(question: str, clauses: list[ClauseBrief]) -> str:
     if not clauses:
@@ -232,11 +241,34 @@ def _sources_data(clauses: list[ClauseBrief]) -> list[dict]:
     } for c in clauses]
 
 
-def _refusal_events(t0: float, qa_id: int, sources: list[dict], score: float) -> Iterator[Event]:
+def _guard_snapshot(guard) -> dict:
+    return {
+        "passed": guard.passed,
+        "action": guard.action,
+        "issues": [{"kind": i.kind, "detail": i.detail} for i in guard.issues],
+    }
+
+
+def _usage(prompt: str, answer: str) -> dict:
+    return {
+        "prompt_tokens": _estimate_tokens(prompt),
+        "completion_tokens": _estimate_tokens(answer),
+        "estimated": True,
+    }
+
+
+def _refusal_events(t0: float, qa_id: int, sources: list[dict], score: float, *,
+                    usage: dict | None = None, mode: str = "refusal",
+                    guard: dict | None = None) -> Iterator[Event]:
     yield Event("delta", {"text": REFUSAL_TEXT})
     yield Event("sources", {"sources": sources})
     yield Event("score", {"score": score})
-    yield Event("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000)})
+    yield Event("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000),
+                         "guard": guard or {"passed": True, "action": "pass", "issues": []},
+                         "mode": mode,
+                         "usage": usage or {"prompt_tokens": 0,
+                                            "completion_tokens": _estimate_tokens(REFUSAL_TEXT),
+                                            "estimated": True}})
 
 
 def generate_stream(
@@ -248,6 +280,7 @@ def generate_stream(
 
     t0 = time.time()
     cite_stats = {"cited": 0, "out_of_range": 0, "regenerated": False, "hallucination": False}
+    snippets = [c.snippet for c in clauses]
 
     if not clauses:
         yield from _refusal_events(t0, qa_id, [], 0.0)
@@ -260,69 +293,110 @@ def generate_stream(
 
     prompt = _build_prompt(question, clauses)
 
-    def _collect(p: str) -> str:
-        chunks: list[str] = []
-        for text_chunk in _call_llm(p):
-            chunks.append(text_chunk)
-        return "".join(chunks)
-
-    # 没配 LLM Key 时走离线摘录，保证 /chat 的 SSE/引用/前端链路可测；
-    # 配了 Key 仍走真实模型，不改变生产行为。
+    # 没配 LLM Key 时走离线摘录，保证 /chat 的 SSE/引用/前端链路可测。
     extractive = not LLM_API_KEY.strip()
     if extractive:
         answer = _extractive_answer(clauses)
-    else:
+        check = _validate_citations(answer, clauses)
+        guard = check_answer(answer, snippets)
+        if guard.action == "block":
+            answer = REFUSAL_TEXT
+        elif guard.redacted_text:
+            answer = guard.redacted_text
+        yield Event("delta", {"text": answer})
+        yield Event("sources", {"sources": _sources_data(clauses)})
+        yield Event("score", {"score": max_score})
+        yield Event("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000),
+                             "guard": _guard_snapshot(guard), "mode": "extractive",
+                             "usage": _usage("", answer)})
+        return
+
+    # ---- LLM 真流式：逐块下发 delta，但每块下发前先做引用校验 + Guardrails ----
+    # 说明：越界引用 / PII / 注入一旦命中，就在该块下发前拦下；若命中的块之前已经
+    # 流出去过安全内容，则只能降级拒答（流式无法回滚已显示的字节）。
+    answer_parts: list[str] = []
+    emitted_any = False
+    attempt = 0
+    cur_prompt = prompt
+    while True:
+        answer_parts = []
+        restart = False
         try:
-            answer = _collect(prompt)
+            for chunk in _call_llm(cur_prompt):
+                if not chunk:
+                    continue
+                answer_parts.append(chunk)
+                current = "".join(answer_parts)
+
+                guard = check_answer(current, snippets)
+                if guard.action == "block":
+                    logger.warning("Guardrails 拦截 q=%s issues=%s", question[:50],
+                                   [i.detail for i in guard.issues])
+                    yield from _refusal_events(
+                        t0, qa_id, _sources_data(clauses[:3]), max_score,
+                        usage=_usage(cur_prompt, current), mode="block",
+                        guard=_guard_snapshot(guard))
+                    return
+
+                check = _validate_citations(current, clauses)
+                if not check["ok"]:
+                    cite_stats["out_of_range"] = len(check["out_of_range"])
+                    if attempt == 0 and not emitted_any:
+                        # 尚未下发任何内容 → 允许剔除越界句后重生成一次
+                        cite_stats["regenerated"] = True
+                        logger.warning("引用越界，重生成一次: bad_idx=%s q=%s",
+                                       check["out_of_range"], question[:50])
+                        restart = True
+                        break
+                    cite_stats["hallucination"] = True
+                    logger.error("流式生成越界引用，降级拒答并记幻觉: bad_idx=%s q=%s",
+                                 check["out_of_range"], question[:50])
+                    yield from _refusal_events(
+                        t0, qa_id, _sources_data(clauses[:3]), max_score,
+                        usage=_usage(cur_prompt, current))
+                    return
+
+                # 通过校验 → 立即下发该块（前端增量渲染）
+                yield Event("delta", {"text": chunk})
+                emitted_any = True
         except Exception as e:
             raise RagError("GENERATE_FAILED", f"LLM 生成失败: {e}") from e
 
-    # ---- 引用校验防线 ----
+        if restart:
+            attempt = 1
+            cur_prompt = (
+                prompt + "\n\n上一次回答引用了上下文中不存在的条文，这是不允许的。"
+                "请只依据给定条文重新回答，且引用编号不得超过给定范围：\n"
+                f"可保留的作答参考：{check['cleaned']}\n\n请重新回答："
+            )
+            continue
+        break
+
+    answer = "".join(answer_parts)
+
+    # 完全体再复核一次（逐块校验的兜底）
     check = _validate_citations(answer, clauses)
-    cite_stats["cited"] = len(_extract_citations(answer))
     if not check["ok"]:
-        cite_stats["out_of_range"] = len(check["out_of_range"])
-        logger.warning("引用越界，剔除引用句后重生成一次: bad_idx=%s q=%s",
-                       check["out_of_range"], question[:50])
-        cite_stats["regenerated"] = True
-        retry_prompt = (
-            prompt + "\n\n上一次回答引用了上下文中不存在的条文，这是不允许的。"
-            "请只依据给定条文重新回答，且引用编号不得超过给定范围：\n"
-            f"可保留的作答参考：{check['cleaned']}\n\n请重新回答："
-        )
-        try:
-            answer = _collect(retry_prompt)
-        except Exception as e:
-            raise RagError("GENERATE_FAILED", f"LLM 生成失败: {e}") from e
-        check = _validate_citations(answer, clauses)
-        if not check["ok"]:
-            # 仍越界 → 降级为拒答，记日志统计幻觉次数
-            cite_stats["hallucination"] = True
-            logger.error("重生成后仍引用越界，降级拒答并记为幻觉: bad_idx=%s q=%s",
-                         check["out_of_range"], question[:50])
-            yield from _refusal_events(t0, qa_id, _sources_data(clauses[:3]), max_score)
-            return
+        cite_stats["hallucination"] = True
+        logger.error("最终复核仍越界，降级拒答: bad_idx=%s q=%s",
+                     check["out_of_range"], question[:50])
+        yield from _refusal_events(t0, qa_id, _sources_data(clauses[:3]), max_score,
+                                   usage=_usage(cur_prompt, answer))
+        return
 
     cite_stats["cited"] = len(_extract_citations(answer))
     logger.info("引用校验通过 q=%s stats=%s", question[:50], json.dumps(cite_stats, ensure_ascii=False))
 
-    # ---- Guardrails：输出闸门（PII/注入拦截，数值问题只标记不阻断）----
-    guard = check_answer(answer, [c.snippet for c in clauses])
-    if guard.action == "block":
-        logger.warning("Guardrails 拦截 q=%s issues=%s", question[:50],
-                       [i.detail for i in guard.issues])
-        answer = REFUSAL_TEXT
-    elif guard.redacted_text:
-        answer = guard.redacted_text
-    guard_info = {
-        "passed": guard.passed,
-        "action": guard.action,
-        "issues": [{"kind": i.kind, "detail": i.detail} for i in guard.issues],
-    }
+    guard = check_answer(answer, snippets)
+    if guard.action == "block":  # 流式期间已拦；双保险
+        yield from _refusal_events(t0, qa_id, _sources_data(clauses[:3]), max_score,
+                                   usage=_usage(cur_prompt, answer), mode="block",
+                                   guard=_guard_snapshot(guard))
+        return
+    guard_info = _guard_snapshot(guard)
 
-    yield Event("delta", {"text": answer})
     yield Event("sources", {"sources": _sources_data(clauses)})
     yield Event("score", {"score": max_score})
     yield Event("done", {"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000),
-                         "guard": guard_info,
-                         "mode": "extractive" if extractive else "llm"})
+                         "guard": guard_info, "mode": "llm",
+                         "usage": _usage(cur_prompt, answer)})

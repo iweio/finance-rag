@@ -1,7 +1,8 @@
 # API 契约
 
-对外 HTTP 接口。**13 个接口**：8 个既有接口（来源《RAG项目任务拆分与三人分工.xlsx》sheet `5-对外API契约`）
-+ 2 个认证接口（§9，2026-11-09 裁决新增）+ 3 个知识图谱接口（§10，2026-11-21 新增）。
+对外 HTTP 接口。**15 个接口**：8 个既有接口（来源《RAG项目任务拆分与三人分工.xlsx》sheet `5-对外API契约`）
++ 2 个认证接口（§9，2026-11-09 裁决新增）+ 3 个知识图谱接口（§10，2026-11-21 新增）
++ 2 个可观测接口（§11，2026-12-01 新增：`/version`、`/stats`）。
 
 - **实现方**：P3（FastAPI）
 - **核心能力提供方**：P1 提供 `RagEngine`（见 [MODULE.md](MODULE.md)），P2 提供数据（见 [SPEC.md](SPEC.md)）
@@ -13,6 +14,10 @@
 >
 > **2026-11-21 契约变更（第二次扩接口）**：新增 `§10` 的 3 个 `/graph/*` 接口，
 > 服务端只读 `kg/out/serving/` 的导出产物（**不引入 torch**）。同样需要 P1 签字。
+>
+> **2026-12-01 契约变更（第三次扩接口）**：新增 `§11` 的 2 个可观测接口
+> `/version`（数据版本审计，读 `产出/语料元数据.xlsx`）与 `/stats`（在 `audit_log` 上只读聚合）。
+> 两者均为只读；不改检索结果、不改既有字段。
 
 **本文件里的字段名是冻结的。** 前端的 axios、Postman 集合、Milvus 的 `output_fields` 都按此写，改名即返工。
 
@@ -564,3 +569,80 @@ Authorization: Bearer <token>
 
 > 契约影响：`API.md` 10 → 13 个接口；前端 `router` 增加 `/graph`；Postman 增加 3 个请求；
 > 验收表要同步。**P1 签字前不要把"13 个接口"写进验收报告。**
+
+---
+
+## 11. 可观测接口（2026-12-01 扩展）
+
+只读接口，不改检索、不改既有字段。数据来源：`/version` 读 `产出/语料元数据.xlsx`（按 mtime 缓存），
+`/stats` 读 `audit_log` 表（写入侧是 best-effort 旁路，见 `backend/audit.py`，写失败不影响问答返回）。
+
+### 11.1 GET /api/v1/version — 数据版本审计
+
+| 参数 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `status` | string | 否 | 按原始状态过滤（如 `已废止`、`尚未生效`、`已修订`） |
+| `validity` | string | 否 | 按有效性过滤：`现行有效` / `已失效` / `已过期` / `未生效` / `已修订` |
+| `q` | string | 否 | 在 `doc_id` / `doc_title` 上模糊匹配（≤64 字） |
+| `page` | int | 否 | 页码，默认 1 |
+| `size` | int | 否 | 每页条数，默认 20、上限 200 |
+
+响应 `data`：
+
+```jsonc
+{
+  "summary": {
+    "total": 159,
+    "by_status": { "现行有效": 155, "尚未生效": 3, "已废止": 1 },
+    "validity": { "现行有效": 155, "未生效": 3, "已失效": 1 },
+    "expired": 1, "pending": 3,
+    "expiring_soon": 0, "expiring_soon_days": 90,
+    "effective_range": { "min": 19950101, "max": 20260101 },
+    "as_of": 20261201
+  },
+  "total": 159, "page": 1, "size": 20,
+  "items": [{
+    "doc_id": "PBC-001", "doc_title": "…", "status": "现行有效", "validity": "现行有效",
+    "publish_date": 20190101, "effective_date": 20190201, "expire_date": null,
+    "days_to_expire": null, "domain": "…", "org": "…", "doc_type": "…"
+  }]
+}
+```
+
+- `validity` 判定顺序：已废止/失效 → 已过期 → 未生效 → 已修订 → 现行有效；
+- `expiring_soon` 统计 `0 ≤ days_to_expire ≤ 90` 的文档；
+- 语料元数据不可读 → `50301`（语料元数据读取失败）。
+
+### 11.2 GET /api/v1/stats — 使用统计
+
+| 参数 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `days` | int | 否 | 趋势窗口天数，默认 14、范围 1~365（只影响 `daily`） |
+
+响应 `data`：
+
+```jsonc
+{
+  "window_days": 14,
+  "generated_at": "2026-12-01 12:00:00",
+  "audit": {
+    "chat_total": 4, "search_total": 0, "total": 4,
+    "cache_hits": 3, "cache_hit_rate": 0.75, "errors": 0,
+    "avg_latency_ms": 728.8,
+    "prompt_tokens": 737, "completion_tokens": 28, "total_tokens": 765,
+    "cost": 0.000646
+  },
+  "cache": { "size": 1, "hits": 3, "misses": 1, "hit_rate": 0.75, "…": "…" },
+  "version": { "total": 159, "validity": { "…": 0 }, "expiring_soon": 0 },
+  "daily": [{ "date": "2026-12-01", "count": 4 }],
+  "top_questions": [{ "question": "…", "count": 4 }]
+}
+```
+
+- `cache_hit_rate` = `cache_hits / chat_total`（chat 次数口径）；`avg_latency_ms` 取全部调用均值；
+- `cost` / token 来自 `done.trace` 的估算值（模型未回传 usage 时按字数估）；
+- `top_questions` 取 chat 里出现次数最多的 10 条问句；`daily` 按 PostgreSQL/MySQL/SQLite 通用 `date()` 聚合；
+- `audit_log` 写失败被吞掉，统计只会偏小、不影响问答。
+
+> 契约影响：`API.md` 13 → 15 个接口；前端 `router` 增加 `/stats`；Postman 增加 2 个请求。
+> **P1 签字前不要把"15 个接口"写进验收报告。**

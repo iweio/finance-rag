@@ -10,6 +10,7 @@ import { getHealth } from './health'
 import { deleteHistory, getHistory } from './history'
 import { getFilters } from './meta'
 import { mockApi } from './mock'
+import { getStats, getVersions } from './ops'
 import { search } from './search'
 
 const USE_MOCK = String(import.meta.env.VITE_USE_MOCK ?? '')
@@ -32,6 +33,8 @@ const realApi: RagApi = {
   getHealth,
   graphStats,
   graphSubgraph,
+  getStats,
+  getVersions,
 }
 
 /** 当前是否 Mock 模式（页面用它显示 "Mock" 角标，避免被当成真机数据） */

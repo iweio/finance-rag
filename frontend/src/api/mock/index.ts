@@ -40,6 +40,11 @@ import type {
   SearchItem,
   SearchRequest,
   SearchResult,
+  StatsVersion,
+  UsageStats,
+  VersionItem,
+  VersionPage,
+  VersionQuery,
 } from '@/api/types'
 import { ApiError } from '@/utils/error'
 
@@ -529,6 +534,93 @@ async function graphSubgraph(
   return buildMockGraph(clauseId, hops, edgeTypes, limit)
 }
 
+// ---- 观测：版本审计 / 使用统计（mock，用的仍是 fixtures 里的真实条文元数据）----
+function mockVersionItems(): VersionItem[] {
+  const map = new Map<string, VersionItem>()
+  for (const d of F.details) {
+    if (map.has(d.doc_id)) continue
+    const validity =
+      d.status === '已废止' ? '已失效' : d.status === '尚未生效' ? '未生效' : '现行有效'
+    map.set(d.doc_id, {
+      doc_id: d.doc_id,
+      doc_title: d.doc_title,
+      status: d.status,
+      validity,
+      publish_date: d.publish_date,
+      effective_date: d.effective_date,
+      expire_date: d.expire_date,
+      days_to_expire: null,
+      domain: d.domain,
+      org: d.org,
+      doc_type: d.doc_type,
+    })
+  }
+  return [...map.values()]
+}
+
+function mockVersionSummary(items: VersionItem[]): StatsVersion {
+  const byStatus: Record<string, number> = {}
+  const validity: Record<string, number> = {}
+  for (const it of items) {
+    byStatus[it.status] = (byStatus[it.status] ?? 0) + 1
+    validity[it.validity] = (validity[it.validity] ?? 0) + 1
+  }
+  return {
+    total: items.length,
+    by_status: byStatus,
+    validity,
+    expired: (validity['已失效'] ?? 0) + (validity['已过期'] ?? 0),
+    pending: validity['未生效'] ?? 0,
+    expiring_soon: 0,
+    expiring_soon_days: 90,
+    effective_range: { min: null, max: null },
+  }
+}
+
+async function getVersions(query: VersionQuery = {}): Promise<VersionPage> {
+  await sleep(120)
+  const all = mockVersionItems()
+  let items = all
+  if (query.status) items = items.filter((i) => i.status === query.status)
+  if (query.validity) items = items.filter((i) => i.validity === query.validity)
+  if (query.q) {
+    const needle = query.q.toLowerCase()
+    items = items.filter(
+      (i) => i.doc_id.toLowerCase().includes(needle) || i.doc_title.toLowerCase().includes(needle),
+    )
+  }
+  const page = clampPage(query.page)
+  const size = clampSize(query.size, 20)
+  const start = (page - 1) * size
+  return {
+    summary: mockVersionSummary(all),
+    total: items.length,
+    page,
+    size,
+    items: items.slice(start, start + size),
+  }
+}
+
+async function getStats(days = 14): Promise<UsageStats> {
+  await sleep(120)
+  return {
+    window_days: days,
+    generated_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
+    audit: {
+      chat_total: 0, search_total: 0, total: 0, cache_hits: 0, cache_hit_rate: 0,
+      errors: 0, avg_latency_ms: 0, prompt_tokens: 0, completion_tokens: 0,
+      total_tokens: 0, cost: 0,
+    },
+    cache: {
+      enabled: true, semantic: true, ttl: 3600, max_size: 512, sim_threshold: 0.92,
+      size: 0, hits: 0, misses: 0, hit_rate: 0,
+    },
+    version: mockVersionSummary(mockVersionItems()),
+    daily: [],
+    top_questions: [],
+  }
+}
+
 export const mockApi: RagApi = {
   login,
   register,
@@ -546,4 +638,6 @@ export const mockApi: RagApi = {
   getHealth,
   graphStats,
   graphSubgraph,
+  getStats,
+  getVersions,
 }

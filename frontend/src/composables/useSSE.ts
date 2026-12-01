@@ -14,7 +14,7 @@
  */
 import { getCurrentScope, onScopeDispose, reactive } from 'vue'
 
-import type { ChatEvent, ClauseBrief } from '@/api/types'
+import type { ChatEvent, ClauseBrief, TraceInfo } from '@/api/types'
 import { errorCode, errorMessage, isApiError } from '@/utils/error'
 
 export interface SseMessage {
@@ -107,6 +107,9 @@ export function parseChatEvent(message: SseMessage): ChatEvent | null {
         type: 'done',
         qa_id: typeof data.qa_id === 'number' ? data.qa_id : -1,
         elapsed_ms: typeof data.elapsed_ms === 'number' ? data.elapsed_ms : 0,
+        trace: data.trace && typeof data.trace === 'object' ? (data.trace as TraceInfo) : undefined,
+        cache_hit: typeof data.cache_hit === 'boolean' ? data.cache_hit : false,
+        mode: typeof data.mode === 'string' ? data.mode : undefined,
       }
     case 'error':
       return {
@@ -128,6 +131,8 @@ export interface ChatStreamState {
   score: number | null
   qaId: number | null
   elapsedMs: number | null
+  trace: TraceInfo | null
+  cacheHit: boolean
   status: ChatStreamStatus
   error: string | null
   errorCode: number | null
@@ -150,6 +155,8 @@ export function useChatStream() {
     score: null,
     qaId: null,
     elapsedMs: null,
+    trace: null,
+    cacheHit: false,
     status: 'idle',
     error: null,
     errorCode: null,
@@ -185,6 +192,8 @@ export function useChatStream() {
     state.score = null
     state.qaId = null
     state.elapsedMs = null
+    state.trace = null
+    state.cacheHit = false
     state.status = 'idle'
     state.error = null
     state.errorCode = null
@@ -221,6 +230,8 @@ export function useChatStream() {
           sawDone = true
           state.qaId = event.qa_id
           state.elapsedMs = event.elapsed_ms
+          state.trace = event.trace ?? null
+          state.cacheHit = !!event.cache_hit
           break
         } else if (event.type === 'error') {
           flush()

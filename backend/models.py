@@ -14,7 +14,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import (
-    BigInteger, DateTime, Float, Index, Integer, JSON, String, Text, UniqueConstraint, func, text,
+    BigInteger, Boolean, DateTime, Float, Index, Integer, JSON, String, Text, UniqueConstraint, func, text,
 )
 from sqlalchemy.dialects.mysql import DATETIME as MySQLDateTime
 from sqlalchemy.dialects.mysql import MEDIUMTEXT
@@ -83,6 +83,32 @@ class Favorite(Base):
     clause_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     qa_id: Mapped[int | None] = mapped_column(ID, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class AuditLog(Base):
+    """调用审计：每次 chat/search 一行，供 /stats 汇总（与契约五张表并列的观测表）。
+
+    只记“发生了什么”，不存答案正文之外的敏感内容；query_text 截断到 512。
+    """
+    __tablename__ = "audit_log"
+    __table_args__ = (
+        Index("idx_audit_created", "created_at"),
+        Index("idx_audit_user", "user_id"),
+    )
+
+    audit_id: Mapped[int] = mapped_column(ID, primary_key=True, autoincrement=True)
+    user_id: Mapped[int | None] = mapped_column(ID, nullable=True)
+    endpoint: Mapped[str] = mapped_column(String(16), nullable=False)  # chat / search
+    query_text: Mapped[str] = mapped_column(String(512), nullable=False)
+    cache_hit: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="ok")  # ok / error
+    error_code: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    latency_ms: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    prompt_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    completion_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    cost: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    top_clause_ids: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(TS3, server_default=TS3_DEFAULT)
 
 
 class KnowledgePoint(Base):

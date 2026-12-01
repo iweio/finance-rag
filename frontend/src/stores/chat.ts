@@ -5,7 +5,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
-import type { ClauseBrief } from '@/api/types'
+import type { ClauseBrief, TraceInfo } from '@/api/types'
 
 export type ChatTurnStatus = 'streaming' | 'done' | 'error' | 'aborted'
 
@@ -17,6 +17,8 @@ export interface ChatTurn {
   score: number | null
   qa_id: number | null
   elapsed_ms: number | null
+  trace: TraceInfo | null
+  cache_hit: boolean
   status: ChatTurnStatus
   error: string | null
   error_code: number | null
@@ -42,6 +44,8 @@ export const useChatStore = defineStore('chat', () => {
       score: null,
       qa_id: null,
       elapsed_ms: null,
+      trace: null,
+      cache_hit: false,
       status: 'streaming',
       error: null,
       error_code: null,

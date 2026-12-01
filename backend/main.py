@@ -1,4 +1,4 @@
-"""FastAPI 后端：10 个 HTTP 接口（8 个既有 + 2 个认证）。
+"""FastAPI 后端：15 个 HTTP 接口（8 个既有 + 2 个认证 + 3 个知识图谱 + 2 个观测：/version、/stats）。
 
 字段名与 `契约/API.md` 逐字对应。改名即返工——前端 axios、Postman 集合全要跟着改。
 
@@ -45,7 +45,10 @@ from sqlalchemy.orm import Session
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import backend.database as db_mod  # noqa: E402 - 需要读运行时更新的 SCHEMA_OK
+from backend import audit, version_service  # noqa: E402
 from backend import auth  # noqa: E402
+from backend import stats as stats_mod  # noqa: E402
+from backend.corpus_meta import CorpusMetaError  # noqa: E402
 from backend.database import SessionLocal, get_db, init_db  # noqa: E402
 from backend.errors import (  # noqa: E402
     ApiError, CLAUSE_NOT_FOUND, DB_ERROR, DEPENDENCY_DOWN, FORBIDDEN, GENERATE_FAILED,
@@ -93,7 +96,22 @@ async def lifespan(_: FastAPI):
                     len(filters["domain"]), len(filters["org"]), len(filters["topic_tags"]))
     except ApiError as exc:
         logger.error("筛选字典加载失败（/meta/filters 会返回 50003）：%s", exc.message)
+    try:
+        vs = version_service.summary()
+        logger.info("版本审计就绪：文档 %d 份，现行有效 %d，未生效 %d，已失效/过期 %d，90 天内到期 %d",
+                    vs["total"], vs["validity"].get("现行有效", 0), vs["pending"],
+                    vs["expired"], vs["expiring_soon"])
+    except CorpusMetaError as exc:
+        logger.error("版本审计加载失败（/version 会返回 50003）：%s", exc)
     rag_engine = _build_engine()
+    if os.environ.get("WARMUP_ON_START", "1").lower() not in ("0", "false", "no", "off"):
+        warmer = getattr(rag_engine, "warmup", None)
+        if callable(warmer):
+            try:
+                report = warmer()
+                logger.info("模型预热结果：%s", report)
+            except Exception as exc:  # noqa: BLE001 - 预热失败不阻断启动
+                logger.warning("模型预热异常（继续启动，首个请求再懒加载）：%s", exc)
     yield
 
 
@@ -259,6 +277,11 @@ async def chat(
         score = 0.0
         done_payload: dict = {}
         t0 = time.time()
+        uid = user.user_id if user else None
+
+        def _clause_ids() -> list[str]:
+            return [s.get("clause_id") for s in sources
+                    if isinstance(s, dict) and s.get("clause_id")]
 
         try:
             for event in rag_engine.answer_stream(req.question, filters, req.session_id):
@@ -280,10 +303,16 @@ async def chat(
                     return
                 yield _sse(event.event, event.data)
         except RagError as exc:
-            yield _sse("error", {"code": _rag_http(exc).code, "message": exc.message})
+            code = _rag_http(exc).code
+            audit.record("chat", req.question, user_id=uid, status="error", error_code=code,
+                         latency_ms=int((time.time() - t0) * 1000), top_clause_ids=_clause_ids())
+            yield _sse("error", {"code": code, "message": exc.message})
             return
         except Exception as exc:  # noqa: BLE001
             logger.exception("chat 流式生成异常")
+            audit.record("chat", req.question, user_id=uid, status="error",
+                         error_code=RETRIEVE_FAILED, latency_ms=int((time.time() - t0) * 1000),
+                         top_clause_ids=_clause_ids())
             yield _sse("error", {"code": RETRIEVE_FAILED, "message": f"生成失败: {exc}"})
             return
 
@@ -307,6 +336,17 @@ async def chat(
             logger.exception("qa_history 落库失败（答案已返回，qa_id=-1）：%s", exc)
 
         done_payload.update({"qa_id": qa_id, "elapsed_ms": int((time.time() - t0) * 1000)})
+
+        # 审计（旁路，失败不影响已生成的答案）
+        trace = done_payload.get("trace") or {}
+        audit.record(
+            "chat", req.question, user_id=uid,
+            cache_hit=bool(done_payload.get("cache_hit")),
+            status="ok", latency_ms=int(done_payload.get("elapsed_ms") or 0),
+            prompt_tokens=int(trace.get("prompt_tokens") or 0),
+            completion_tokens=int(trace.get("completion_tokens") or 0),
+            cost=float(trace.get("cost") or 0.0), top_clause_ids=_clause_ids(),
+        )
         yield _sse("done", done_payload)
 
     return StreamingResponse(
@@ -323,11 +363,22 @@ async def chat(
 # ---------------------------------------------------------------- 2. search
 
 @app.post(f"{API_PREFIX}/search")
-async def search(req: SearchRequest):
+async def search(
+    req: SearchRequest,
+    user: User | None = Depends(auth.get_current_user_optional),
+):
+    uid = user.user_id if user else None
+    t0 = time.time()
     try:
         result = rag_engine.search(req.keyword, _to_filters(req.filters), req.page, req.size)
     except RagError as exc:
+        code = _rag_http(exc).code
+        audit.record("search", req.keyword, user_id=uid, status="error", error_code=code,
+                     latency_ms=int((time.time() - t0) * 1000))
         raise _rag_http(exc) from exc
+    audit.record("search", req.keyword, user_id=uid, status="ok",
+                 latency_ms=int((time.time() - t0) * 1000),
+                 top_clause_ids=[i.clause_id for i in result.items])
     return ok({
         "total": result.total,
         "page": result.page,
@@ -440,6 +491,51 @@ async def graph_subgraph(
                                        edge_types=_parse_edge_types(edge_types)))
     except GraphDataError as exc:
         raise _graph_error(exc) from exc
+
+
+# ---------------------------------------------------------------- 5c. 版本审计 / 使用统计
+
+@app.get(f"{API_PREFIX}/version")
+async def version_audit(
+    status: str | None = Query(default=None, max_length=32),
+    validity: str | None = Query(default=None, max_length=16),
+    q: str | None = Query(default=None, max_length=64),
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=20, ge=1, le=200),
+):
+    """数据版本审计：按状态/有效性列出文档，附 90 天到期预警与全量摘要。"""
+    try:
+        data = version_service.list_documents(
+            status=status, validity=validity, q=q, page=page, size=size)
+    except CorpusMetaError as exc:
+        raise ApiError(DB_ERROR, f"语料元数据不可读：{exc}", 500) from exc
+    return ok(data)
+
+
+@app.get(f"{API_PREFIX}/stats")
+async def usage_stats(
+    days: int = Query(default=14, ge=1, le=365),
+    db: Session = Depends(get_db),
+):
+    """使用统计：在 audit_log 上汇总调用量、缓存命中率、token/成本、Top 问题、版本摘要。"""
+    cache: dict = {}
+    getter = getattr(rag_engine, "cache_stats", None)
+    if callable(getter):
+        try:
+            cache = getter()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("缓存统计读取失败：%s", exc)
+    try:
+        version_summary = version_service.summary()
+    except CorpusMetaError as exc:
+        logger.warning("版本摘要读取失败：%s", exc)
+        version_summary = {}
+    try:
+        data = stats_mod.build_stats(db, cache=cache, version=version_summary, days=days)
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("统计聚合失败")
+        raise ApiError(DB_ERROR, f"数据库错误: {exc}", 500) from exc
+    return ok(data)
 
 
 # ---------------------------------------------------------------- 6. history

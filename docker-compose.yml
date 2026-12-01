@@ -122,6 +122,22 @@ services:
       LLM_PROVIDER: ${LLM_PROVIDER:-dashscope}
       LLM_MODEL: ${LLM_MODEL:-qwen-plus}
       LLM_API_KEY: ${LLM_API_KEY:-}
+      # trace 成本计量（每百万 token 单价，元）；无 usage 回传时按 TOKEN_CHARS_PER_TOKEN 估算
+      LLM_PRICE_IN_PER_M: ${LLM_PRICE_IN_PER_M:-0.8}
+      LLM_PRICE_OUT_PER_M: ${LLM_PRICE_OUT_PER_M:-2.0}
+      TOKEN_CHARS_PER_TOKEN: ${TOKEN_CHARS_PER_TOKEN:-1.6}
+      # 启动预热：把 embed/rerank/BM25 加载挪到启动阶段，首个请求不再冷启动
+      WARMUP_ON_START: ${WARMUP_ON_START:-1}
+      # 语义缓存：命中即跳过检索+生成；多副本不共享（进程内 LRU+TTL）
+      CACHE_ENABLED: ${CACHE_ENABLED:-1}
+      CACHE_SEMANTIC: ${CACHE_SEMANTIC:-1}
+      CACHE_TTL: ${CACHE_TTL:-3600}
+      CACHE_MAX_SIZE: ${CACHE_MAX_SIZE:-512}
+      CACHE_SIM_THRESHOLD: ${CACHE_SIM_THRESHOLD:-0.92}
+      # 调用审计（/stats 的数据源）；0 关闭写审计
+      AUDIT_ENABLED: ${AUDIT_ENABLED:-1}
+      # 版本闸门：1 时检索过滤“已废止/未生效”，默认 0 保持原契约
+      VERSION_GATE: ${VERSION_GATE:-0}
       # 认证（接口 8→10）；生产务必在 .env 里给真实密钥，缺失会启动失败
       JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
       JWT_EXPIRE_HOURS: ${JWT_EXPIRE_HOURS:-24}
@@ -156,7 +172,8 @@ services:
       interval: 30s
       timeout: 10s
       retries: 5
-      start_period: 120s
+      # 启动时要预加载 embed/rerank/BM25（约 50s），start_period 留足余量
+      start_period: 180s
     restart: unless-stopped
 
   frontend:

@@ -131,6 +131,15 @@
                 />
               </div>
             </div>
+
+            <div v-if="showMeta(turn)" class="turn__meta">
+              <span v-if="turn.cache_hit" class="turn__meta-cache">语义缓存命中</span>
+              <span v-if="turn.trace" class="turn__meta-item">tokens {{ totalTokens(turn) }}</span>
+              <span v-if="turn.trace?.total_ms != null" class="turn__meta-item">
+                全链路 {{ (turn.trace.total_ms / 1000).toFixed(2) }}s
+              </span>
+              <span v-if="turn.trace?.cost" class="turn__meta-item">¥{{ turn.trace.cost.toFixed(4) }}</span>
+            </div>
           </div>
         </div>
       </article>
@@ -261,10 +270,20 @@ function syncTurn(turnId: string, state: ChatStreamState): void {
     score: state.score,
     qa_id: state.qaId,
     elapsed_ms: state.elapsedMs,
+    trace: state.trace,
+    cache_hit: state.cacheHit,
     status: state.status === 'idle' ? 'streaming' : state.status,
     error: state.error,
     error_code: state.errorCode,
   })
+}
+
+function totalTokens(turn: ChatTurn): number {
+  return (turn.trace?.prompt_tokens ?? 0) + (turn.trace?.completion_tokens ?? 0)
+}
+
+function showMeta(turn: ChatTurn): boolean {
+  return turn.status === 'done' && (turn.cache_hit || !!turn.trace)
 }
 
 watch(
@@ -349,6 +368,8 @@ function retry(turn: ChatTurn): void {
     score: null,
     qa_id: null,
     elapsed_ms: null,
+    trace: null,
+    cache_hit: false,
     status: 'streaming',
     error: null,
     error_code: null,
@@ -728,6 +749,34 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+.turn__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rag-border);
+  color: var(--rag-text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.turn__meta-cache {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--rag-primary-50);
+  color: var(--rag-primary-700);
+  font-weight: 600;
+}
+.turn__meta-cache::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rag-primary);
 }
 .chat-jump {
   position: absolute;

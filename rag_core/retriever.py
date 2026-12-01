@@ -16,6 +16,7 @@ import json
 import logging
 import os
 import re
+import time
 from typing import Any
 
 import numpy as np
@@ -81,6 +82,39 @@ class Retriever:
         self._bm25_texts: list[str] = []
         self._bm25_meta: list[dict] = []
         self._reranker = None
+
+    def warmup(self) -> dict[str, str]:
+        """启动预热：提前加载 Milvus 连接、embedding、BM25、reranker、图排序，
+        并各跑一次前向，把首次请求的模型加载与 CUDA 初始化开销挪到启动阶段。
+
+        顺序加载而非并发：避免 sentence-transformers 首次并发加载的 meta tensor 竞态。
+        任一步失败只告警不抛出——保持原来"用到才报错"的降级行为，不阻断启动。
+        """
+        t0 = time.perf_counter()
+        report: dict[str, str] = {}
+
+        def _step(name: str, fn) -> None:
+            s = time.perf_counter()
+            try:
+                fn()
+                report[name] = f"ok {1000 * (time.perf_counter() - s):.0f}ms"
+            except Exception as exc:  # noqa: BLE001
+                report[name] = f"fail: {exc}"
+                logger.warning("预热 %s 失败（保留懒加载）：%s", name, exc)
+
+        def _warm_graph() -> None:
+            from rag_core.graph_rerank import get_ranker
+            get_ranker()
+
+        _step("milvus", self._connect_milvus)
+        _step("embedding", lambda: self._encode_query("预热"))
+        _step("bm25", self._build_bm25)
+        _step("reranker", lambda: self._rerank(
+            "预热查询", [{"clause_id": "_warmup", "text": "预热条文"}], 1))
+        _step("graph_rerank", _warm_graph)
+
+        logger.info("检索预热完成 %.1fs %s", time.perf_counter() - t0, report)
+        return report
 
     def _connect_milvus(self) -> None:
         if self._collection is not None:
@@ -171,6 +205,10 @@ class Retriever:
             normalize_embeddings=True,
         )
         return vec.astype(np.float32).reshape(1, -1)
+
+    def encode_query(self, question: str) -> np.ndarray:
+        """对外暴露查询向量化（语义缓存要用同一份向量，避免重复编码）。"""
+        return self._encode_query(question)
 
     def _vector_search(
         self, query_vec: np.ndarray, expr: str | None, top_k: int,
@@ -363,9 +401,12 @@ class Retriever:
 
     def retrieve(
         self, question: str, filters: Filters | None, top_k: int = 10,
+        query_vec: np.ndarray | None = None,
     ) -> list[ClauseBrief]:
         expr = filters.to_milvus_expr() if filters else None
-        query_vec = self._encode_query(question)
+        # 语义缓存已算过查询向量就别再编码一次；未传则照常编码。
+        if query_vec is None:
+            query_vec = self._encode_query(question)
 
         fetch_k = max(top_k * 3, RERANK_TOP_N)
         vec_hits = self._vector_search(query_vec, expr, fetch_k)

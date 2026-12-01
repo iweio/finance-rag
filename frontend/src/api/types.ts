@@ -193,12 +193,36 @@ export interface ChatRequest {
   filters?: Filters | null
 }
 
+/** 单条问答的 trace（token/成本/阶段耗时），后端 done 事件携带 */
+export interface TraceStage {
+  name: string
+  ms: number
+  meta?: Record<string, unknown>
+}
+
+export interface TraceInfo {
+  trace_id?: string
+  total_ms?: number
+  stages?: TraceStage[]
+  prompt_tokens?: number
+  completion_tokens?: number
+  cost?: number
+  metadata?: Record<string, unknown>
+}
+
 /** SSE 事件：契约 4 类 + 扩展的 error（裁决 #6） */
 export type ChatEvent =
   | { type: 'delta'; text: string }
   | { type: 'sources'; sources: ClauseBrief[] }
   | { type: 'score'; score: number }
-  | { type: 'done'; qa_id: number; elapsed_ms: number }
+  | {
+      type: 'done'
+      qa_id: number
+      elapsed_ms: number
+      trace?: TraceInfo
+      cache_hit?: boolean
+      mode?: string
+    }
   | { type: 'error'; code: number; message: string }
 
 export interface SearchRequest {
@@ -292,6 +316,96 @@ export interface GraphStats {
  * 真实实现与 Mock 实现的统一接口。
  * 页面只依赖 `api` 对象，不感知 VITE_USE_MOCK 走的是哪一份。
  */
+export interface StatsAudit {
+  chat_total: number
+  search_total: number
+  total: number
+  cache_hits: number
+  cache_hit_rate: number
+  errors: number
+  avg_latency_ms: number
+  prompt_tokens: number
+  completion_tokens: number
+  total_tokens: number
+  cost: number
+}
+
+export interface StatsCache {
+  enabled?: boolean
+  semantic?: boolean
+  ttl?: number
+  max_size?: number
+  sim_threshold?: number
+  size?: number
+  hits?: number
+  misses?: number
+  hit_rate?: number
+}
+
+export interface StatsVersion {
+  total?: number
+  by_status?: Record<string, number>
+  validity?: Record<string, number>
+  expired?: number
+  pending?: number
+  expiring_soon?: number
+  expiring_soon_days?: number
+  effective_range?: { min: number | null; max: number | null }
+  as_of?: number
+}
+
+export interface StatsDaily {
+  date: string
+  count: number
+}
+
+export interface StatsTopQuestion {
+  question: string
+  count: number
+}
+
+/** GET /stats：审计日志 + 缓存 + 版本 的汇总看板 */
+export interface UsageStats {
+  window_days: number
+  generated_at?: string
+  audit: StatsAudit
+  cache: StatsCache
+  version: StatsVersion
+  daily: StatsDaily[]
+  top_questions: StatsTopQuestion[]
+}
+
+/** GET /version：文档版本审计项 */
+export interface VersionItem {
+  doc_id: string
+  doc_title: string
+  status: string
+  validity: string
+  publish_date: number | null
+  effective_date: number | null
+  expire_date: number | null
+  days_to_expire: number | null
+  domain: string
+  org: string
+  doc_type: string
+}
+
+export interface VersionPage {
+  summary: StatsVersion
+  total: number
+  page: number
+  size: number
+  items: VersionItem[]
+}
+
+export interface VersionQuery {
+  status?: string
+  validity?: string
+  q?: string
+  page?: number
+  size?: number
+}
+
 export interface RagApi {
   login(req: LoginRequest): Promise<AuthToken>
   register(req: RegisterRequest): Promise<AuthUser>
@@ -313,4 +427,6 @@ export interface RagApi {
     edgeTypes?: string[],
     limit?: number,
   ): Promise<GraphSubgraph>
+  getStats(days?: number): Promise<UsageStats>
+  getVersions(query?: VersionQuery): Promise<VersionPage>
 }

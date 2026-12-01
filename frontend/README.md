@@ -19,12 +19,12 @@ pnpm build      # 产出 dist/（会先跑 vue-tsc 类型检查）
 
 ```
 src/
-├─ api/          10 个接口的真实现 + mock 实现（同一 RagApi 接口，页面不感知）
+├─ api/          真实现 + mock 实现（同一 RagApi 接口，页面不感知；含 /version、/stats）
 ├─ stores/       session / auth / chat / filters / meta / favorite
 ├─ composables/  useSSE（POST + SSE 手写解析，不能用 EventSource）
 ├─ components/   AppShell / UserMenu / SourceCard / FilterBar / RelatedGroup …
-├─ views/        Login / Chat / Search / Clause / History / Favorite / NotFound
-├─ router/       5 个业务路由 + 登录守卫
+├─ views/        Login / Chat / Search / Clause / History / Favorite / Graph / Stats / NotFound
+├─ router/       业务路由（含 /graph、/stats）+ 登录守卫
 └─ utils/        format（日期 int 拆分）/ markdown（DOMPurify）/ error
 ```
 

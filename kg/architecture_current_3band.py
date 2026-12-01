@@ -1,7 +1,7 @@
 """四段式当前架构：INGESTION / GRAPH BUILD / INDEXING / QUERY。
 
 在上版三段图基础上，把紫色"图谱构建流水线"嵌到 INGESTION 与 INDEXING 之间，
-并保留 QUERY 里的图 RAG 五步细节（紫色虚线 = 未接入）。
+并在 QUERY 重排阶段标注 GraphRAG（已接入，α=0.05）。
 
 输出：kg/out/preview/architecture-current-3band.png
 """
@@ -116,7 +116,7 @@ def main() -> int:
     d.text((sc(W / 2), sc(36)), "系统架构 — Ingestion / Graph Build / Indexing / Query（当前真实状态）",
            font=font(sc(29), True), fill=hexc(DARK), anchor="mm")
     d.text((sc(W / 2), sc(80)),
-           "绿色 = 已跑通；橙色 = 部分实现；灰色 = 未实现 / 未接入；紫色虚线 = 图 RAG 设计（未接入）",
+           "绿色 = 已跑通；橙色 = 部分实现；灰色 = 未实现 / 未接入；紫色 = 图谱构建与图谱模块（已接入重排）",
            font=font(sc(13)), fill=hexc("#64748b"), anchor="mm")
 
     # 四条泳道
@@ -137,7 +137,7 @@ def main() -> int:
         ("Vision LLM", ["未使用", "纯文本法规"], GRAY),
         ("Layout", ["章节/条款规则", "无版面模型"], GRAY),
         ("PII Redact", ["未使用", "公开法规"], GRAY),
-        ("Chunker", ["条款级", "8,156 条"], PURPLE),
+        ("Chunker", ["条款级", "8,669 条"], PURPLE),
         ("Embedder", ["bge-m3", "1024 维"], PURPLE),
     ]
     x, step, w, y, h = 80, 260, 228, 190, 110
@@ -150,13 +150,13 @@ def main() -> int:
     # ---------------- GRAPH BUILD ----------------
     d.text((sc(80), sc(388)), "图谱构建（已跑通）：从 chunks 到 serving / Neo4j",
            font=font(sc(15), True), fill=hexc("#6d28d9"))
-    box(60, 440, 220, 120, "输入", ["chunks 8,156", "元数据 159×19", "引用/章节/机关/标签"], GRAY, ts=14)
+    box(60, 440, 220, 120, "输入", ["chunks 8,669", "元数据 159×19", "引用/章节/机关/标签"], GRAY, ts=14)
     gsteps = [
         ("规则抽取", ["《X》第N条 引用", "泛称过滤 / 别名归一", "机关/标签拆分"]),
-        ("图构建", ["6 类节点 / 10 类边", "9,661 节点", "33,960 条边"]),
+        ("图构建", ["6 类节点 / 9 类边", "9,760 节点", "35,073 条边"]),
         ("特征 + 划分", ["bge-m3 聚合 1024 维", "按边 80/10/10", "按文档 5 折"]),
         ("HGT 训练", ["2 层 / 4 头 / 256", "链接预测 200 轮", "val MRR 0.955"]),
-        ("导出", ["serving JSON + npz", "Clause 8156×256", "Neo4j 16 CSV"]),
+        ("导出", ["serving JSON + npz", "Clause 8,352×256", "Neo4j 16 CSV"]),
     ]
     gx0, gstep, gw, gy, gh = 320, 330, 300, 440, 120
     for i, (title, lines) in enumerate(gsteps):
@@ -169,11 +169,11 @@ def main() -> int:
 
     # ---------------- INDEXING ----------------
     idx = [
-        ("Vector Store", ["Milvus 2.5.27", "HNSW COSINE", "8,156×1024"], GREEN),
+        ("Vector Store", ["Milvus 2.5.27", "HNSW COSINE", "8,669×1024"], GREEN),
         ("BM25 Index", ["rank_bm25", "jieba 分词"], GREEN),
-        ("Graph Store", ["9,661 节点", "33,960 边", "256 维向量"], PURPLE),
-        ("Version Mgr", ["versioning.py", "未写入 Milvus"], ORANGE),
-        ("Audit Log", ["qa_history", "无 SHA 审计"], ORANGE),
+        ("Graph Store", ["9,760 节点", "35,073 边", "256 维向量"], PURPLE),
+        ("Version Mgr", ["version_service.py", "159 份有效性审计"], GREEN),
+        ("Audit Log", ["audit_log 旁路", "/stats 聚合"], GREEN),
         ("Drift Detect", ["未实现"], GRAY),
         ("MySQL", ["业务库", "不参与检索"], GRAY),
     ]
@@ -190,10 +190,10 @@ def main() -> int:
         ("User Query", ["自然语言问题"], BLUE),
         ("Q. Analyzer", ["筛选 + QUERY_PREFIX", "无意图/注入"], ORANGE),
         ("Hybrid Retriever", ["Milvus + BM25", "RRF k=60 / top-50"], GREEN),
-        ("Reranker", ["bge-reranker", "top-50 → 10"], GREEN),
-        ("Generator", ["LLM API", "单模型"], ORANGE),
+        ("Reranker", ["bge-reranker", "+ GraphRAG α=0.05", "top-50 → 10"], GREEN),
+        ("Generator", ["LLM API", "逐块流式下发"], GREEN),
         ("Guardrails", ["引用校验/拒答", "无数值/PII"], ORANGE),
-        ("Answer + Citations", ["SSE / citation", "无 trace/cost"], GREEN),
+        ("Answer + Citations", ["SSE 流式 / citation", "trace: token·成本"], GREEN),
     ]
     x, step, w, y, h = 70, 265, 240, 1020, 110
     for i, (title, lines, color) in enumerate(q):
@@ -205,8 +205,8 @@ def main() -> int:
     ar((180, 1020), (180, 960), "#94a3b8", 2, True)
     ar((180, 960), (1810, 960), "#94a3b8", 2, True)
     ar((1810, 960), (1810, 1020), "#94a3b8", 2, True)
-    d.text((sc(1000), sc(950)), "Semantic Cache bypass（未实现）", font=font(sc(12)),
-           fill=hexc("#64748b"), anchor="mm")
+    d.text((sc(1000), sc(950)), "Semantic Cache bypass（已实现：命中即回放）", font=font(sc(12)),
+           fill=hexc("#15803d"), anchor="mm")
 
     # 离线流水线（替换原图 RAG 行）
     d.rounded_rectangle([sc(40), sc(1170), sc(1960), sc(1570)], radius=sc(14),
@@ -226,22 +226,22 @@ def main() -> int:
 
     steps1 = [
         ("解析 + 清洗", ["脚本 pipeline.py", "PDF/DOCX → 文本", "去页脚/页码", "章节/条款锚点"]),
-        ("条款切分", ["脚本 pipeline.py", "8,156 条", "长条 >1000 字", "重叠 80 字"]),
-        ("bge-m3 向量化", ["脚本 embed.py", "1024 维", "normalize=True", "9 个分片 .npy"]),
-        ("入 Milvus", ["脚本 ingest.py", "finance_clause", "8156×1024", "HNSW COSINE"]),
+        ("条款切分", ["脚本 pipeline.py", "8,669 条", "长条 >1000 字", "重叠 80 字"]),
+        ("bge-m3 向量化", ["脚本 embed.py", "1024 维", "normalize=True", "18 个分片 .npy"]),
+        ("入 Milvus", ["脚本 ingest.py", "finance_clause", "8669×1024", "HNSW COSINE"]),
         ("MySQL 种子", ["脚本 seed_mysql.py", "chunks / 元数据", "knowledge_point", "业务库"]),
     ]
     steps2 = [
         ("规则抽取", ["脚本 kg/build_graph.py", "《X》第N条 引用", "章节/机关/标签", "泛称/别名归一"]),
-        ("图构建", ["脚本 kg/build_graph.py", "6 类节点 / 10 类边", "9,661 节点", "33,960 条边"]),
+        ("图构建", ["脚本 kg/build_graph.py", "6 类节点 / 9 类边", "9,760 节点", "35,073 条边"]),
         ("特征 + 划分", ["脚本 kg/features.py", "kg/split_lp.py", "按边 80/10/10", "按文档 5 折"]),
         ("HGT 训练", ["脚本 kg/train_hgt.py", "2 层 / 4 头 / 256", "200 轮", "val MRR 0.955"]),
-        ("导出", ["脚本 kg/export_serving.py", "serving JSON + npz", "Clause 8156×256", "Neo4j 16 CSV"]),
+        ("导出", ["脚本 kg/export_serving.py", "serving JSON + npz", "Clause 8,352×256", "Neo4j 16 CSV"]),
     ]
     pipeline_row(1240, "① 语料流水线", "#059669",
                  ["数据源 195 文件", "159 份法规", "元数据 159×19"], steps1, GREEN)
     pipeline_row(1440, "② 图谱流水线", "#7c3aed",
-                 ["chunks 8,156", "元数据 159×19", "引用/章节/机关/标签"], steps2, PURPLE)
+                 ["chunks 8,669", "元数据 159×19", "引用/章节/机关/标签"], steps2, PURPLE)
     # 语料 → 图谱
     poly([(790, 1360), (790, 1392), (170, 1392), (170, 1440)])
     d.text((sc(800), sc(1382)), "chunks + 元数据", font=font(sc(11)), fill=hexc("#6d28d9"))
@@ -256,8 +256,8 @@ def main() -> int:
     d.text((sc(750), sc(ly + 10)), "规划中", font=font(sc(12)), fill=hexc("#334155"), anchor="lm")
 
     d.text((sc(70), sc(1618)),
-           "未进入主链路：Version Mgr（注册表已有，Milvus 无版本字段）、Audit（仅 qa_history）、Drift、Semantic Cache、GraphRAG",
-           font=font(sc(12)), fill=hexc("#b91c1c"))
+           "已接入主链路：Semantic Cache（命中回放）、Audit Log（audit_log 旁路写）、Version Mgr（159 份有效性审计 + /version /stats）；未接入：Drift、Vision/Layout/PII；GraphRAG 已接入重排（α=0.05）",
+           font=font(sc(12)), fill=hexc("#15803d"))
 
     os.makedirs(PREVIEW, exist_ok=True)
     path = os.path.join(PREVIEW, "architecture-current-3band.png")

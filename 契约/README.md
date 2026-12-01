@@ -5,7 +5,7 @@
 | 文件 | 约束什么 | 主要读者 |
 |---|---|---|
 | [SPEC.md](SPEC.md) | 语料元数据表 `语料元数据.xlsx` 的 19 列定义、`doc_id` / `clause_id` 生成规则 | P1、P3 |
-| [API.md](API.md) | 8 个 HTTP 接口的路径、字段名、错误码 | P3、前端 |
+| [API.md](API.md) | 15 个 HTTP 接口（8 既有 + 2 认证 + 3 图谱 + 2 可观测）的路径、字段名、错误码 | P3、前端 |
 | [DB.md](DB.md) | MySQL 5 张表 DDL + Milvus `finance_clause` schema 与索引 | P1、P3 |
 | [MODULE.md](MODULE.md) | `RagEngine` 4 个方法的签名与返回模型 | P1、P3 |
 | [DEPLOY.md](DEPLOY.md) | docker-compose 服务、端口、挂载卷、环境变量 | P1、P3 |

@@ -5,7 +5,7 @@
 
 - 数据：`数据源/` → `产出/`（chunks / embeddings）→ Milvus `finance_clause`
 - 核心：`rag_core/`（混合检索 + RRF + rerank + 引用校验 + 拒答）
-- 接口：`backend/`（FastAPI，13 个接口：8 个业务 + 2 个认证 + 3 个知识图谱）
+- 接口：`backend/`（FastAPI，15 个接口：8 个业务 + 2 个认证 + 3 个知识图谱 + 2 个可观测（`/version`、`/stats`））
 - 前端：`frontend/`（Vue3 + Vite + Element Plus，7 个页面，含 `/graph` 图谱页）
 - 契约：`契约/`（SPEC / API / DB / MODULE / DEPLOY / README，字段名以这六份为准）
 
@@ -100,6 +100,8 @@ cd frontend && pnpm dev                               # .env.development 里改 
 | GET | `/api/v1/graph/stats` | 知识图谱规模（节点/边计数） |
 | GET | `/api/v1/graph/neighbors` | 条文 1~2 跳邻居（可按边类型过滤） |
 | GET | `/api/v1/graph/subgraph` | 前端子图（上限 300 节点） |
+| GET | `/api/v1/version` | 数据版本审计（有效性分类 / 90 天到期预警，可按状态/关键词过滤） |
+| GET | `/api/v1/stats` | 使用统计（调用量 / 缓存命中率 / token·成本 / 版本摘要，`days` 可调） |
 
 ## 图数据库与图谱预览（可选）
 
